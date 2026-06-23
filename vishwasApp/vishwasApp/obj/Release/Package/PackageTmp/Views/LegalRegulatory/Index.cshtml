@@ -1,0 +1,1437 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Legal Regulatory</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+<section id="online-section" class="online-section" data-aos="fade-up">
+    <div class="container-fluid">
+        <div class="container">
+
+            <div class="row " style="padding:20px;">
+                <div class="col-md-12 ">
+                    <div class="info-banner">
+                        <h3>Company Information</h3>
+
+                        <p>
+                            Vishwas Fincap Services Pvt. Ltd is carrying out the business in respect to stock broking activities and also carries out the activities of depository participant.
+                        </p>
+
+                        <div class="info-grid">
+                            <div><b>SEBI Reg No:</b> INZ000189835</div>
+                            <div><b>DP ID:</b> CDSL 12074200</div>
+                            <div><b>NSE Code:</b> 14024</div>
+                        </div>
+
+                        <div class="info-grid">
+                            <div><b>Registered Office:</b> wz-310, Nangal Raya, Delhi Cantt, New Delhi-110046</div>
+                            <div><b>CIN:</b> U65999DL1996PTC08204</div>
+                        </div>
+
+                        <div class="info-grid">
+                            <div><b>Compliance Officer:</b> Vibhanshu Rana</div>
+                            <div><b>Email:</b> compliance@vishwasfincap.com</div>
+                            <div><b>Phone:</b> 011-47115524</div>
+                        </div>
+                    </div>
+                    <br /><br />
+
+                    <style>
+                        .info-banner {
+                            background: #ffffff;
+                            border-left: 5px solid #172f8e;
+                            padding: 20px;
+                            border-radius: 12px;
+                            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+                            margin-bottom: 20px;
+                        }
+
+                            .info-banner h3 {
+                                color: #172f8e;
+                                margin-bottom: 10px;
+                                font-size: 18px;
+                            }
+
+                            .info-banner p {
+                                color: #444;
+                                line-height: 1.6;
+                                margin-bottom: 15px;
+                            }
+
+                        .info-grid {
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                            gap: 10px;
+                            margin-bottom: 10px;
+                        }
+
+                            .info-grid div {
+                                background: #f6f8ff;
+                                padding: 10px;
+                                border-radius: 8px;
+                                font-size: 14px;
+                                color: #333;
+                            }
+                    </style>
+
+                    <div class="link-card">
+                        <h3>Important Links</h3>
+
+                        <ul class="link-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="/complianceOfficerDetails">KMP and compliance officer details</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="/investorcharter">Investor charter Stock Broker/DP</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="Policy/Most_Important_Terms_and_Conditions" target="_blank">Most important T&C</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="https://evoting.cdslindia.com/Evoting/EvotingLogin" target="_blank">E voting</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="https://smartodr.in/login" target="_blank">ODR</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="/term_and_condition">Terms & Conditions</a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="Policy/How_do_I_update_my_KYC_details_through_a_KRA.pdf" target="_blank">
+                                    How to update KYC details through a KRA?
+                                </a>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <a href="Policy/INSP49434.pdf">Advisory for investors</a>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <style>
+                        .link-card {
+                            background: #ffffff;
+                            padding: 18px;
+                            border-radius: 12px;
+                            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+                            border-left: 4px solid #172f8e;
+                        }
+
+                            .link-card h3 {
+                                color: #172f8e;
+                                margin-bottom: 12px;
+                                font-size: 18px;
+                            }
+
+                        .link-list {
+                            list-style: none;
+                            padding: 0;
+                            margin: 0;
+                        }
+
+                            .link-list li {
+                                display: flex;
+                                align-items: flex-start;
+                                gap: 10px;
+                                padding: 10px 8px;
+                                border-radius: 8px;
+                                transition: 0.2s;
+                            }
+
+                                .link-list li:hover {
+                                    background: #f5f7ff;
+                                    transform: translateX(3px);
+                                }
+
+                            .link-list i {
+                                color: #00a67d;
+                                margin-top: 3px;
+                                font-size: 14px;
+                                flex-shrink: 0;
+                            }
+
+                            .link-list a {
+                                text-decoration: none;
+                                color: #333;
+                                font-size: 14px;
+                                line-height: 1.5;
+                            }
+
+                                .link-list a:hover {
+                                    color: #172f8e;
+                                }
+                    </style>
+                    <br /><br />
+                    <div class="policy-card">
+
+                        <h3>Policies</h3>
+
+                        <div class="policy-list">
+
+                            <a href="Downloads/RISKDISCLOSURES.pdf" target="_blank">
+                                <i class="fa-solid fa-shield-halved"></i> Risk Disclosures
+                            </a>
+
+                            <a href="Policy/Inactive_Client_Policy.pdf" target="_blank">
+                                <i class="fa-solid fa-user-clock"></i> Inactive Accounts Policy
+                            </a>
+
+                            <a href="Policy/PMLA_Updated.pdf" target="_blank">
+                                <i class="fa-solid fa-scale-balanced"></i> PMLA Policy
+                            </a>
+
+                            <a href="Policy/RMS_POLICY.pdf" target="_blank">
+                                <i class="fa-solid fa-chart-line"></i> RMS Policy
+                            </a>
+
+                            <a href="Policy/Pre_funded_Instrument_Policy.pdf" target="_blank">
+                                <i class="fa-solid fa-money-bill-transfer"></i> Pre-funded Instrument Policy
+                            </a>
+
+                            <a href="Policy/client_code_modification_new.pdf" target="_blank">
+                                <i class="fa-solid fa-pen-to-square"></i> Client Code Modification
+                            </a>
+
+                            <a href="Policy/Conflict_of_Interest.pdf" target="_blank">
+                                <i class="fa-solid fa-handshake"></i> Conflict of Interest
+                            </a>
+
+                            <a href="Policy/Internal_Control.pdf" target="_blank">
+                                <i class="fa-solid fa-lock"></i> Internal Control
+                            </a>
+
+                            <a href="Policy/Policy_on_Limit_Setting.pdf" target="_blank">
+                                <i class="fa-solid fa-sliders"></i> Policy on Limit Setting
+                            </a>
+
+                            <a href="Policy/blog_chat_Policy.pdf" target="_blank">
+                                <i class="fa-solid fa-comments"></i> Blog Chat Policy
+                            </a>
+
+                            <a href="Policy/Guidelines_on_Identification_of_Beneficial_Ownership.pdf" target="_blank">
+                                <i class="fa-solid fa-users"></i> Beneficial Ownership Guidelines
+                            </a>
+
+                            <a href="https://www.vishwasfincap.com/Policy/Policy_on_facility_of_voluntary_freezing.pdf" target="_blank">
+                                <i class="fa-solid fa-snowflake"></i> Freezing / Blocking Client Account
+                            </a>
+
+                            <a href="https://www.vishwasfincap.com/Policy/Survillance_policy.pdf" target="_blank">
+                                <i class="fa-solid fa-eye"></i> Surveillance Policy
+                            </a>
+
+                            <a href="https://www.vishwasfincap.com/Policy/Survillance_policy_DP.pdf" target="_blank">
+                                <i class="fa-solid fa-eye"></i> Surveillance Policy DP
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <style>
+                        .policy-card {
+                            background: #ffffff;
+                            padding: 20px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            border-left: 5px solid #172f8e;
+                        }
+
+                            .policy-card h3 {
+                                color: #172f8e;
+                                margin-bottom: 15px;
+                                font-size: 18px;
+                            }
+
+                        /* List */
+                        .policy-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                        }
+
+                            /* Item */
+                            .policy-list a {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 10px 12px;
+                                background: #f7f9ff;
+                                border-radius: 10px;
+                                text-decoration: none;
+                                color: #333;
+                                transition: 0.25s;
+                                font-size: 14px;
+                            }
+
+                                /* Hover effect (Zerodha style feel) */
+                                .policy-list a:hover {
+                                    background: #eef2ff;
+                                    transform: translateX(5px);
+                                    color: #172f8e;
+                                }
+
+                            /* Icons */
+                            .policy-list i {
+                                color: #00a67d;
+                                min-width: 18px;
+                                font-size: 14px;
+                            }
+                    </style>
+
+                    <br /><br />
+                    <div class="disclosure-card">
+
+                        <h3>Disclosures</h3>
+
+                        <div class="disclosure-list">
+
+                            <a href="https://www.vishwasfincap.com/Policy/irra.pdf" target="_blank">
+                                <i class="fa-solid fa-shield-virus"></i> IRRA Policy
+                            </a>
+
+                            <a href="https://www.vishwasfincap.com/Policy/Precautions-for-Clients-Dealing-in-Options.pdf" target="_blank">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Precautions for Clients Dealing in Options
+                            </a>
+
+                            <a href="Policy/ImpersonationCautionNotice-INVESTOR ALERT.pdf" target="_blank">
+                                <i class="fa-solid fa-user-shield"></i> Impersonation Caution Notice - INVESTOR ALERT
+                            </a>
+
+                            <a href="Cyber_security_incident.aspx">
+                                <i class="fa-solid fa-bug"></i> Cyber Security Incident Reporting Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <style>
+                        .disclosure-card {
+                            background: #ffffff;
+                            padding: 20px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            border-left: 5px solid #172f8e;
+                        }
+
+                            .disclosure-card h3 {
+                                color: #172f8e;
+                                margin-bottom: 15px;
+                                font-size: 18px;
+                            }
+
+                        /* List */
+                        .disclosure-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                        }
+
+                            /* Item */
+                            .disclosure-list a {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 10px 12px;
+                                background: #f7f9ff;
+                                border-radius: 10px;
+                                text-decoration: none;
+                                color: #333;
+                                transition: 0.25s;
+                                font-size: 14px;
+                            }
+
+                                /* Hover effect */
+                                .disclosure-list a:hover {
+                                    background: #eef2ff;
+                                    transform: translateX(5px);
+                                    color: #172f8e;
+                                }
+
+                            /* Icons */
+                            .disclosure-list i {
+                                color: #00a67d;
+                                font-size: 14px;
+                                min-width: 18px;
+                            }
+                    </style>
+
+
+
+                    <br /><br />
+                    <div class="kyc-card">
+
+                        <h3>Client Registration Documents (Vernacular Language)</h3>
+
+                        <p class="kyc-subtitle">
+                            Rights & Obligations, Risk Disclosure Document, Do's & Don’ts in regional languages
+                        </p>
+
+                        <div class="kyc-list">
+
+                            <a href="https://www.nseindia.com/trade/members-client-registration-documents" target="_blank">
+                                <i class="fa-solid fa-language"></i>
+                                NSE – Vernacular KYC Documents
+                            </a>
+
+                            <a href="https://www.bseindia.com/static/investors/client_regislanguages.aspx?expandable=3" target="_blank">
+                                <i class="fa-solid fa-language"></i>
+                                BSE – Vernacular KYC Documents
+                            </a>
+
+                            <a href="https://www.mcxindia.com/membership/members-compliance/vernacular-language" target="_blank">
+                                <i class="fa-solid fa-language"></i>
+                                MCX – Vernacular KYC Documents
+                            </a>
+
+                            <a href="https://www.ckycindia.in/ckyc/index.php" target="_blank">
+                                <i class="fa-solid fa-language"></i>
+                                CERSAI KYC
+                            </a>
+                        </div>
+
+                    </div>
+                    <style>
+                        .kyc-card {
+                            background: #ffffff;
+                            padding: 20px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            border-left: 5px solid #172f8e;
+                        }
+
+                            .kyc-card h3 {
+                                color: #172f8e;
+                                margin-bottom: 8px;
+                                font-size: 18px;
+                            }
+
+                        .kyc-subtitle {
+                            font-size: 13px;
+                            color: #666;
+                            margin-bottom: 15px;
+                        }
+
+                        /* List */
+                        .kyc-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                        }
+
+                            /* Item */
+                            .kyc-list a {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                padding: 10px 12px;
+                                background: #f7f9ff;
+                                border-radius: 10px;
+                                text-decoration: none;
+                                color: #333;
+                                transition: 0.25s;
+                                font-size: 14px;
+                            }
+
+                                /* Hover */
+                                .kyc-list a:hover {
+                                    background: #eef2ff;
+                                    transform: translateX(5px);
+                                    color: #172f8e;
+                                }
+
+                            /* Icon */
+                            .kyc-list i {
+                                color: #00a67d;
+                                font-size: 14px;
+                                min-width: 18px;
+                            }
+                    </style>
+
+                    <br /><br />
+
+
+                    <div class="risk-card">
+
+                        <div class="risk-header">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <h3>Risk Disclosures on Derivatives</h3>
+                        </div>
+
+                        <div class="risk-list">
+
+                            <div class="risk-item">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                <p>
+                                    9 out of 10 individual traders in equity Futures and Options Segment,
+                                    incurred net losses.
+                                </p>
+                            </div>
+
+                            <div class="risk-item">
+                                <i class="fa-solid fa-wallet"></i>
+                                <p>
+                                    On an average, loss makers registered net trading loss close to ₹ 50,000.
+                                </p>
+                            </div>
+
+                            <div class="risk-item">
+                                <i class="fa-solid fa-percent"></i>
+                                <p>
+                                    Over and above the net trading losses incurred, loss makers expended an
+                                    additional 28% of net trading losses as transaction costs.
+                                </p>
+                            </div>
+
+                            <div class="risk-item">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <p>
+                                    Those making net trading profits incurred between 15% to 50% of such
+                                    profits as transaction cost.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <style>
+                        .risk-card {
+                            background: #fff5f5;
+                            border-left: 5px solid #ff4d4f;
+                            padding: 20px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                        }
+
+                        /* Header */
+                        .risk-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 18px;
+                        }
+
+                            .risk-header i {
+                                color: #ff4d4f;
+                                font-size: 20px;
+                            }
+
+                            .risk-header h3 {
+                                color: #d9363e;
+                                margin: 0;
+                                font-size: 18px;
+                            }
+
+                        /* Risk List */
+                        .risk-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                        }
+
+                        /* Item */
+                        .risk-item {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 12px;
+                            background: #ffffff;
+                            padding: 12px;
+                            border-radius: 10px;
+                            transition: 0.25s;
+                        }
+
+                            /* Hover */
+                            .risk-item:hover {
+                                transform: translateX(5px);
+                                background: #fff0f0;
+                            }
+
+                            /* Icon */
+                            .risk-item i {
+                                color: #ff4d4f;
+                                font-size: 15px;
+                                margin-top: 4px;
+                                min-width: 18px;
+                            }
+
+                            /* Text */
+                            .risk-item p {
+                                margin: 0;
+                                color: #444;
+                                line-height: 1.6;
+                                font-size: 14px;
+                            }
+                    </style>
+
+                    <br /><br />
+
+
+                    <!-- SOURCE CARD -->
+                    <div class="source-card">
+
+                        <div class="source-header">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <h4>Source Reference</h4>
+                        </div>
+
+                        <a href="https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html"
+                           target="_blank">
+
+                            SEBI Study Analysis of Profit and Loss of Individual Traders
+                            dealing in Equity F&O Segment
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- FUTURES & OPTIONS INFO -->
+                    <div class="fno-card">
+
+                        <div class="fno-header">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <h3>Futures and Options (Derivatives)</h3>
+                        </div>
+
+                        <p>
+                            Derivatives are sophisticated investment instruments. Investors are requested
+                            to carefully consider all associated risk factors before trading in
+                            derivative contracts.
+                        </p>
+
+                    </div>
+                    <style>
+                        /* SOURCE CARD */
+                        .source-card {
+                            background: #ffffff;
+                            border-left: 5px solid #172f8e;
+                            padding: 18px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            margin-bottom: 20px;
+                        }
+
+                        .source-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 12px;
+                        }
+
+                            .source-header i {
+                                color: #172f8e;
+                                font-size: 18px;
+                            }
+
+                            .source-header h4 {
+                                margin: 0;
+                                color: #172f8e;
+                                font-size: 17px;
+                            }
+
+                        .source-card a {
+                            color: #333;
+                            text-decoration: none;
+                            line-height: 1.6;
+                            font-size: 14px;
+                            word-break: break-word;
+                        }
+
+                            .source-card a:hover {
+                                color: #172f8e;
+                            }
+
+
+                        /* F&O CARD */
+                        .fno-card {
+                            background: linear-gradient(135deg, #f7f9ff, #ffffff);
+                            border-left: 5px solid #00a67d;
+                            padding: 20px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                        }
+
+                        /* Header */
+                        .fno-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 12px;
+                        }
+
+                            .fno-header i {
+                                color: #00a67d;
+                                font-size: 20px;
+                            }
+
+                            .fno-header h3 {
+                                margin: 0;
+                                color: #172f8e;
+                                font-size: 18px;
+                            }
+
+                        /* Paragraph */
+                        .fno-card p {
+                            color: #444;
+                            line-height: 1.7;
+                            font-size: 14px;
+                            margin: 0;
+                        }
+                    </style>
+
+                    <br /><br />
+                    <div class="investor-alert-card">
+
+                        <!-- HEADER -->
+                        <div class="alert-header">
+                            <i class="fa-solid fa-bell"></i>
+                            <h3>Attention Investors</h3>
+                        </div>
+
+                        <!-- ALERT LIST -->
+                        <div class="alert-list">
+
+                            <div class="alert-item">
+                                <i class="fa-solid fa-lock"></i>
+                                <p>
+                                    Stock Brokers can accept securities as margin from clients only by way
+                                    of pledge in the depository system w.e.f. September 1, 2020.
+                                </p>
+                            </div>
+
+                            <div class="alert-item">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <p>
+                                    Update your mobile number & email Id with your stock broker/depository
+                                    participant and receive OTP directly from depository on your email id
+                                    and/or mobile number to create pledge.
+                                </p>
+                            </div>
+
+                            <div class="alert-item">
+                                <i class="fa-solid fa-wallet"></i>
+                                <p>
+                                    Pay 20% upfront margin of the transaction value to trade in cash market segment.
+                                </p>
+                            </div>
+
+                            <div class="alert-item">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <p>
+                                    Investors may please refer to the Exchange's Frequently Asked Questions
+                                    (FAQs) issued vide circular reference NSE/INSP/45191 dated July 31, 2020
+                                    and NSE/INSP/45534 dated August 31, 2020 and other guidelines issued
+                                    from time to time in this regard.
+                                </p>
+                            </div>
+
+                            <div class="alert-item">
+                                <i class="fa-solid fa-file-shield"></i>
+                                <p>
+                                    Check your Securities / MF / Bonds in the consolidated account statement
+                                    issued by NSDL/CDSL every month.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <style>
+                        .investor-alert-card {
+                            background: #ffffff;
+                            border-left: 5px solid #ff9800;
+                            padding: 22px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                        }
+
+                        /* Header */
+                        .alert-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 18px;
+                        }
+
+                            .alert-header i {
+                                color: #ff9800;
+                                font-size: 20px;
+                            }
+
+                            .alert-header h3 {
+                                margin: 0;
+                                color: #172f8e;
+                                font-size: 20px;
+                            }
+
+                        /* List */
+                        .alert-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                        }
+
+                        /* Item */
+                        .alert-item {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 12px;
+                            background: #fffaf2;
+                            padding: 14px;
+                            border-radius: 10px;
+                            transition: 0.25s;
+                            border: 1px solid #ffe0b2;
+                        }
+
+                            /* Hover */
+                            .alert-item:hover {
+                                transform: translateX(5px);
+                                background: #fff3df;
+                            }
+
+                            /* Icons */
+                            .alert-item i {
+                                color: #ff9800;
+                                font-size: 16px;
+                                margin-top: 4px;
+                                min-width: 18px;
+                            }
+
+                            /* Text */
+                            .alert-item p {
+                                margin: 0;
+                                color: #444;
+                                line-height: 1.7;
+                                font-size: 14px;
+                            }
+                    </style>
+
+
+
+                    <div class="investor-info-card">
+
+                        <!-- HEADER -->
+                        <div class="info-header">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <h3>Issued in the Interest of Investors</h3>
+                        </div>
+
+                        <!-- INFO BOXES -->
+                        <div class="info-box-list">
+
+                            <!-- IPO -->
+                            <div class="info-box">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+
+                                <div class="info-content">
+                                    <h4>IPO Payment Safety</h4>
+
+                                    <p>
+                                        No need to issue cheques by investors while subscribing to IPO.
+                                        Just write the bank account number and sign in the application
+                                        form to authorise your bank to make payment in case of allotment.
+                                        No worries for refund as the money remains in investor's account.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- KYC -->
+                            <div class="info-box">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+
+                                <div class="info-content">
+                                    <h4>One Time KYC</h4>
+
+                                    <p>
+                                        KYC is a one-time exercise while dealing in securities markets.
+                                        Once KYC is done through a SEBI registered intermediary
+                                        (broker, DP, Mutual Fund etc.), you need not undergo the
+                                        same process again when approaching another intermediary.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- DEMAT SECURITY -->
+                            <div class="info-box">
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+
+                                <div class="info-content">
+                                    <h4>Prevent Unauthorized Transactions</h4>
+
+                                    <p>
+                                        Update your Mobile Number with your Depository Participant.
+                                        Receive alerts on your registered mobile for all debit and
+                                        important transactions in your demat account directly from CDSL
+                                        on the same day.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <style>
+                        .investor-info-card {
+                            background: #ffffff;
+                            border-left: 5px solid #172f8e;
+                            padding: 24px;
+                            border-radius: 14px;
+                            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                        }
+
+                        /* HEADER */
+                        .info-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            margin-bottom: 20px;
+                        }
+
+                            .info-header i {
+                                color: #172f8e;
+                                font-size: 20px;
+                            }
+
+                            .info-header h3 {
+                                margin: 0;
+                                color: #172f8e;
+                                font-size: 20px;
+                            }
+
+                        /* LIST */
+                        .info-box-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+                        }
+
+                        /* BOX */
+                        .info-box {
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 16px;
+                            background: #f8faff;
+                            padding: 16px;
+                            border-radius: 12px;
+                            transition: 0.25s;
+                            border: 1px solid #e8edff;
+                        }
+
+                            .info-box:hover {
+                                transform: translateX(5px);
+                                background: #f1f5ff;
+                            }
+
+                        /* ICON */
+                        .info-icon {
+                            width: 45px;
+                            height: 45px;
+                            background: #172f8e;
+                            color: #fff;
+                            border-radius: 10px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            flex-shrink: 0;
+                        }
+
+                            .info-icon i {
+                                font-size: 18px;
+                            }
+
+                        /* CONTENT */
+                        .info-content h4 {
+                            margin: 0 0 8px;
+                            color: #172f8e;
+                            font-size: 16px;
+                        }
+
+                        .info-content p {
+                            margin: 0;
+                            color: #444;
+                            line-height: 1.7;
+                            font-size: 14px;
+                        }
+                    </style>
+
+
+                    <div style="line-height:40px">
+
+
+
+
+                        <br /><br />
+
+                              <div class="scores-card">
+
+                                  <!-- HEADER -->
+                                  <div class="scores-header">
+                                      <i class="fa-solid fa-file-circle-check"></i>
+                                      <h3>Filing Complaints on SCORES – Easy & Quick</h3>
+                                  </div>
+
+                                  <!-- STEP LIST -->
+                                  <div class="scores-steps">
+
+                                      <!-- STEP 1 -->
+                                      <div class="score-step">
+                                          <div class="step-number">01</div>
+
+                                          <div class="step-content">
+                                              <h4>Register on SCORES Portal</h4>
+
+                                              <p>
+                                                  Create your account on the SCORES platform to file and track
+                                                  investor complaints online.
+                                              </p>
+                                          </div>
+                                      </div>
+
+                                      <!-- STEP 2 -->
+                                      <div class="score-step">
+                                          <div class="step-number">02</div>
+
+                                          <div class="step-content">
+                                              <h4>Mandatory Details Required</h4>
+
+                                              <div class="detail-tags">
+                                                  <span>Name</span>
+                                                  <span>PAN</span>
+                                                  <span>Address</span>
+                                                  <span>Mobile Number</span>
+                                                  <span>Email ID</span>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <!-- STEP 3 -->
+                                      <div class="score-step">
+                                          <div class="step-number">03</div>
+
+                                          <div class="step-content">
+                                              <h4>Benefits</h4>
+
+                                              <div class="benefit-list">
+                                                  <div>
+                                                      <i class="fa-solid fa-comments"></i>
+                                                      Effective Communication
+                                                  </div>
+
+                                                  <div>
+                                                      <i class="fa-solid fa-bolt"></i>
+                                                      Speedy Redressal of Grievances
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                  </div>
+
+                              </div>
+
+                        <style>
+                            .scores-card {
+                                background: #ffffff;
+                                border-left: 5px solid #172f8e;
+                                padding: 24px;
+                                border-radius: 14px;
+                                box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            }
+
+                            /* HEADER */
+                            .scores-header {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                margin-bottom: 24px;
+                            }
+
+                                .scores-header i {
+                                    color: #172f8e;
+                                    font-size: 22px;
+                                }
+
+                                .scores-header h3 {
+                                    margin: 0;
+                                    color: #172f8e;
+                                    font-size: 20px;
+                                }
+
+                            /* STEP LIST */
+                            .scores-steps {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 18px;
+                            }
+
+                            /* SINGLE STEP */
+                            .score-step {
+                                display: flex;
+                                gap: 18px;
+                                background: #f8faff;
+                                padding: 18px;
+                                border-radius: 12px;
+                                border: 1px solid #e7ecff;
+                                transition: 0.25s;
+                            }
+
+                                .score-step:hover {
+                                    transform: translateX(5px);
+                                    background: #f1f5ff;
+                                }
+
+                            /* STEP NUMBER */
+                            .step-number {
+                                width: 50px;
+                                height: 50px;
+                                background: #172f8e;
+                                color: #fff;
+                                border-radius: 12px;
+                                font-weight: 700;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex-shrink: 0;
+                            }
+
+                            /* CONTENT */
+                            .step-content h4 {
+                                margin: 0 0 10px;
+                                color: #172f8e;
+                                font-size: 16px;
+                            }
+
+                            .step-content p {
+                                margin: 0;
+                                color: #555;
+                                line-height: 1.7;
+                                font-size: 14px;
+                            }
+
+                            /* TAGS */
+                            .detail-tags {
+                                display: flex;
+                                flex-wrap: wrap;
+                                gap: 10px;
+                            }
+
+                                .detail-tags span {
+                                    background: #ffffff;
+                                    border: 1px solid #dce5ff;
+                                    padding: 8px 12px;
+                                    border-radius: 30px;
+                                    font-size: 13px;
+                                    color: #172f8e;
+                                }
+
+                            /* BENEFITS */
+                            .benefit-list {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 10px;
+                            }
+
+                                .benefit-list div {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    color: #444;
+                                    font-size: 14px;
+                                }
+
+                                .benefit-list i {
+                                    color: #00a67d;
+                                }
+                        </style>
+
+
+                        <br /><br />
+                              <div class="portal-card">
+
+                                  <!-- HEADER -->
+                                  <div class="portal-header">
+                                      <i class="fa-solid fa-globe"></i>
+                                      <h3>Website & Investor Grievance Links</h3>
+                                  </div>
+
+                                  <!-- PORTAL GRID -->
+                                  <div class="portal-grid">
+
+                                      <!-- NSE -->
+                                      <a href="https://www.nseindia.com/" target="_blank" class="portal-item">
+                                          <i class="fa-solid fa-chart-line"></i>
+                                          <span>NSE</span>
+                                      </a>
+
+                                      <!-- BSE -->
+                                      <a href="https://www.bseindia.com/" target="_blank" class="portal-item">
+                                          <i class="fa-solid fa-building"></i>
+                                          <span>BSE</span>
+                                      </a>
+
+                                      <!-- SEBI -->
+                                      <a href="https://www.sebi.gov.in/" target="_blank" class="portal-item">
+                                          <i class="fa-solid fa-scale-balanced"></i>
+                                          <span>SEBI</span>
+                                      </a>
+
+                                      <!-- CDSL -->
+                                      <a href="https://www.cdslindia.com/index.html" target="_blank" class="portal-item">
+                                          <i class="fa-solid fa-lock"></i>
+                                          <span>CDSL</span>
+                                      </a>
+
+                                      <!-- SCORES -->
+                                      <a href="https://scores.sebi.gov.in/" target="_blank" class="portal-item">
+                                          <i class="fa-solid fa-file-circle-check"></i>
+                                          <span>SCORES</span>
+                                      </a>
+
+                                  </div>
+
+                              </div>
+
+
+                        <style>
+                            .portal-card {
+                                background: #ffffff;
+                                border-left: 5px solid #172f8e;
+                                padding: 24px;
+                                border-radius: 14px;
+                                box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            }
+
+                            /* HEADER */
+                            .portal-header {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                margin-bottom: 22px;
+                            }
+
+                                .portal-header i {
+                                    color: #172f8e;
+                                    font-size: 22px;
+                                }
+
+                                .portal-header h3 {
+                                    margin: 0;
+                                    color: #172f8e;
+                                    font-size: 20px;
+                                }
+
+                            /* GRID */
+                            .portal-grid {
+                                display: grid;
+                                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                                gap: 15px;
+                            }
+
+                            /* ITEM */
+                            .portal-item {
+                                background: #f8faff;
+                                border: 1px solid #e6ecff;
+                                border-radius: 14px;
+                                padding: 18px;
+                                text-decoration: none;
+                                color: #172f8e;
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 12px;
+                                transition: 0.25s;
+                                min-height: 120px;
+                            }
+
+                                /* HOVER */
+                                .portal-item:hover {
+                                    background: #172f8e;
+                                    color: #ffffff;
+                                    transform: translateY(-5px);
+                                }
+
+                                /* ICON */
+                                .portal-item i {
+                                    font-size: 28px;
+                                }
+
+                                /* TEXT */
+                                .portal-item span {
+                                    font-size: 15px;
+                                    font-weight: 600;
+                                }
+                        </style>
+                        <br /><br />
+                        <div class="bank-details-card">
+
+                            <!-- HEADER -->
+                            <div class="bank-header">
+                                <i class="fa-solid fa-building-columns"></i>
+
+                                <div>
+                                    <h3>
+                                        Details Of Upstreaming Client Nodal Bank (USCNB)
+                                    </h3>
+
+                                    <p>
+                                        Accounts Maintained By Vishwas Fincap Services Pvt Ltd
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- DOWNLOAD BOX -->
+                            <a href="https://www.vishwasfincap.com/Policy/BankDetails.pdf"
+                               target="_blank"
+                               class="bank-download">
+
+                                <div class="download-left">
+                                    <i class="fa-solid fa-file-pdf"></i>
+
+                                    <div>
+                                        <h4>Bank Details</h4>
+                                        <span>View / Download PDF Document</span>
+                                    </div>
+                                </div>
+
+                                <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+
+                            </a>
+
+                        </div> 
+
+                        <style>
+                            .bank-details-card {
+                                background: #ffffff;
+                                border-left: 5px solid #00a67d;
+                                padding: 24px;
+                                border-radius: 14px;
+                                box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+                            }
+
+                            /* HEADER */
+                            .bank-header {
+                                display: flex;
+                                align-items: flex-start;
+                                gap: 14px;
+                                margin-bottom: 22px;
+                            }
+
+                                .bank-header i {
+                                    font-size: 28px;
+                                    color: #00a67d;
+                                    margin-top: 4px;
+                                }
+
+                                .bank-header h3 {
+                                    margin: 0 0 6px;
+                                    color: #172f8e;
+                                    font-size: 20px;
+                                    line-height: 1.5;
+                                }
+
+                                .bank-header p {
+                                    margin: 0;
+                                    color: #666;
+                                    font-size: 14px;
+                                }
+
+                            /* DOWNLOAD BOX */
+                            .bank-download {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                background: #f8faff;
+                                border: 1px solid #e6ecff;
+                                border-radius: 14px;
+                                padding: 18px;
+                                text-decoration: none;
+                                transition: 0.25s;
+                            }
+
+                            /* LEFT SIDE */
+                            .download-left {
+                                display: flex;
+                                align-items: center;
+                                gap: 14px;
+                            }
+
+                                /* PDF ICON */
+                                .download-left i {
+                                    font-size: 34px;
+                                    color: #e53935;
+                                }
+
+                                /* TEXT */
+                                .download-left h4 {
+                                    margin: 0 0 4px;
+                                    color: #172f8e;
+                                    font-size: 16px;
+                                }
+
+                                .download-left span {
+                                    color: #666;
+                                    font-size: 13px;
+                                }
+
+                            /* EXTERNAL ICON */
+                            .external-icon {
+                                color: #172f8e;
+                                font-size: 16px;
+                            }
+
+                            /* HOVER */
+                            .bank-download:hover {
+                                background: #eef3ff;
+                                transform: translateY(-3px);
+                            }
+                        </style>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+

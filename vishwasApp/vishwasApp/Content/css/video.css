@@ -1,0 +1,105 @@
+﻿/* SECTION */
+.section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+    .section h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .section p {
+        color: #666;
+        margin-bottom: 40px;
+    }
+
+/* GRID */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+/* VIDEO THUMB */
+.thumb {
+    position: relative;
+}
+
+    .thumb img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+/* PLAY BUTTON */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: red;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .play-btn::after {
+        content: '';
+        border-left: 18px solid white;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+    }
+
+/* CONTENT */
+.content {
+    padding: 20px;
+}
+
+    .content h3 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .content span {
+        color: #888;
+        font-size: 14px;
+    }
+
+/* HOVER OVERLAY */
+.thumb::after {
+    content: 'Watch Video';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+    .section h1 {
+        font-size: 28px;
+    }
+}

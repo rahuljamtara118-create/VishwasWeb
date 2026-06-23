@@ -1,0 +1,671 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<link href="~/Content/css/services.css" rel="stylesheet" />
+
+<!-- HERO -->
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+
+    <header class="page-title page-bg">
+
+        <div class="container">
+
+            <div class="page-title-inner">
+
+                <div class="section-title">
+
+                    <h1>
+                        CA Firm <span>Services</span>
+                    </h1>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+        
+    </header>
+
+    <nav class="breadcrumb">
+
+        <a href="/">Home</a>
+
+        <span>›</span>
+
+        <a href="/services">Services</a>
+
+        <span>›</span>
+
+        <span class="active">
+            CA Firm Services
+        </span>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================
+     CA SERVICES SECTION
+========================= -->
+<section class="ca-modern-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+
+                <div class="ca-content">
+
+                    <span class="ca-badge">
+                        Professional CA & Tax Solutions
+                    </span>
+
+                    <h2>
+                        Expert <span>CA Services</span>
+                        For Individuals & Businesses
+                    </h2>
+
+                    <p>
+                        Simplify taxation, accounting, GST filing,
+                        company registration, and financial compliance
+                        with our trusted Chartered Accountant services.
+                    </p>
+
+                    <div class="ca-feature-grid">
+
+                        <div class="ca-feature-box">
+
+                            <div class="feature-icon">
+                                <i class="fa fa-file-text"></i>
+                            </div>
+
+                            <div>
+                                <h5>GST & Tax Filing</h5>
+                                <p>
+                                    Hassle-free GST registration and
+                                    income tax return filing services.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="ca-feature-box">
+
+                            <div class="feature-icon">
+                                <i class="fa fa-building"></i>
+                            </div>
+
+                            <div>
+                                <h5>Business Registration</h5>
+                                <p>
+                                    Company, LLP, MSME and startup
+                                    registration support.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="ca-feature-box">
+
+                            <div class="feature-icon">
+                                <i class="fa fa-line-chart"></i>
+                            </div>
+
+                            <div>
+                                <h5>Financial Advisory</h5>
+                                <p>
+                                    Expert guidance for taxation,
+                                    compliance and business growth.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ca-stats">
+
+                        <div class="ca-stat-card">
+                            <h3>5000+</h3>
+                            <span>Tax Filings</span>
+                        </div>
+
+                        <div class="ca-stat-card">
+                            <h3>1000+</h3>
+                            <span>Business Clients</span>
+                        </div>
+
+                        <div class="ca-stat-card">
+                            <h3>99%</h3>
+                            <span>Client Satisfaction</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT QUERY FORM -->
+            <div class="col-lg-6">
+
+                <div class="ca-form-wrapper">
+
+                    <div class="form-header">
+
+                        <span class="form-small-title">
+                            Free Consultation
+                        </span>
+
+                        <h3>
+                            Request A Callback
+                        </h3>
+
+                        <p>
+                            Get expert CA guidance for GST,
+                            tax filing, compliance, and business setup.
+                        </p>
+
+                    </div>
+
+                    <div class="ca-query-form">
+
+                        
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <input type="text"
+                                       id="FullName"
+                                       name="FullName"
+                                       placeholder="Full Name"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <input type="tel"
+                                       id="MobileNumber"
+                                       name="MobileNumber"
+                                       placeholder="Mobile Number"
+                                       pattern="[0-9]{10}"
+                                       maxlength="10"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <input type="email"
+                                       id="EmailAddress"
+                                       name="EmailAddress"
+                                       placeholder="Email Address"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <select id="InsuranceType"
+                                        name="InsuranceType"
+                                        required>
+
+                                    <option value="">
+                                        Select Service
+                                    </option>
+
+                                    <option>
+                                        GST Filing
+                                    </option>
+
+                                    <option>
+                                        Income Tax Return
+                                    </option>
+
+                                    <option>
+                                        Company Registration
+                                    </option>
+
+                                    <option>
+                                        Audit & Compliance
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-12 mb-3">
+
+                                <textarea id="Message"
+                                          name="Message"
+                                          placeholder="Your Message (Optional)">
+                </textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <button type="submit"
+                                        class="ca-submit-btn" id="submitBtn">
+
+                                    <i class="fa fa-lock"></i>
+                                    Submit Securely
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Loader -->
+                    <div id="loaderPopup" class="loader-popup">
+
+                        <div class="loader-box">
+                            <div class="spinner"></div>
+                            <p>Please wait... Submitting your request</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CSS
+========================= -->
+
+<style>
+
+    .loader-popup {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .loader-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        width: 300px;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid #007bff;
+        border-radius: 50%;
+        margin: auto;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+.ca-modern-section{
+    padding:90px 0;
+    background:linear-gradient(to bottom,#f7fbff,#ffffff);
+    overflow:hidden;
+    position:relative;
+}
+
+.ca-modern-section::before{
+    content:'';
+    position:absolute;
+    width:420px;
+    height:420px;
+    background:rgba(13,110,253,0.05);
+    border-radius:50%;
+    top:-150px;
+    left:-100px;
+}
+
+.ca-content{
+    position:relative;
+    z-index:2;
+}
+
+.ca-badge{
+    display:inline-block;
+    background:#edf4ff;
+    color:#132464;
+    padding:10px 18px;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:18px;
+}
+
+.ca-content h2{
+    font-size:48px;
+    line-height:1.3;
+    font-weight:700;
+    color:#111;
+    margin-bottom:22px;
+}
+
+.ca-content h2 span{
+    color:#132464;
+}
+
+.ca-content p{
+    color:#666;
+    line-height:1.9;
+    margin-bottom:30px;
+    font-size:16px;
+}
+
+.ca-feature-grid{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    margin-bottom:35px;
+}
+
+.ca-feature-box{
+    display:flex;
+    gap:18px;
+    background:#fff;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.feature-icon{
+    width:60px;
+    height:60px;
+    border-radius:16px;
+    background:#132464;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    flex-shrink:0;
+}
+
+.ca-feature-box h5{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:8px;
+    color:#111;
+}
+
+.ca-feature-box p{
+    margin:0;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.ca-stats{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.ca-stat-card{
+    background:#fff;
+    padding:20px 28px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    text-align:center;
+    min-width:140px;
+}
+
+.ca-stat-card h3{
+    font-size:30px;
+    color:#132464;
+    margin-bottom:5px;
+    font-weight:700;
+}
+
+.ca-stat-card span{
+    font-size:14px;
+    color:#666;
+}
+
+/* FORM */
+
+.ca-form-wrapper{
+    background:#fff;
+    padding:45px;
+    border-radius:28px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.08);
+    position:relative;
+    z-index:2;
+}
+
+.form-small-title{
+    display:inline-block;
+    background:#eef5ff;
+    color:#132464;
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:18px;
+}
+
+.form-header h3{
+    font-size:34px;
+    font-weight:700;
+    color:#111;
+    margin-bottom:15px;
+}
+
+.form-header p{
+    color:#666;
+    line-height:1.7;
+    margin-bottom:28px;
+}
+
+.ca-query-form input,
+.ca-query-form select,
+.ca-query-form textarea{
+    width:100%;
+    border:1px solid #dfe5ec;
+    border-radius:14px;
+    padding:15px 18px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s ease;
+}
+
+.ca-query-form input:focus,
+.ca-query-form select:focus,
+.ca-query-form textarea:focus{
+    border-color:#132464;
+    box-shadow:0 0 0 4px rgba(13,110,253,0.1);
+}
+
+.ca-query-form textarea{
+    min-height:120px;
+    resize:none;
+}
+
+.ca-submit-btn{
+    width:100%;
+    border:none;
+    background:#132464;
+    color:#fff;
+    padding:16px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.ca-submit-btn:hover{
+    background:#0056d6;
+    transform:translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@@media(max-width:991px){
+
+    .ca-content h2{
+        font-size:38px;
+    }
+
+    .ca-form-wrapper{
+        padding:35px;
+    }
+
+}
+
+@@media(max-width:767px){
+
+    .ca-modern-section{
+        padding:60px 0;
+    }
+
+    .ca-content h2{
+        font-size:30px;
+    }
+
+    .form-header h3{
+        font-size:26px;
+    }
+
+    .ca-form-wrapper{
+        padding:25px;
+    }
+
+    .ca-feature-box{
+        flex-direction:column;
+    }
+
+    .ca-stats{
+        gap:12px;
+    }
+
+    .ca-stat-card{
+        flex:1;
+        min-width:110px;
+        padding:18px;
+    }
+
+}
+
+</style>
+
+<script>
+
+    $("#submitBtn").click(function (e) {
+        debugger;
+        e.preventDefault();
+
+        var formData = {
+            FullName: $("#FullName").val().trim(),
+            Mobile: $("#MobileNumber").val().trim(),
+            Email: $("#EmailAddress").val().trim(),
+            Interest: $("#InsuranceType").val(),
+            Query: $("#Message").val().trim()
+        };
+
+        // Basic Validation
+        if (formData.FullName === "" || formData.Mobile === "") {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Required',
+                text: 'Please fill all required fields.'
+            });
+            return;
+        }
+
+        // Show loader
+        $("#loaderPopup").css("display", "flex");
+
+        // Disable button
+        $("#submitBtn").prop("disabled", true);
+
+        $.ajax({
+            url: '/cafirm/SaveInquiry',
+            type: 'POST',
+            data: formData,
+
+            success: function (response) {
+
+                if (response.success) {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Inquiry Submitted Successfully',
+                        confirmButtonColor: '#3085d6'
+                    });
+
+                    // Clear form
+                    $("#FullName").val('');
+                    $("#MobileNumber").val('');
+                    $("#EmailAddress").val('');
+                    $("#InsuranceType").prop('selectedIndex', 0);
+                    $("#Message").val('');
+
+                } else {
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: response.message || 'Something went wrong!'
+                    });
+                }
+            },
+
+            error: function () {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Error occurred while saving data.'
+                });
+            },
+
+            complete: function () {
+
+                // Hide loader
+                $("#loaderPopup").hide();
+
+                // Enable button again
+                $("#submitBtn").prop("disabled", false);
+            }
+        });
+
+    });
+
+</script>

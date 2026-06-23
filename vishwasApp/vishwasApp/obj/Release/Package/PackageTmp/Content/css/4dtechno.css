@@ -1,0 +1,299 @@
+﻿.breadcrumb {
+    font-size: 14px;
+    color: #777;
+}
+
+    .breadcrumb a {
+        text-decoration: none;
+        color: #1a73e8;
+    }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+    .breadcrumb span {
+        margin: 0 6px;
+    }
+
+    .breadcrumb .active {
+        color: #333;
+        font-weight: 500;
+    }
+
+
+
+/* Toggle Button */
+.access-toggle {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #333;
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px 0 0 8px;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+/* Toolbar */
+.access-toolbar {
+    position: fixed;
+    right: -90px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    background: #eee;
+    padding: 12px;
+    border-radius: 15px 0 0 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: 0.3s;
+    z-index: 9998;
+}
+
+    .access-toolbar.open {
+        right: 0;
+    }
+
+    /* Buttons */
+    .access-toolbar button {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background: #a8a8a8;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: #ccc;
+}
+
+/* Theme Buttons */
+.theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #aaa;
+    cursor: pointer;
+}
+
+    .theme-btn.black {
+        background: #000 !important;
+        color: #fff !important;
+    }
+
+    .theme-btn.white {
+        background: #fff !important;
+    }
+
+    .theme-btn.yellow {
+        background: #ffeb3b !important;
+    }
+
+    .theme-btn.blue {
+        background: #90caf9 !important;
+    }
+
+    .theme-btn.orange {
+        background: #ffa726 !important;
+    }
+
+    .theme-btn.active {
+        border: 3px solid #000;
+        transform: scale(1.1);
+    }
+
+/* THEMES */
+body.black-theme {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+    /* ALL TEXT FIX */
+    body.black-theme,
+    body.black-theme p,
+    body.black-theme span,
+    body.black-theme div,
+    body.black-theme h1,
+    body.black-theme h2,
+    body.black-theme h3,
+    body.black-theme h4,
+    body.black-theme h5,
+    body.black-theme h6,
+    body.black-theme label {
+        color: #fff !important;
+    }
+
+        /* Links alag se */
+        body.black-theme a {
+            color: #4da6ff !important;
+        }
+
+        /* Input / textbox */
+        body.black-theme input,
+        body.black-theme textarea,
+        body.black-theme select {
+            background: #222 !important;
+            color: #fff !important;
+            border: 1px solid #555;
+        }
+
+body.white-theme {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+body.yellow-theme {
+    background: #fffb99 !important;
+    color: #000 !important;
+}
+
+body.blue-theme {
+    background: #cfe7ff !important;
+    color: #000 !important;
+}
+
+body.orange-theme {
+    background: #ffcc80 !important;
+    color: #000 !important;
+}
+
+html {
+    font-size: 16px;
+}
+
+/* 🔥 Sab pe apply */
+body,
+input,
+textarea,
+select,
+P,
+a,
+button {
+    font-size: 1rem !important;
+}
+
+
+
+.fix_left {
+    z-index: 10000;
+    width: 25px;
+    height: 205px;
+    position: absolute;
+    top: 160px;
+    left: 0px;
+    background-color: #0070b1;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    border-top: solid 1px white;
+    border-right: solid 1px white;
+    border-bottom: solid 1px white;
+}
+
+.vertical_txt {
+    width: 100%;
+    float: left;
+    margin-left: 5px;
+    height: 14px;
+    color: #fff;
+}
+
+.vertical_txt_first {
+    width: 100%;
+    float: left;
+    margin-left: 5px;
+    margin-top: 5px;
+    height: 16px;
+    color: #fff;
+}
+
+.fix_right {
+    position: fixed;
+    right: 0;
+    top: 245px;
+    width: 165px;
+    z-index: 10000;
+}
+
+.fix_left_icon {
+    margin: 10px 0px;
+}
+
+.imgfix {
+    width: 25px;
+    display: block;
+    float: left;
+    margin: 0 5px;
+}
+
+.widdiv {
+    width: 115px;
+    line-height: 15px;
+    float: left;
+    display: block;
+}
+
+.fix_left_btn {
+    width: 165px;
+    height: 51px;
+    background-color: #0070b1;
+    margin-top: 2px;
+    overflow: hidden;
+}
+
+.fix_right_txt {
+    color: #fff;
+    font-size: 13px;
+}
+
+.footer_gry_bg {
+    background: #d1d3d4;
+    height: 50px;
+}
+
+.nopad {
+    padding: 0px !important;
+}
+
+.attn_invstrs {
+    background: #0085d4;
+    color: #fff;
+    font-size: 16px;
+    padding-top: 10px;
+    text-align: center;
+    height: 50px;
+}
+
+.atn_invst_tyms {
+    color: #000;
+    font-size: 14px;
+    padding-top: 7px;
+}
+
+.page-bg {
+    padding: 30px 0 30px !important;
+    background: linear-gradient(130deg, #112051 0%, #1c3391 100%) !important;
+}
+
+.main-nav nav .navbar-nav .nav-item a:hover, .main-nav nav .navbar-nav .nav-item a:focus, .main-nav nav .navbar-nav .nav-item a.active {
+    color: #026aac;
+}
+
+/* Index Page*/
+
+
+
+
+/*  about us*/
+
+
+
+
+/*video*/

@@ -1,0 +1,457 @@
+﻿@model List<vishwasApp.Models.common.BlogItem>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1> Insights & Market Updates</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+
+
+
+<section class="blog-section py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            @foreach (var blog in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="modern-blog-card">
+
+                        <!-- IMAGE -->
+                        <div class="blog-image">
+
+                            <img src="@blog.thumbnail"
+                                 alt="blog">
+
+                            <div class="blog-overlay">
+
+                                <span class="blog-tag">
+                                    @blog.summary
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CONTENT -->
+                        <div class="blog-content">
+
+                            <div class="blog-date">
+
+                                <i class="far fa-calendar-alt"></i>
+
+                                @blog.postdate
+
+                            </div>
+
+                            <h3>
+                                @blog.heading
+                            </h3>
+
+                            <p>
+                                @blog.summary
+                            </p>
+
+                            <a href="javascript:void(0);"
+                               class="read-btn open-blog"
+                               data-url="@blog.posturl">
+
+                                Read More
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                }
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-wrapper text-center mt-5">
+
+            <ul class="custom-pagination">
+
+                <!-- PREVIOUS -->
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li>
+
+                        <a href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })">
+
+                            <i class="fa fa-angle-left"></i>
+
+                        </a>
+
+                    </li>
+                }
+
+                <!-- PAGE NUMBER -->
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="@(i == ViewBag.CurrentPage ? "active" : "")">
+
+                        <a href="@Url.Action("Index", new { page = i })">
+
+                            @i
+
+                        </a>
+
+                    </li>
+                }
+
+                <!-- NEXT -->
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li>
+
+                        <a href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })">
+
+                            <i class="fa fa-angle-right"></i>
+
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+
+
+<div class="modal fade" id="blogModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Blog Details</h5>
+
+                <div class="d-flex gap-2">
+
+                    <!-- TEXT CLOSE BUTTON -->
+                    <button type="button" class="btn btn-danger btn-sm"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                    <!-- ICON CLOSE BUTTON (Bootstrap default) -->
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+
+                </div>
+
+            </div>
+
+            <div class="modal-body p-0" style="height:80vh;">
+                <iframe id="blogFrame"
+                        src=""
+                        style="width:100%; height:100%; border:none;">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = new bootstrap.Modal(document.getElementById('blogModal'));
+    const iframe = document.getElementById("blogFrame");
+
+    document.querySelectorAll(".open-blog").forEach(btn => {
+        btn.addEventListener("click", function () {
+
+            let url = this.getAttribute("data-url");
+
+            iframe.src = url;   // load inside iframe
+            modal.show();       // open modal
+
+        });
+    });
+
+    // optional: clear iframe on close
+    document.getElementById('blogModal')
+        .addEventListener('hidden.bs.modal', function () {
+            iframe.src = "";
+        });
+
+});
+</script>
+
+<style>
+    .modern-blog-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: 0.4s;
+        height: 100%;
+    }
+
+        .modern-blog-card:hover {
+            transform: translateY(-8px);
+        }
+
+    .blog-image {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .blog-image img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+    .blog-overlay {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+    }
+
+    .blog-tag {
+        background: #112051;
+        color: #fff;
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+    }
+
+    .blog-content {
+        padding: 25px;
+    }
+
+    .blog-date {
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+    .blog-content h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #112051;
+        margin-bottom: 15px;
+    }
+
+    .blog-content p {
+        color: #666;
+        line-height: 28px;
+    }
+
+    .read-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background: #112051;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+    }
+
+    .pagination-wrapper {
+        margin-top: 50px;
+    }
+
+    .custom-pagination {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 0;
+    }
+
+        .custom-pagination li a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 50%;
+            text-decoration: none;
+            color: #112051;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+            .custom-pagination li.active a,
+            .custom-pagination li a:hover {
+                background: #112051;
+                color: #fff;
+            }
+
+    .blog-section {
+        background: #f5f7fb;
+    }
+
+    .section-title h2 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #112051;
+        margin-top: 15px;
+    }
+
+    .section-title p {
+        color: #666;
+        max-width: 700px;
+        margin: auto;
+        line-height: 30px;
+    }
+
+    .blog-badge {
+        background: #112051;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-size: 13px;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .blog-card {
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        transition: 0.4s;
+    }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .blog-image {
+        overflow: hidden;
+    }
+
+        .blog-image img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+    .blog-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .blog-content {
+        padding: 28px;
+    }
+
+    .blog-date {
+        color: #0d6efd;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .blog-content h4 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #112051;
+        line-height: 34px;
+        margin-bottom: 15px;
+    }
+
+    .blog-content p {
+        color: #666;
+        line-height: 28px;
+        margin-bottom: 22px;
+    }
+
+    .read-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        background: #112051;
+        color: #fff;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .read-more-btn:hover {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+    /* PAGINATION */
+
+    .pagination-wrapper {
+        margin-top: 60px;
+    }
+
+    .custom-pagination {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+        .custom-pagination li a {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            color: #112051;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+            .custom-pagination li.active a,
+            .custom-pagination li a:hover {
+                background: #112051;
+                color: #fff;
+                transform: translateY(-3px);
+            }
+
+    /* MOBILE */
+
+    @@media(max-width:768px) {
+
+        .section-title h2 {
+            font-size: 30px;
+        }
+
+        .blog-content h4 {
+            font-size: 20px;
+            line-height: 30px;
+        }
+    }
+</style>
+

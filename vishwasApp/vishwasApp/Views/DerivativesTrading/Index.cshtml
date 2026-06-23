@@ -1,0 +1,484 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="~/Content/css/services.css" rel="stylesheet" />
+<script>
+    function showLoader() {
+        Swal.fire({
+            title: 'Please wait...',
+            text: 'Sending your request',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+</script>
+
+
+
+
+<!-- PAGE TITLE -->
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Derivatives <span>Trading</span></h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/downloads">Services</a>
+        <span>›</span>
+        <span class="active">Derivatives Trading</span>
+    </nav>
+</section>
+
+
+<!-- ABOUT DERIVATIVES -->
+<section class="equity-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+
+                <div class="equity-content">
+
+                    <span class="mini-title">Advanced Trading Solutions</span>
+
+                    <h2>
+                        What is <span>Derivatives Trading?</span>
+                    </h2>
+
+                    <p>
+                        Derivatives trading involves buying and selling financial
+                        contracts such as Futures and Options based on underlying
+                        assets like stocks, indices, commodities, or currencies.
+                    </p>
+
+                    <p>
+                        It enables traders to hedge risks, leverage positions,
+                        and take advantage of market movements in both rising
+                        and falling conditions.
+                    </p>
+
+                    <p>
+                        With Vishwas Fincap, you gain access to powerful trading
+                        platforms, expert market insights, advanced charting tools,
+                        and strategic support for derivatives trading.
+                    </p>
+
+                    <a href="https://myaccount.vishwasfincap.com/onboarding"
+                       class="equity-btn">
+                        Start Trading
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT CARD -->
+            <div class="col-lg-6">
+
+                <div class="highlight-card">
+
+                    <div class="card-header-custom">
+
+                        <div class="icon-box">
+                            <i class="fa fa-line-chart"></i>
+                        </div>
+
+                        <h4>Key Highlights</h4>
+
+                    </div>
+
+                    <div class="highlight-list">
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Trade in Futures & Options</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Advanced risk management tools</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Real-time derivatives market insights</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Low latency trading platform</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Expert trading & hedging support</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="section-title text-center">
+
+            <span class="sub-title">
+                Why Choose Derivatives Trading
+            </span>
+
+            <h2>
+                Benefits of <span>Derivatives Trading</span>
+            </h2>
+
+            <p>
+                Explore flexible trading opportunities with leverage,
+                hedging strategies, and efficient capital utilization.
+            </p>
+
+        </div>
+
+        <!-- BENEFIT CARDS -->
+        <div class="row g-4 mt-2">
+
+            <!-- CARD 1 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        📈
+                    </div>
+
+                    <h4>Leverage Trading</h4>
+
+                    <p>
+                        Control larger market positions with
+                        comparatively lower capital investment.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        🛡️
+                    </div>
+
+                    <h4>Risk Hedging</h4>
+
+                    <p>
+                        Protect your investment portfolio
+                        against adverse market fluctuations.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        ⚡
+                    </div>
+
+                    <h4>Market Opportunities</h4>
+
+                    <p>
+                        Earn potential profits in both
+                        bullish and bearish market conditions.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+<section class="work-process-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="process-title text-center">
+
+            <span class="process-badge">
+                Trading Process
+            </span>
+
+            <h2>
+                How It <span>Works</span>
+            </h2>
+
+            <p>
+                Begin your derivatives trading journey with
+                secure onboarding and seamless execution.
+            </p>
+
+        </div>
+
+        <!-- PROCESS STEPS -->
+        <div class="row process-wrapper">
+
+            <!-- STEP 1 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-user-plus"></i>
+                    </div>
+
+                    <h4>Open Account</h4>
+
+                    <p>
+                        Complete your trading and derivatives
+                        account setup with easy documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-bank"></i>
+                    </div>
+
+                    <h4>Add Margin</h4>
+
+                    <p>
+                        Deposit margin funds securely
+                        to activate derivatives trading.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-area-chart"></i>
+                    </div>
+
+                    <h4>Trade Contracts</h4>
+
+                    <p>
+                        Buy and sell Futures & Options
+                        contracts using smart trading tools.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-trophy"></i>
+                    </div>
+
+                    <h4>Manage Profits</h4>
+
+                    <p>
+                        Monitor positions, manage risks,
+                        and maximize trading opportunities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Query Form -->
+<section class="query-section">
+    <div class="container">
+
+        <div class="query-wrapper">
+
+            <div class="row align-items-center g-4">
+
+                <!-- LEFT FORM -->
+                <div class="col-lg-6">
+
+                    <div class="query-form-box">
+
+                        <span class="query-tag">
+                            Contact Us
+                        </span>
+
+                        <h2>
+                            Ask Your <span>Query</span>
+                        </h2>
+
+                        <p>
+                            Our experts are here to help you with all your
+                            trading and investment related questions.
+                        </p>
+
+                        <div class="form-group-custom">
+                            <input type="text"
+                                   class="query-input"
+                                   placeholder="Full Name">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <input type="email"
+                                   class="query-input"
+                                   placeholder="Email Address">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <input type="text"
+                                   class="query-input"
+                                   placeholder="Mobile Number">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <textarea class="query-input query-textarea"
+                                      rows="5"
+                                      placeholder="Write Your Query"></textarea>
+                        </div>
+
+                        <button class="query-btn">
+                            Submit Query
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT CTA -->
+                <div class="col-lg-6">
+
+                    <div class="investment-card">
+
+                        <div class="shape-circle"></div>
+
+                        <span class="investment-badge">
+                            Investment Platform
+                        </span>
+
+                        <h2>
+                            Start Your <br>
+                            Investment Journey
+                        </h2>
+
+                        <p>
+                            Open your trading account and unlock
+                            smarter investing opportunities with
+                            Vishwas Fincap.
+                        </p>
+
+                        <a href="https://myaccount.vishwasfincap.com/onboarding"
+                           target="_blank"
+                           class="investment-btn">
+                            Open Account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+

@@ -1,0 +1,987 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="~/Content/css/services.css" rel="stylesheet" />
+<script>
+    function showLoader() {
+        Swal.fire({
+            title: 'Please wait...',
+            text: 'Sending your request',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+</script>
+
+
+<!-- PAGE TITLE -->
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Equity <span>Trading</span></h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/downloads">Services</a>
+        <span>›</span>
+        <span class="active">Equity Trading</span>
+    </nav>
+</section>
+
+
+<!-- =========================
+     SHARE MARKET SERVICES
+========================= -->
+<!-- MARKET SERVICES SECTION -->
+<section class="market-services-section">
+
+    <div class="container">
+
+        <!-- HEADING -->
+        <div class="market-heading text-center">
+
+            <span class="market-tag">
+                Smart Investment Solutions
+            </span>
+
+            <h2>
+                Explore Our <span>Share Market Services</span>
+            </h2>
+
+            <p>
+                Start your investment journey with secure trading platforms,
+                advanced research tools, and expert financial support.
+            </p>
+
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-5">
+
+                <div class="market-content-card">
+
+                    <div class="market-icon">
+                        <i class="fa fa-line-chart"></i>
+                    </div>
+
+                    <h3>
+                        Invest Smarter With Vishwas Fincap
+                    </h3>
+
+                    <p>
+                        We provide complete investment and trading solutions
+                        including Equity Trading, Derivative Trading,
+                        Commodity Trading, and Demat Account services
+                        with advanced technology and trusted support.
+                    </p>
+
+                    <div class="market-points">
+
+                        <div class="point-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Fast & Secure Trading Platform</span>
+                        </div>
+
+                        <div class="point-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Real-Time Market Insights</span>
+                        </div>
+
+                        <div class="point-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Low Brokerage & Quick Execution</span>
+                        </div>
+
+                        <div class="point-item">
+                            <i class="fa fa-check-circle"></i>
+                            <span>Dedicated Relationship Support</span>
+                        </div>
+
+                    </div>
+
+                    <a href="https://myaccount.vishwasfincap.com/onboarding"
+                       class="market-btn">
+
+                        Open Free Demat Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SERVICES -->
+            <div class="col-lg-7">
+
+                <div class="row g-4">
+
+                    <!-- EQUITY -->
+                    <div class="col-md-6">
+
+                        <div class="service-card">
+
+                            <div class="service-icon equity-bg">
+                                <i class="fa fa-bar-chart"></i>
+                            </div>
+
+                            <h4>
+                                Equity Trading
+                            </h4>
+
+                            <p>
+                                Buy and sell shares of listed companies
+                                in NSE & BSE with real-time execution
+                                and advanced charting tools.
+                            </p>
+
+                            <ul>
+                                <li>Intraday & Delivery Trading</li>
+                                <li>Live Market Updates</li>
+                                <li>Research & Analysis</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DERIVATIVE -->
+                    <div class="col-md-6">
+
+                        <div class="service-card">
+
+                            <div class="service-icon derivative-bg">
+                                <i class="fa fa-area-chart"></i>
+                            </div>
+
+                            <h4>
+                                Derivative Trading
+                            </h4>
+
+                            <p>
+                                Trade Futures & Options with powerful
+                                risk management tools and expert support.
+                            </p>
+
+                            <ul>
+                                <li>F&O Trading Platform</li>
+                                <li>Margin Benefits</li>
+                                <li>Risk Management Tools</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DEMAT -->
+                    <div class="col-md-6">
+
+                        <div class="service-card">
+
+                            <div class="service-icon demat-bg">
+                                <i class="fa fa-university"></i>
+                            </div>
+
+                            <h4>
+                                Demat Account
+                            </h4>
+
+                            <p>
+                                Securely hold your shares and investments
+                                digitally with easy portfolio access.
+                            </p>
+
+                            <ul>
+                                <li>Paperless Account Opening</li>
+                                <li>Safe & Secure Holdings</li>
+                                <li>Easy Portfolio Tracking</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COMMODITY -->
+                    <div class="col-md-6">
+
+                        <div class="service-card">
+
+                            <div class="service-icon commodity-bg">
+                                <i class="fa fa-money"></i>
+                            </div>
+
+                            <h4>
+                                Commodity Trading
+                            </h4>
+
+                            <p>
+                                Trade Gold, Silver, Crude Oil and more
+                                on trusted commodity exchanges.
+                            </p>
+
+                            <ul>
+                                <li>MCX Trading Access</li>
+                                <li>Commodity Insights</li>
+                                <li>Advanced Trading Tools</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+<section class="section why-choose-section">
+
+    <div class="container">
+
+        <div class="section-title text-center">
+
+            <span class="market-tag">
+                Why Choose Us
+            </span>
+
+            <h2>
+                Trusted Trading Partner For Modern Investors
+            </h2>
+
+            <p>
+                Experience seamless investing with advanced technology,
+                transparent pricing, and personalized financial guidance.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa fa-shield"></i>
+                    </div>
+
+                    <h4>Safe & Secure</h4>
+
+                    <p>
+                        Your investments and data are protected with
+                        enterprise-grade security systems.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+
+                    <h4>Fast Execution</h4>
+
+                    <p>
+                        Experience lightning-fast order execution
+                        with reliable trading infrastructure.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa fa-users"></i>
+                    </div>
+
+                    <h4>Expert Support</h4>
+
+                    <p>
+                        Get dedicated relationship managers and
+                        professional investment assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section contact-section" style="background:var(--bg-alt);">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+            <!-- LEFT -->
+            <div>
+
+                <span class="market-tag">
+                    Need Assistance?
+                </span>
+
+                <h2>
+                    Have Questions Before You Start?
+                </h2>
+
+                <p>
+                    Our team is happy to walk you through account opening,
+                    brokerage, leverage, or any other equity trading question.
+                </p>
+
+                <ul class="feature-list">
+
+                    <li>
+                        <i class="fa fa-check-circle"></i>
+                        Free 1-on-1 onboarding call
+                    </li>
+
+                    <li>
+                        <i class="fa fa-check-circle"></i>
+                        Live demo of the trading platform
+                    </li>
+
+                    <li>
+                        <i class="fa fa-check-circle"></i>
+                        Customised brokerage quote for active traders
+                    </li>
+
+                    <li>
+                        <i class="fa fa-check-circle"></i>
+                        No-obligation consultation
+                    </li>
+
+                </ul>
+
+                <div class="ssl-note-inline">
+                    🔒 256-bit SSL Encrypted · Your data is safe
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="contact-card">
+
+                <h3>
+                    Request a Callback
+                </h3>
+
+                <div class="contact-form">
+
+                    <input type="text"
+                           id="fullName"
+                           placeholder="Full Name"
+                           required>
+
+                    <input type="tel"
+                           id="mobile"
+                           placeholder="Mobile Number"
+                           required
+                           pattern="[0-9]{10}"
+                           maxlength="10">
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Email Address"
+                           required>
+
+                    <select id="interest">
+
+                        <option>I'm interested in equity trading</option>
+
+                        <option>I want to switch from another broker</option>
+
+                        <option>I'm a first-time investor</option>
+
+                        <option>I need bulk-trade brokerage quote</option>
+
+                    </select>
+
+                    <textarea id="query"
+                              placeholder="Your query (optional)"></textarea>
+
+                    <button class="btn btn-primary"
+                            type="button"
+                            id="submitBtn"
+                            style="justify-content:center;">
+
+                        🔒 Submit Securely
+
+                    </button>
+
+                </div>
+
+                <!-- Loader -->
+                <div id="loaderPopup" class="loader-popup">
+
+                    <div class="loader-box">
+                        <div class="spinner"></div>
+                        <p>Please wait... Submitting your request</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+    <style >
+
+    .loader-popup {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .loader-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        width: 300px;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid #007bff;
+        border-radius: 50%;
+        margin: auto;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+        /* =========================
+       MARKET SERVICES SECTION
+    ========================= */
+        .market-services-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .market-heading {
+            margin-bottom: 50px;
+        }
+
+        .market-tag {
+            display: inline-block;
+            background: #eef4ff;
+            color: #132464;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .market-heading h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 18px;
+        }
+
+            .market-heading h2 span {
+                color: #132464;
+            }
+
+        .market-heading p {
+            max-width: 700px;
+            margin: auto;
+            color: #666;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* LEFT CARD */
+
+        .market-content-card {
+            background: #0d1b2a;
+            padding: 40px;
+            border-radius: 24px;
+            height: 100%;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .market-content-card::before {
+                content: '';
+                position: absolute;
+                width: 180px;
+                height: 180px;
+                background: rgba(255,255,255,0.05);
+                border-radius: 50%;
+                top: -60px;
+                right: -60px;
+            }
+
+        .market-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .market-content-card h3 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .market-content-card p {
+            color: #d6d6d6;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .market-points {
+            margin-bottom: 35px;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+            .point-item i {
+                color: #00d084;
+                font-size: 18px;
+            }
+
+        .market-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #132464;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+            .market-btn:hover {
+                background: #0056d6;
+                color: #fff;
+                transform: translateY(-3px);
+            }
+
+        /* SERVICE CARDS */
+
+        .service-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 22px;
+            padding: 32px;
+            height: 100%;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+            .service-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+            }
+
+        .service-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 22px;
+            color: #fff;
+        }
+
+        .equity-bg {
+            background: #132464;
+        }
+
+        .derivative-bg {
+            background: #6610f2;
+        }
+
+        .demat-bg {
+            background: #20c997;
+        }
+
+        .commodity-bg {
+            background: #fd7e14;
+        }
+
+        .service-card h4 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .service-card ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+            .service-card ul li {
+                margin-bottom: 10px;
+                color: #333;
+                font-size: 15px;
+            }
+
+        /* =========================
+       WHY CHOOSE US
+    ========================= */
+
+        .why-choose-section {
+            padding: 80px 0;
+            background: #f8f9fc;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+            .section-title h2 {
+                font-size: 40px;
+                font-weight: 700;
+                margin-bottom: 15px;
+            }
+
+            .section-title p {
+                color: #666;
+                max-width: 700px;
+                margin: auto;
+                line-height: 1.8;
+            }
+
+        .why-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            height: 100%;
+            transition: 0.3s ease;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.04);
+        }
+
+            .why-card:hover {
+                transform: translateY(-6px);
+            }
+
+        .why-icon {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            margin-bottom: 22px;
+            border-radius: 18px;
+            background: #eef4ff;
+            color: #132464;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .why-card h4 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .why-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* =========================
+       CONTACT SECTION
+    ========================= */
+
+        .contact-section {
+            padding: 90px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+            .contact-grid h2 {
+                font-size: 42px;
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            .contact-grid p {
+                color: #666;
+                line-height: 1.8;
+                margin-bottom: 25px;
+            }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px;
+        }
+
+            .feature-list li {
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #333;
+                font-size: 16px;
+            }
+
+            .feature-list i {
+                color: #00b894;
+                font-size: 18px;
+            }
+
+        .ssl-note-inline {
+            background: #e9f7ef;
+            color: #198754;
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+            .contact-card h3 {
+                font-size: 30px;
+                font-weight: 700;
+                margin-bottom: 25px;
+            }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+            .contact-form input,
+            .contact-form select,
+            .contact-form textarea {
+                width: 100%;
+                padding: 15px 18px;
+                border: 1px solid #dcdcdc;
+                border-radius: 12px;
+                font-size: 15px;
+                outline: none;
+                transition: 0.3s ease;
+            }
+
+                .contact-form input:focus,
+                .contact-form select:focus,
+                .contact-form textarea:focus {
+                    border-color: #132464;
+                    box-shadow: 0 0 0 4px rgba(13,110,253,0.1);
+                }
+
+            .contact-form textarea {
+                min-height: 120px;
+                resize: none;
+            }
+
+        .btn-primary {
+            background: #132464;
+            color: #fff;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .btn-primary:hover {
+                background: #0056d6;
+                transform: translateY(-2px);
+            }
+
+        /* =========================
+       RESPONSIVE
+    ========================= */
+
+        @@media(max-width:991px) {
+
+            .market-heading h2,
+            .section-title h2,
+            .contact-grid h2 {
+                font-size: 34px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media(max-width:767px) {
+
+            .market-services-section,
+            .why-choose-section,
+            .contact-section {
+                padding: 60px 0;
+            }
+
+            .market-heading h2,
+            .section-title h2,
+            .contact-grid h2 {
+                font-size: 28px;
+            }
+
+            .market-content-card,
+            .contact-card,
+            .service-card,
+            .why-card {
+                padding: 25px;
+            }
+
+                .market-content-card h3,
+                .contact-card h3 {
+                    font-size: 24px;
+                }
+        }
+</style>
+
+
+
+
+<script>
+
+    $("#submitBtn").click(function () {
+
+        var formData = {
+            FullName: $("#fullName").val(),
+            Mobile: $("#mobile").val(),
+            Email: $("#email").val(),
+            Interest: $("#interest").val(),
+            Query: $("#query").val()
+        };
+        // Show loader
+        $("#loaderPopup").css("display", "flex");
+
+        // Disable button
+        $("#submitBtn").prop("disabled", true);
+        $.ajax({
+            url: '/EquityTrading/SaveContact',
+            type: 'POST',
+            data: formData,
+            success: function (response) {
+
+                if (response.success) {
+                    $("#loaderPopup").hide();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Inquiry Submitted Successfully',
+                        confirmButtonColor: '#3085d6'
+                    });
+
+
+                    // Clear form
+                    $("#fullName").val('');
+                    $("#mobile").val('');
+                    $("#email").val('');
+                    $("#interest").prop('selectedIndex', 0);
+                    $("#query").val('');
+
+                } else {
+                    $("#loaderPopup").hide();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong!'
+                    });
+                }
+            },
+            error: function () {
+                alert("Error occurred while saving data.");
+            }
+        });
+
+    });
+
+</script>

@@ -1,0 +1,940 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Term &amp; Condition</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+<section class="terms-section py-5">
+
+    <div class="container">
+
+        <div class="terms-wrapper">
+
+            <div class="row align-items-center g-5">
+
+                <!-- IMAGE SIDE -->
+                <div class="col-lg-5">
+
+                    <div class="terms-image-card">
+
+                        <img src="~/Content/images/about.png"
+                             alt="Terms and Conditions">
+
+                        <div class="image-shape"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTENT SIDE -->
+                <div class="col-lg-7">
+
+                    <div class="terms-content">
+
+                        <span class="section-badge">
+                            Compliance Policy
+                        </span>
+
+                        <h2>
+                            Anti Money Laundering
+                            <span>(AML) Policy</span>
+                        </h2>
+
+                        <p>
+                            VISHWAS FINCAP SERVICES PVT. LTD. has adopted
+                            written procedures to implement anti-money laundering
+                            provisions as envisaged under the Anti Money
+                            Laundering Act, 2002.
+                        </p>
+
+                        <p>
+                            The company follows guidelines issued by SEBI
+                            regarding Know Your Customer (KYC) standards
+                            and Anti Money Laundering (AML) measures
+                            to ensure strong compliance and investor safety.
+                        </p>
+
+                        <!-- HIGHLIGHT BOX -->
+                        <div class="highlight-box">
+
+                            <div class="highlight-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+
+                            <div>
+                                <h5>
+                                    Investor Protection & Compliance
+                                </h5>
+
+                                <p>
+                                    The objective of this policy is to prevent
+                                    misuse of financial systems for money
+                                    laundering and suspicious financial activities.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <div class="mt-4">
+
+                            <a href="https://vishwasfincap.com/Policy/PMLA_Updated.pdf"
+                               target="_blank"
+                               class="terms-btn">
+
+                                Read Full Policy
+                                <i class="fas fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    /* =========================
+   TERMS SECTION
+========================= */
+
+.terms-section {
+    background: #f5f8fd;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* WRAPPER */
+.terms-wrapper {
+    background: #fff;
+    border-radius: 28px;
+    padding: 60px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+/* IMAGE */
+.terms-image-card {
+    position: relative;
+    z-index: 1;
+}
+
+.terms-image-card img {
+    width: 100%;
+    border-radius: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.image-shape {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: #172f8e;
+    border-radius: 24px;
+    left: -20px;
+    bottom: -20px;
+    z-index: 1;
+    opacity: 0.08;
+}
+
+/* CONTENT */
+.terms-content {
+    padding-left: 15px;
+}
+
+.section-badge {
+    display: inline-block;
+    background: #e9efff;
+    color: #172f8e;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.terms-content h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #172f8e;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.terms-content h2 span {
+    color: #000;
+}
+
+.terms-content p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #f7f9ff;
+    padding: 24px;
+    border-radius: 18px;
+    margin-top: 25px;
+}
+
+.highlight-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: #172f8e;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.highlight-box h5 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #172f8e;
+}
+
+.highlight-box p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BUTTON */
+.terms-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #172f8e;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.terms-btn:hover {
+    background: #0f2269;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@@media(max-width:991px){
+
+    .terms-wrapper {
+        padding: 35px;
+    }
+
+    .terms-content h2 {
+        font-size: 32px;
+    }
+
+    .terms-content {
+        padding-left: 0;
+    }
+
+}
+
+@@media(max-width:767px){
+
+    .terms-wrapper {
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .terms-content h2 {
+        font-size: 26px;
+    }
+
+    .highlight-box {
+        flex-direction: column;
+    }
+
+}
+</style>
+
+
+<section id="payment-policy-section" class="payment-policy-section py-5">
+
+    <div class="container">
+
+        <div class="payment-policy-wrapper">
+
+            <div class="row align-items-center g-5">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-7">
+
+                    <div class="payment-content">
+
+                        <span class="policy-badge">
+                            Secure Transactions
+                        </span>
+
+                        <h2>
+                            Payment <span>Policy</span>
+                        </h2>
+
+                        <p class="policy-text">
+                            Our payment gateway supports all major
+                            banks’ Credit Cards, Debit Cards,
+                            UPI, and Net Banking services.
+                        </p>
+
+                        <!-- FEATURE BOXES -->
+                        <div class="policy-feature">
+
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+
+                            <div>
+                                <h5>
+                                    Secure Encryption
+                                </h5>
+
+                                <p>
+                                    Your payment information is protected
+                                    using advanced encryption and secure
+                                    gateway technology.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="policy-feature">
+
+                            <div class="feature-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+
+                            <div>
+                                <h5>
+                                    Privacy Protection
+                                </h5>
+
+                                <p>
+                                    Personal information is never shared
+                                    with third parties and remains fully confidential.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="policy-feature">
+
+                            <div class="feature-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+
+                            <div>
+                                <h5>
+                                    No Card Storage
+                                </h5>
+
+                                <p>
+                                    We do not store your credit/debit card
+                                    details at any stage of the transaction process.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-lg-5">
+
+                    <div class="payment-card">
+
+                        <div class="card-circle"></div>
+
+                        <div class="payment-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+
+                        <h3>
+                            100% Safe & Secure
+                        </h3>
+
+                        <p style="color:#fff">
+                            Trusted payment system with advanced
+                            security standards and protected
+                            transaction processing.
+                        </p>
+
+                        <div class="payment-methods">
+
+                            <span>
+                                <i class="fab fa-cc-visa"></i>
+                            </span>
+
+                            <span>
+                                <i class="fab fa-cc-mastercard"></i>
+                            </span>
+
+                            <span>
+                                <i class="fas fa-university"></i>
+                            </span>
+
+                            <span>
+                                <i class="fas fa-mobile-alt"></i>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+    /* =========================
+   PAYMENT POLICY SECTION
+========================= */
+
+.payment-policy-section {
+    background: #f5f8fd;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* WRAPPER */
+.payment-policy-wrapper {
+    background: #fff;
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+/* BADGE */
+.policy-badge {
+    display: inline-block;
+    background: #eaf0ff;
+    color: #172f8e;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* HEADING */
+.payment-content h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #172f8e;
+    margin-bottom: 20px;
+}
+
+.payment-content h2 span {
+    color: #000;
+}
+
+/* TEXT */
+.policy-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+/* FEATURE */
+.policy-feature {
+    display: flex;
+    gap: 18px;
+    background: #f8faff;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.policy-feature:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    background: #172f8e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.policy-feature h5 {
+    color: #172f8e;
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.policy-feature p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #666;
+}
+
+/* RIGHT CARD */
+.payment-card {
+    position: relative;
+    background: linear-gradient(135deg, #172f8e, #2748d8);
+    border-radius: 28px;
+    padding: 50px 35px;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card-circle {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -80px;
+    right: -80px;
+}
+
+.payment-icon {
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.payment-card h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.payment-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* PAYMENT METHODS */
+.payment-methods {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.payment-methods span {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* RESPONSIVE */
+@@media(max-width:991px){
+
+    .payment-policy-wrapper {
+        padding: 35px;
+    }
+
+    .payment-content h2 {
+        font-size: 32px;
+    }
+
+}
+
+@@media(max-width:767px){
+
+    .payment-policy-wrapper {
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .payment-content h2 {
+        font-size: 26px;
+    }
+
+    .policy-feature {
+        flex-direction: column;
+    }
+
+    .payment-card {
+        padding: 40px 25px;
+    }
+
+}
+</style>
+
+<section class="policy-section py-5">
+
+    <div class="container">
+
+        <div class="policy-wrapper">
+
+            <div class="row align-items-center g-5">
+
+                <!-- IMAGE -->
+                <div class="col-lg-5">
+
+                    <div class="policy-image">
+
+                        <img src="~/Content/images/Terms-Agreement.png"
+                             alt="Refund & Privacy Policy">
+
+                        <div class="floating-card">
+
+                            <i class="fas fa-shield-check"></i>
+
+                            <span>
+                                Secure & Trusted Policies
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTENT -->
+                <div class="col-lg-7">
+
+                    <div class="policy-content">
+
+                        <!-- REFUND POLICY -->
+                        <div class="policy-card">
+
+                            <div class="policy-icon refund-icon">
+                                <i class="fas fa-undo-alt"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Refund Policy
+                                </h3>
+
+                                <p>
+                                    Please follow our refund process through
+                                    the website refund wizard or contact our
+                                    back-office support team via call or email.
+                                </p>
+
+                                <p>
+                                    Online refunds are credited back to the
+                                    same account used during the transaction.
+                                    Bank processing may take approximately
+                                    7–10 business days after confirmation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PRIVACY POLICY -->
+                        <div class="policy-card">
+
+                            <div class="policy-icon privacy-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Privacy Policy
+                                </h3>
+
+                                <p>
+                                    Your privacy is important to us. Personal
+                                    information is collected only for transaction,
+                                    refund, claim processing, and service-related
+                                    activities.
+                                </p>
+
+                                <p>
+                                    Customer data is securely maintained as per
+                                    legal and operational requirements. Information
+                                    such as name, address, and contact details may
+                                    be shared with logistics or service providers
+                                    only when required for delivery and service processing.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CONTACT BUTTONS -->
+                        <div class="policy-actions">
+
+                            <a href="mailto:backoffice@vishwasfincap.com"
+                               class="policy-btn primary-btn">
+
+                                <i class="fas fa-envelope"></i>
+                                Contact Support
+
+                            </a>
+
+                            <a href="tel:+911147115524"
+                               class="policy-btn secondary-btn">
+
+                                <i class="fas fa-phone-alt"></i>
+                                Call Now
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+    /* =========================
+   POLICY SECTION
+========================= */
+
+.policy-section {
+    background: #f5f8fd;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* WRAPPER */
+.policy-wrapper {
+    background: #fff;
+    border-radius: 30px;
+    padding: 60px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+}
+
+/* IMAGE */
+.policy-image {
+    position: relative;
+}
+
+.policy-image img {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+/* FLOATING CARD */
+.floating-card {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: #172f8e;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(23,47,142,0.3);
+}
+
+.floating-card i {
+    font-size: 22px;
+}
+
+/* CONTENT */
+.policy-content {
+    padding-left: 10px;
+}
+
+/* POLICY CARD */
+.policy-card {
+    display: flex;
+    gap: 22px;
+    background: #f8faff;
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.policy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* ICON */
+.policy-icon {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #fff;
+}
+
+.refund-icon {
+    background: linear-gradient(135deg, #172f8e, #3f63ff);
+}
+
+.privacy-icon {
+    background: linear-gradient(135deg, #0a8754, #26c281);
+}
+
+/* TEXT */
+.policy-card h3 {
+    color: #172f8e;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.policy-card p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.policy-actions {
+    display: flex;
+    gap: 18px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.policy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #172f8e;
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: #0f2269;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #eef2ff;
+    color: #172f8e;
+}
+
+.secondary-btn:hover {
+    background: #172f8e;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+@@media(max-width:991px){
+
+    .policy-wrapper {
+        padding: 35px;
+    }
+
+    .policy-card {
+        flex-direction: column;
+    }
+
+}
+
+@@media(max-width:767px){
+
+    .policy-wrapper {
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .policy-card {
+        padding: 22px;
+    }
+
+    .policy-card h3 {
+        font-size: 22px;
+    }
+
+    .floating-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        margin-top: 20px;
+    }
+
+}
+</style>
+

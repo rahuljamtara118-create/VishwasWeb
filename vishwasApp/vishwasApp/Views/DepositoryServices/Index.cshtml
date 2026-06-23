@@ -1,0 +1,491 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<link href="~/Content/css/services.css" rel="stylesheet" />
+<script>
+    function showLoader() {
+        Swal.fire({
+            title: 'Please wait...',
+            text: 'Sending your request',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+</script>
+
+
+
+<!-- PAGE HEADER -->
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+
+                <div class="section-title">
+
+                    <h1>Depository <span>Services</span></h1>
+
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/downloads">Services</a>
+        <span>›</span>
+        <span class="active">Depository Services</span>
+    </nav>
+
+</section>
+
+
+
+<!-- ABOUT DEPOSITORY SERVICES -->
+<section class="equity-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+
+                <div class="equity-content">
+
+                    <span class="mini-title">
+                        Secure Investment Solutions
+                    </span>
+
+                    <h2>
+                        What are <span>Depository Services?</span>
+                    </h2>
+
+                    <p>
+                        Depository services allow investors to hold securities
+                        like shares, bonds, mutual funds, and ETFs in electronic
+                        form through a Demat account, ensuring safe and hassle-free
+                        transactions.
+                    </p>
+
+                    <p>
+                        Vishwas Fincap provides reliable and secure depository
+                        services with seamless account management, faster settlements,
+                        and complete transparency for your investments.
+                    </p>
+
+                    <a href="https://myaccount.vishwasfincap.com/onboarding"
+                       class="equity-btn">
+                        Open Demat Account
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT CARD -->
+            <div class="col-lg-6">
+
+                <div class="highlight-card">
+
+                    <div class="card-header-custom">
+
+                        <div class="icon-box">
+                            <i class="fa fa-lock"></i>
+                        </div>
+
+                        <h4>Key Highlights</h4>
+
+                    </div>
+
+                    <div class="highlight-list">
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Safe & secure holding of securities</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Quick transfer of shares electronically</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Easy portfolio management</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Reduced paperwork & risk</span>
+                        </div>
+
+                        <div class="highlight-item">
+                            <div class="check-circle">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <span>Fast settlements & transaction updates</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="section-title text-center">
+
+            <span class="sub-title">
+                Why Choose Depository Services
+            </span>
+
+            <h2>
+                Benefits of <span>Depository Services</span>
+            </h2>
+
+            <p>
+                Experience secure, paperless, and convenient management
+                of your investments with advanced depository solutions.
+            </p>
+
+        </div>
+
+        <!-- BENEFITS -->
+        <div class="row g-4 mt-2">
+
+            <!-- CARD 1 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        🔒
+                    </div>
+
+                    <h4>Safe & Secure</h4>
+
+                    <p>
+                        Eliminate risks associated with physical share
+                        certificates such as theft, loss, or damage.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        ⚡
+                    </div>
+
+                    <h4>Fast Transactions</h4>
+
+                    <p>
+                        Enjoy quick transfer and settlement of securities
+                        with smooth electronic processing.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">
+                        📂
+                    </div>
+
+                    <h4>Easy Access</h4>
+
+                    <p>
+                        Manage and monitor all your investments
+                        conveniently through your Demat account.
+                    </p>
+
+                    <div class="card-shape"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- HOW IT WORKS -->
+<section class="work-process-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="process-title text-center">
+
+            <span class="process-badge">
+                Simple Process
+            </span>
+
+            <h2>
+                How It <span>Works</span>
+            </h2>
+
+            <p>
+                Open your Demat account and start managing
+                your securities in a secure digital environment.
+            </p>
+
+        </div>
+
+        <!-- PROCESS -->
+        <div class="row process-wrapper">
+
+            <!-- STEP 1 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">01</div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-user-plus"></i>
+                    </div>
+
+                    <h4>Open Demat Account</h4>
+
+                    <p>
+                        Complete quick online registration
+                        with easy KYC documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">02</div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-id-card"></i>
+                    </div>
+
+                    <h4>Verify Documents</h4>
+
+                    <p>
+                        Submit required KYC documents
+                        securely for account activation.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">03</div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-exchange"></i>
+                    </div>
+
+                    <h4>Hold Securities</h4>
+
+                    <p>
+                        Store and manage shares,
+                        bonds, and mutual funds digitally.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="process-card">
+
+                    <div class="step-number">04</div>
+
+                    <div class="process-icon">
+                        <i class="fa fa-shield"></i>
+                    </div>
+
+                    <h4>Secure Transactions</h4>
+
+                    <p>
+                        Buy, sell, and transfer securities
+                        safely with complete transparency.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Query Form -->
+<section class="query-section">
+    <div class="container">
+
+        <div class="query-wrapper">
+
+            <div class="row align-items-center g-4">
+
+                <!-- LEFT FORM -->
+                <div class="col-lg-6">
+
+                    <div class="query-form-box">
+
+                        <span class="query-tag">
+                            Contact Us
+                        </span>
+
+                        <h2>
+                            Ask Your <span>Query</span>
+                        </h2>
+
+                        <p>
+                            Our experts are here to help you with all your
+                            trading and investment related questions.
+                        </p>
+
+                        <div class="form-group-custom">
+                            <input type="text"
+                                   class="query-input"
+                                   placeholder="Full Name">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <input type="email"
+                                   class="query-input"
+                                   placeholder="Email Address">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <input type="text"
+                                   class="query-input"
+                                   placeholder="Mobile Number">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <textarea class="query-input query-textarea"
+                                      rows="5"
+                                      placeholder="Write Your Query"></textarea>
+                        </div>
+
+                        <button class="query-btn">
+                            Submit Query
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT CTA -->
+                <div class="col-lg-6">
+
+                    <div class="investment-card">
+
+                        <div class="shape-circle"></div>
+
+                        <span class="investment-badge">
+                            Investment Platform
+                        </span>
+
+                        <h2>
+                            Start Your <br>
+                            Investment Journey
+                        </h2>
+
+                        <p>
+                            Open your trading account and unlock
+                            smarter investing opportunities with
+                            Vishwas Fincap.
+                        </p>
+
+                        <a href="https://myaccount.vishwasfincap.com/onboarding"
+                           target="_blank"
+                           class="investment-btn">
+                            Open Account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+

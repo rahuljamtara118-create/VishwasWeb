@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<link href="~/Content/css/video.css" rel="stylesheet" />
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Video Awareness</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/downloads">About Us</a>
+        <span>›</span>
+        <span class="active">Video Awareness</span>
+    </nav>
+</section>
+
+<div class="section">
+    <h1>Investor Awareness Videos</h1>
+    <p>Learn safe investing practices and avoid financial frauds</p>
+
+    <div class="video-grid">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <div class="thumb">
+                <img src="~/Content/images/c1.png">
+                <div class="play-btn" onclick="playVideo('1S1JROiGRgk')"></div>
+            </div>
+            <div class="content">
+                <h3>Discretionary Trades</h3>
+                <span>SEBI Awareness</span>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <div class="thumb">
+                <img src="~/Content/images/c2.png">
+                <div class="play-btn" onclick="playVideo('DbhqnZ-0F0M')"></div>
+            </div>
+            <div class="content">
+                <h3>Beware Of Unsolicited Advice</h3>
+                <span>Investor Protection</span>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <div class="thumb">
+                <img src="~/Content/images/c3.png">
+                <div class="play-btn" onclick="playVideo('YYHllU_-ST4')"></div>
+            </div>
+            <div class="content">
+                <h3>Stock Broker Settlement</h3>
+                <span>Financial Awareness</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:999;padding-top:100px">
+    <span onclick="closeVideo()" style="position:absolute; top:100px; right:30px; color:white; font-size:30px; cursor:pointer;">&times;</span>
+    <iframe id="videoFrame" width="80%" height="80%" style="margin:5% auto; display:block;" frameborder="0" allowfullscreen></iframe>
+</div>
+
+<script>
+function playVideo(id) {
+    document.getElementById("videoModal").style.display = "block";
+    document.getElementById("videoFrame").src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+}
+
+function closeVideo() {
+    document.getElementById("videoModal").style.display = "none";
+    document.getElementById("videoFrame").src = "";
+}
+</script>
+

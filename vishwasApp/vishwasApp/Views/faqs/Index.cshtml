@@ -1,0 +1,431 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<!-- MODERN FAQ SECTION START -->
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Faq's</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+<section class="modern-faq-section">
+
+    <div class="container">
+
+        <div class="modern-faq-title">
+
+            <span class="faq-tag">
+                FAQ
+            </span>
+
+            <h2>
+                Trading & Investment Questions
+            </h2>
+
+            <p>
+                Everything you need to know about brokerage,
+                account opening, charges, and trading platforms.
+            </p>
+
+        </div>
+
+        <div class="modern-faq-wrapper">
+
+            <!-- FAQ ITEM -->
+            <div class="modern-faq-item active">
+
+                <div class="modern-faq-question">
+
+                    <div class="faq-left">
+
+                        <div class="faq-number">
+                            01
+                        </div>
+
+                        <h3>
+                            What brokerage charges do you apply?
+                        </h3>
+
+                    </div>
+
+                    <div class="faq-icon">
+                        +
+                    </div>
+
+                </div>
+
+                <div class="modern-faq-answer">
+
+                    <p>
+                        Brokerage charges depend on equity delivery,
+                        intraday, futures, options, and commodity trading segments.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ ITEM -->
+            <div class="modern-faq-item">
+
+                <div class="modern-faq-question">
+
+                    <div class="faq-left">
+
+                        <div class="faq-number">
+                            02
+                        </div>
+
+                        <h3>
+                            How can I open a Demat account?
+                        </h3>
+
+                    </div>
+
+                    <div class="faq-icon">
+                        +
+                    </div>
+
+                </div>
+
+                <div class="modern-faq-answer">
+
+                    <p>
+                        Open your Demat account online using Aadhaar,
+                        PAN card, bank details, and mobile verification.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ ITEM -->
+            <div class="modern-faq-item">
+
+                <div class="modern-faq-question">
+
+                    <div class="faq-left">
+
+                        <div class="faq-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Which trading platforms are available?
+                        </h3>
+
+                    </div>
+
+                    <div class="faq-icon">
+                        +
+                    </div>
+
+                </div>
+
+                <div class="modern-faq-answer">
+
+                    <p>
+                        We provide mobile trading apps, desktop terminals,
+                        and advanced web trading platforms.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ ITEM -->
+            <div class="modern-faq-item">
+
+                <div class="modern-faq-question">
+
+                    <div class="faq-left">
+
+                        <div class="faq-number">
+                            04
+                        </div>
+
+                        <h3>
+                            Are there annual maintenance charges?
+                        </h3>
+
+                    </div>
+
+                    <div class="faq-icon">
+                        +
+                    </div>
+
+                </div>
+
+                <div class="modern-faq-answer">
+
+                    <p>
+                        Annual maintenance charges vary according to
+                        account type and selected investment services.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ ITEM -->
+            <div class="modern-faq-item">
+
+                <div class="modern-faq-question">
+
+                    <div class="faq-left">
+
+                        <div class="faq-number">
+                            05
+                        </div>
+
+                        <h3>
+                            Can I invest in IPOs online?
+                        </h3>
+
+                    </div>
+
+                    <div class="faq-icon">
+                        +
+                    </div>
+
+                </div>
+
+                <div class="modern-faq-answer">
+
+                    <p>
+                        Yes, you can apply for IPOs directly through
+                        our online trading and investment platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MODERN FAQ SECTION END -->
+
+
+<style>
+
+.modern-faq-section{
+    padding:100px 20px;
+    background:#001D47;
+    position:relative;
+    overflow:hidden;
+}
+
+.modern-faq-section::before{
+    content:'';
+    position:absolute;
+    top:-100px;
+    right:-100px;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+}
+
+.modern-faq-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.faq-tag{
+    display:inline-block;
+    background:#ffffff15;
+    color:#fff;
+    padding:10px 22px;
+    border-radius:50px;
+    font-size:14px;
+    letter-spacing:1px;
+    margin-bottom:20px;
+}
+
+.modern-faq-title h2{
+    font-size:48px;
+    color:#fff;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.modern-faq-title p{
+    color:#dbeafe;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.modern-faq-wrapper{
+    max-width:950px;
+    margin:auto;
+}
+
+.modern-faq-item{
+    background:#fff;
+    border-radius:24px;
+    margin-bottom:25px;
+    overflow:hidden;
+    transition:0.4s;
+    border:1px solid transparent;
+}
+
+.modern-faq-item.active{
+    border-color:#3b82f6;
+}
+
+.modern-faq-question{
+    padding:28px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+
+.faq-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.faq-number{
+    min-width:60px;
+    height:60px;
+    border-radius:18px;
+    background:#001D47;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:700;
+}
+
+.modern-faq-question h3{
+    font-size:22px;
+    color:#001D47;
+    margin:0;
+}
+
+.faq-icon{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#eff6ff;
+    color:#001D47;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    transition:0.4s;
+}
+
+.modern-faq-item.active .faq-icon{
+    transform:rotate(45deg);
+    background:#001D47;
+    color:#fff;
+}
+
+.modern-faq-answer{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s ease;
+}
+
+.modern-faq-answer p{
+    padding:0 30px 30px 110px;
+    color:#475569;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.modern-faq-item.active .modern-faq-answer{
+    max-height:300px;
+}
+
+/* HOVER EFFECT */
+
+.modern-faq-item:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* MOBILE */
+
+@@media(max-width:768px){
+
+    .modern-faq-title h2{
+        font-size:34px;
+    }
+
+    .modern-faq-question{
+        padding:20px;
+        align-items:flex-start;
+    }
+
+    .faq-left{
+        gap:15px;
+    }
+
+    .faq-number{
+        min-width:50px;
+        height:50px;
+        font-size:18px;
+    }
+
+    .modern-faq-question h3{
+        font-size:18px;
+    }
+
+    .modern-faq-answer p{
+        padding:0 20px 25px 20px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+    const modernFaqItems =
+        document.querySelectorAll('.modern-faq-item');
+
+    modernFaqItems.forEach(item => {
+
+        const question =
+            item.querySelector('.modern-faq-question');
+
+        question.addEventListener('click', () => {
+
+            modernFaqItems.forEach(faq => {
+
+                if (faq !== item) {
+
+                    faq.classList.remove('active');
+
+                }
+
+            });
+
+            item.classList.toggle('active');
+
+        });
+
+    });
+
+</script>
+

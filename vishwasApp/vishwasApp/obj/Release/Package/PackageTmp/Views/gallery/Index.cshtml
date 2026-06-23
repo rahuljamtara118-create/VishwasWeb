@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<link href="~/Content/css/gallery.css" rel="stylesheet" />
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>Gallery</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/downloads">About Us</a>
+        <span>›</span>
+        <span class="active">Gallery</span>
+    </nav>
+</section>
+
+
+
+<div class="container" style="padding:50px">
+
+    <div class="gallery">
+        <img src="https://www.vishwasfincap.com/img/gallry/v1.jpg" onclick="openModal(0)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v2.jpg" onclick="openModal(1)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v3.jpg" onclick="openModal(2)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v4.jpg" onclick="openModal(3)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v5.jpg" onclick="openModal(4)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v6.jpg" onclick="openModal(5)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v7.jpg" onclick="openModal(6)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v8.jpg" onclick="openModal(7)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v9.jpg" onclick="openModal(8)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v10.jpg" onclick="openModal(9)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v11.jpg" onclick="openModal(10)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v12.jpg" onclick="openModal(11)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v13.jpg" onclick="openModal(12)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v14.jpg" onclick="openModal(13)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v15.jpg" onclick="openModal(14)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v16.jpg" onclick="openModal(15)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v17.jpg" onclick="openModal(16)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v21.jpg" onclick="openModal(17)">
+        <img src="https://www.vishwasfincap.com/img/gallry/v22.jpg" onclick="openModal(18)">
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+    <span class="next" onclick="changeSlide(1)">&#10095;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+let currentIndex = 0;
+
+const images = [
+    "https://www.vishwasfincap.com/img/gallry/v1.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v2.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v3.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v4.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v5.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v6.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v7.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v8.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v9.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v10.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v11.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v12.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v13.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v14.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v15.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v16.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v17.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v21.jpg",
+    "https://www.vishwasfincap.com/img/gallry/v22.jpg"
+
+];
+
+function openModal(index) {
+    currentIndex = index;
+    document.getElementById("myModal").style.display = "block";
+    document.getElementById("modalImg").src = images[index];
+}
+
+function closeModal() {
+    document.getElementById("myModal").style.display = "none";
+}
+
+function changeSlide(step) {
+    currentIndex += step;
+
+    if (currentIndex >= images.length) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = images.length - 1;
+
+    document.getElementById("modalImg").src = images[currentIndex];
+}
+</script>
+
+

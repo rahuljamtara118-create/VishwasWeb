@@ -1,0 +1,713 @@
+﻿﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishwas Fincap | Investments, Insurance & Tax Services</title>
+    <meta name="description" content="Vishwas Fincap offers online stock trading, mutual funds, IPOs, SIPs, demat accounts, and investment solutions with advanced trading platforms.">
+    <!-- bootstrap css -->
+
+    <link rel="shortcut icon" href="~/Content/images/tem/short.png" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/Content/js")
+
+  
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q895H0LCD4"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-Q895H0LCD4');
+    </script>
+
+
+
+
+
+
+</head>
+<body>
+
+    <!-- Toggle Button -->
+    <div class="access-toggle" onclick="toggleToolbar(event)">
+        ⚙
+    </div>
+
+    <!-- Toolbar (default open class added) -->
+    <div id="accessToolbar" class="access-toolbar open">
+
+        <!-- Font Controls -->
+        <button type="button" onclick="changeFontSize('increase')" title="Increase Font">A+</button>
+        <button type="button" onclick="changeFontSize('normal')" title="Default Font">A</button>
+        <button type="button" onclick="changeFontSize('decrease')" title="Decrease Font">A-</button>
+
+        <div class="divider"></div>
+
+        <!-- Theme Colors -->
+        <button class="theme-btn black" onclick="changeTheme('black', this)" title="Black Theme"></button>
+        <button class="theme-btn white" onclick="changeTheme('white', this)" title="White Theme"></button>
+        <button class="theme-btn yellow" onclick="changeTheme('yellow', this)" title="Yellow Theme"></button>
+        <button class="theme-btn blue" onclick="changeTheme('blue', this)" title="Blue Theme"></button>
+        <button class="theme-btn orange" onclick="changeTheme('orange', this)" title="Orange Theme"></button>
+
+    </div>
+
+
+    <!-- navbar -->
+    <div class="fixed-top">
+        <div class="navbar-area">
+            <!-- mobile menu -->
+            <div class="mobile-nav">
+                <a href="/index" class="logo">
+                    <img src="~/Content/images/nlogo.png" style="width: 135%;" alt="logo">
+                </a>
+            </div>
+            <!-- desktop menu -->
+            <div class="main-nav">
+
+                <div class="container-fluid">
+
+                    <nav class="navbar navbar-expand-md navbar-light">
+                        <a class="navbar-brand" href="/index">
+
+                            <img src="~/Content/images/nlogo.png" width="115%" alt="Vishwas logo">
+
+                        </a>
+                        <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
+                            <ul class="navbar-nav ml-auto">
+                                <li class="nav-item">
+                                    <a href="/index" class="nav-link">
+                                        Home
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="/about" class="nav-link">Our Story</a>
+                                </li>
+
+
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link dropdown-toggle">What We Offer</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="nav-item"><a class="nav-link" href="/EquityTrading">Equity</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="/insurance">Insurance</a></li>
+
+                                        <li class="nav-item"><a class="nav-link" href="/cafirm">Tax & Financial Advisory</a></li>
+
+
+                                    </ul>
+
+                                </li>
+
+                                <li class="nav-item"> <a href="https://myaccount.vishwasfincap.com/" target="_blank" class="nav-link">My Account</a>  </li>
+
+
+
+
+
+
+
+
+
+                                <li class="nav-item">
+                                    <a href="/contact" class="nav-link">Contact Us</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link dropdown-toggle">Resources </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="nav-item"> <a href="https://myaccount.vishwasfincap.com/" target="_blank" class="nav-link">My Account</a>  </li>
+                                        <li class="nav-item">  <a href="/bankdetails" class="nav-link "> Fund Transfer</a> </li>
+                                        <li class="nav-item"> <a href="/download" class="nav-link">Download</a>  </li>
+                                        <li class="nav-item"><a class="nav-link" href=" https://trade.vishwasonline.com/" target="_blank"> Online Trading </a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://ipo.vishwasfincap.com:82/" target="_blank"> IPO Online</a></li>
+                                        <li class="nav-item">
+                                            <a href="https://vishwasfincap.wealthmagic.in/" target="_blank" class="nav-link">Mutual Fund</a>
+                                        </li>
+
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:97/" target="_blank"> Reactivation</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:2027/" target="_blank"> Modification</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:98/" target="_blank"> Segment Addtions</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:96/" target="_blank"> Close Kyc</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:94/" target="_blank"> DP Transfer</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:108/" target="_blank"> DDPI/POA </a></li>
+
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:89/" target="_blank"> Start SIP </a></li>
+                                        <li class="nav-item"><a class="nav-link" href="https://kyc.vishwasfincap.com:106/login.aspx" target="_blank"> Pledge Request </a></li>
+                                        <!--   <li class="nav-item"><a  class="nav-link" href="https://bo.vishwasfincap.com:8443/CAP/"  target="_blank"> Backoffice</a></li>
+                                        <li class="nav-item"><a  class="nav-link" href="https://myaccount.vishwasfincap.com/"  target="_blank"> New Backoffice </a></li>  -->
+
+                                    </ul>
+
+
+                                </li>
+                            </ul>
+
+                            <div class="navbar-option">
+
+                                <div class="navbar-option-item">
+                                    <a href="https://myaccount.vishwasfincap.com/onboarding" target="_blank" class="btn1 blue-gradient btn-with-image">
+                                        <i class="flaticon-login"></i>
+                                        <i class="flaticon-login"></i>
+                                        Open Account
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- navbar option -->
+
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end navbar-->
+    <!-- header -->
+    <!-- .end header -->
+
+    @RenderBody()
+
+    <footer class="vishwas-footer">
+
+        <div class="container">
+
+            <!-- FOOTER TOP -->
+            <div class="footer-top-area">
+
+                <div class="row">
+
+                    <!-- COMPANY INFO -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+
+                        <div class="footer-brand">
+
+                            <img src="~/Content/images/tem/logo-white.png"
+                                 class="footer-logo"
+                                 alt="Vishwas logo" />
+
+                            <p class="footer-text">
+                                An integrated financial services group serving
+                                investors in equity, commodity, and mutual fund
+                                markets since 1996. Founded by Chartered Accountants.
+                                Built on trust.
+                            </p>
+
+                            <!-- REGULATORY BOX -->
+                            <div class="regulatory-box">
+
+                                <h5>Regulatory Memberships</h5>
+
+                                <p>
+                                    NSE Member · BSE Member · CDSL DP · MCX Member
+                                </p>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SERVICES -->
+                    <div class="col-lg-2 col-md-6 mb-4">
+
+                        <div class="footer-links-area">
+
+                            <h4>Quick Links</h4>
+
+                            <ul class="footer-details footer-list">
+                                <li> <a href="/about">About Us</a></li>
+                                <li><a href="/download">Download</a></li>
+
+                                <li><a href="https://www.vishwasfincap.com/Downloads/policies/Do%20and%20Donts.pdf" target="_blank">Investor&nbsp;Awareness</a></li>
+
+                                <li><a href="https://www.vishwasfincap.com/Downloads/JagoGrahakJago.pdf" target="_blank">Jago Grahak</a></li>
+                                <li><a href="https://www.vishwasfincap.com/Downloads/INSP45565.pdf" target="_blank">Sebi Awareness</a></li>
+
+                                <li><a href="/videoAwareness">Video Awareness</a></li>
+                                <li><a href="/gallery">Gallery</a></li>
+                                <li><a href="/blog">Blog</a></li>
+
+
+
+                                <li>
+                                    <a href="/sipcalculator">
+                                        SIP Calculator
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="/incometaxcalculator">
+                                        Tax Calculator
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COMPANY -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+
+                        <div class="footer-links-area">
+
+                            <h4>Legal & Regulatory</h4>
+
+                            <ul class="footer-details footer-list">
+
+                                <li>
+                                    <a href="https://www.vishwasfincap.com/Downloads/RISKDISCLOSURES.pdf" target="_blank">
+                                        Risk Disclosures
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Policy/Inactive_Client_Policy.pdf" target="_blank">
+                                        Inactive Accounts Policy
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Policy/PMLA_Updated.pdf" target="_blank">
+                                        PMLA Policy
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Policy/RMS_POLICY.pdf" target="_blank">
+                                        RMS Policy
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="/LegalRegulatory">
+                                        More
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/investorcharter">
+                                        Investor Charter
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUPPORT -->
+                    <div class="col-lg-3 col-md-6 mb-4">
+
+                        <div class="footer-links-area">
+
+                            <h4>Useful Links</h4>
+
+                            <div class="footer-link-boxes">
+
+                                <a target="_blank" href="http://www.sebi.gov.in/sebiweb/">SEBI</a>
+
+                                <a target="_blank" href="http://www.nseindia.com/">NSE</a>
+
+                                <a target="_blank" href="http://www.bseindia.com/">BSE</a>
+
+                                <a target="_blank" href="https://www.cdslindia.com/index.html">CDSL</a>
+
+                                <a target="_blank" href="http://www.mcxindia.com/">MCX</a>
+
+                                <a target="_blank" href="https://scores.sebi.gov.in/">SCORES</a>
+
+                                <a target="_blank" href="https://smartodr.in/login">Smart ODR</a>
+
+                                <a target="_blank" href="https://kyc.vishwasfincap.com:88/">Old KYC</a>
+
+                                <a target="_blank" href="http://www.ncdex.com/">NCDEX</a>
+
+                                <a target="_blank" href="https://www.rbi.org.in/">RBI</a>
+
+                                <a target="_blank" href="https://evoting.cdslindia.com/Evoting/EvotingLogin">
+                                    CDSL E-Voting
+                                </a>
+
+                                <a target="_blank"
+                                   href="http://www.nseindia.com/invest/content/investor_serv_cell.htm">
+                                    Investor Protection NSE
+                                </a>
+
+                                <a target="_blank"
+                                   href="https://www.bseindia.com/static/investors/cac_tm.aspx">
+                                    Investor Protection BSE
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REGULATORY STRIP -->
+
+            <div class="footer-regulatory-bar">
+
+                <div class="regulatory-content">
+
+                    <span>
+                        <strong>SEBI Registration:</strong>
+                        BSE / NSE / MCX / MSEI : INZ000189835
+                    </span>
+
+                    <span class="reg-divider"></span>
+
+                    <span>
+                        <strong>CDSL:</strong>
+                        12074200
+                    </span>
+
+                    <span class="reg-divider"></span>
+
+                    <span>
+                        <strong>NSE Membership Code:</strong>
+                        14024
+                    </span>
+
+                    <span class="reg-divider"></span>
+
+                    <span>
+                        <strong>Vishwas Fincap Services Pvt. Ltd.</strong>
+                    </span>
+
+                    <span class="reg-divider"></span>
+
+                    <span>
+                        <strong>CIN No:</strong>
+                        U65999DL1996PTC08204
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- DISCLAIMER -->
+            <div class="footer-disclaimer">
+
+                <strong>
+                    Procedure to file a complaint on SEBI SCORES :
+                </strong>
+
+                Register on SCORES portal. Mandatory details for filing complaints on SCORES: Name, PAN, Address, Mobile Number, E-mail ID. Benefits: Effective Communication, Speedy redressal of the grievances
+                Investments in securities market are subject to market risks, read all the related documents carefully before investing.
+                For queries regarding account opening or activation, email to care@vishwasfincap.com and for fund updates, email to account@vishwasfincap.com
+
+            </div>
+
+            <!-- DISCLAIMER -->
+            <div class="footer-disclaimer">
+
+                <strong>
+                    Risk Disclosure & Disclaimer:
+                </strong>
+
+                Prevent unauthorised transactions in your account. Update your mobile numbers/email IDs with your stock brokers. Receive information of your transactions directly from Exchange on your mobile/email at the end of the day. Issued in the interest of investors. All clients have to update their email id and mobile number with Member : Investor Grievance grievance@vishwasfincap.com
+                KYC is a one time exercise while dealing in securities markets - once KYC is done through a SEBI registered intermediary (broker, DP, Mutual Fund etc.), you need not undergo the same process again when you approach another intermediary. No need to issue cheques by investors while subscribing to IPO. Just write the bank account number and sign in the application form to authorise your bank to make payment in case of allotment. No worries for the refund as the money remains in investor's account.
+                Please note as per instructions from SEBI. it is mandatory to update your "Name, Address, PAN, Mobile No, Email Id & Income Range" with your broker before 30th September, 2021. In order to continue enjoying services in your DEMANT & TRADING A/Cs
+
+            </div>
+
+            <style>
+            </style>
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+
+                <div class="copyright-text">
+                    © 2025 Vishwas Fincap Services Pvt. Ltd. All rights reserved.
+                </div>
+
+                <div class="footer-social">
+
+                    <a href="https://www.facebook.com/share/18WEKXLBmY/"
+                       target="_blank">
+                        <i class='bx bxl-facebook'></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/company/vishwas-fincap-services-pvt-ltd/posts/?feedView=all"
+                       target="_blank">
+                        <i class='bx bxl-linkedin'></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/vishwas.fincap/"
+                       target="_blank">
+                        <i class='bx bxl-instagram'></i>
+                    </a>
+
+                </div>
+
+                <div class="made-text">
+                    Made with precision in New Delhi 🇮🇳
+                </div>
+
+            </div>
+
+        </div>
+        <!-- FLOATING WHATSAPP + CALLBACK WIDGET START -->
+
+
+
+        <div class="floating-widget">
+
+            <!-- MAIN TOGGLE BUTTON -->
+            <div class="floating-main-btn" id="floatingToggle">
+
+                <i class="fas fa-comments"></i>
+
+            </div>
+
+            <!-- OPTIONS -->
+            <div class="floating-options" id="floatingOptions">
+
+                <!-- WHATSAPP -->
+                <a href="https://wa.me/919911345670"
+                   target="_blank"
+                   class="floating-option whatsapp-btn">
+
+                    <i class="fab fa-whatsapp"></i>
+
+                    <span>
+                        WhatsApp
+                    </span>
+
+                </a>
+
+                <!-- CALLBACK -->
+                <a href="javascript:void(0);"
+                   class="floating-option call-btn"
+                   onclick="openPopup()">
+
+                    <i class="fas fa-phone-alt"></i>
+
+                    <span>
+                        Request Callback
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FLOATING WIDGET END -->
+
+
+
+
+
+    </footer>
+
+    <!-- Popup Modal -->
+    <div id="marketPopup" class="popup-overlay">
+        <div class="popup-box">
+
+            <!-- Close Button -->
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+
+            <h2>🎁 Get Your <span>Free Market Outlook Report</span></h2>
+
+            <p>
+                Enter your mobile number and we'll send you our weekly
+                Market Outlook + a free Beginner's Investing Guide.
+            </p>
+
+            <form>
+
+                <input type="tel"
+                       id="MobileNumber"
+                       name="MobileNumber"
+                       placeholder="📱 Mobile Number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+
+                <input type="text" placeholder="Your Name (optional)" id="MobileNumber">
+
+                <select id="InsuranceType"
+                        name="InsuranceType"
+                        required>
+                    <option>I'm interested in...</option>
+                    <option>Equity Market</option>
+                    <option>Insurance</option>
+                    <option>CA Firm</option>
+                </select>
+
+                <button type="submit" id="submitBtn">Send My Free Report →</button>
+            </form>
+
+            <div class="secure-text">
+                🔒 Your data is 256-bit SSL encrypted • We never spam
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        function openPopup() {
+            document.getElementById("marketPopup").style.display = "flex";
+        }
+
+        function closePopup() {
+            document.getElementById("marketPopup").style.display = "none";
+        }
+
+        const floatingToggle =
+            document.getElementById('floatingToggle');
+
+        const floatingOptions =
+            document.getElementById('floatingOptions');
+
+        floatingToggle.addEventListener('click', () => {
+
+            floatingOptions.classList.toggle('active');
+
+        });
+
+        let idleTimer;
+        let popupOpened = false;
+
+        // Start idle timer
+        function startIdleTimer() {
+
+            clearTimeout(idleTimer);
+
+            idleTimer = setTimeout(function () {
+
+                if (!popupOpened) {
+                    document.getElementById("marketPopup").style.display = "flex";
+                    popupOpened = true;
+                }
+
+            }, 50000); // 30 sec
+        }
+
+        // Reset timer on user activity
+        function resetIdleTimer() {
+            startIdleTimer();
+        }
+
+        // User activity events
+        document.addEventListener("mousemove", resetIdleTimer);
+        document.addEventListener("keypress", resetIdleTimer);
+        document.addEventListener("click", resetIdleTimer);
+        document.addEventListener("scroll", resetIdleTimer);
+        document.addEventListener("touchstart", resetIdleTimer);
+
+        // Start idle tracking immediately
+        startIdleTimer();
+
+        // Close popup
+        function closePopup() {
+            document.getElementById("marketPopup").style.display = "none";
+        }
+
+
+
+
+        $("#submitBtn").click(function (e) {
+            debugger;
+            e.preventDefault();
+
+            var formData = {
+                FullName: $("#FullName").val(),
+                Mobile: $("#MobileNumber").val(),
+
+                Interest: $("#InsuranceType").val()
+            };
+
+            // Basic Validation
+            if (formData.Mobile === "") {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Required',
+                    text: 'Please fill all required fields.'
+                });
+                return;
+            }
+
+
+            $.ajax({
+                url: '/index/SaveInquiry',
+                type: 'POST',
+                data: formData,
+
+                success: function (response) {
+                    closePopup();
+                    if (response.success) {
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: 'Inquiry Submitted Successfully',
+                            confirmButtonColor: '#3085d6'
+                        });
+
+                        // Clear form
+                        $("#FullName").val('');
+                        $("#MobileNumber").val('');
+
+                        $("#InsuranceType").prop('selectedIndex', 0);
+
+
+                    } else {
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: response.message || 'Something went wrong!'
+                        });
+                    }
+                },
+
+                error: function () {
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Error occurred while saving data.'
+                    });
+                },
+
+                complete: function () {
+
+                    // Hide loader
+                    $("#loaderPopup").hide();
+
+                    // Enable button again
+                    $("#submitBtn").prop("disabled", false);
+                }
+            });
+
+        });
+
+    </script>
+
+
+
+
+
+
+</body>
+</html>

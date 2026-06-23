@@ -1,0 +1,523 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<style>
+    .bank {
+        padding: 10px;
+        border: 2px solid #000;
+        border-radius: 8px;
+        padding: 3%;
+    }
+</style>
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>  USCNB Bank Accounts & UPI Payment</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+
+
+
+<section id="online-section"
+         class="online-section py-5"
+         data-aos="fade-up">
+
+    <div class="container">
+ 
+
+        <div class="row g-4 align-items-start">
+
+            <!-- LEFT SIDE : UPI -->
+            <div class="col-lg-4">
+
+                <div class="upi-payment-card text-center">
+
+                    <div class="upi-icon">
+                        <i class="fa fa-qrcode"></i>
+                    </div>
+
+                    <h4>
+                        Instant UPI Payment
+                    </h4>
+
+                    <p>
+                        Scan QR Code or continue through secure UPI portal
+                    </p>
+
+                    <!-- QR -->
+                    <div class="upi-qr-box">
+
+                        <img src="https://fund.vishwasfincap.com:90/vishwasUPI.jpg"
+                             alt="UPI QR">
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <a href="https://fund.vishwasfincap.com:90/"
+                       target="_blank"
+                       class="upi-pay-btn">
+
+                        <i class="fa fa-mobile-alt"></i>
+                        Pay via UPI Portal
+
+                    </a>
+
+                    <!-- NOTE -->
+                    <div class="upi-note">
+
+                        <i class="fa fa-info-circle"></i>
+
+                        Kindly transfer funds only from your registered bank account linked with your trading account.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE : BANK DETAILS -->
+            <div class="col-lg-8">
+
+                <div class="row g-4">
+
+                    <!-- HDFC -->
+                    <div class="col-md-6">
+
+                        <div class="bank-card">
+
+                            <div class="bank-top hdfc"></div>
+
+                            <div class="bank-logo">
+                                <img src="~/Content/images/hdfc.png"
+                                     alt="HDFC Bank">
+                            </div>
+
+                            <div class="bank-details">
+
+                                <div class="bank-line">
+                                    <span>Account No</span>
+                                    <strong>57500000480276</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>IFSC Code</span>
+                                    <strong>HDFC0000003</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Type</span>
+                                    <strong>Current</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Branch</span>
+                                    <strong>KG Marg Delhi</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="bank-footer">
+                                USCNBA ACCOUNT
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- HDFC -->
+                    <div class="col-md-6">
+
+                        <div class="bank-card">
+
+                            <div class="bank-top hdfc"></div>
+
+                            <div class="bank-logo">
+                                <img src="~/Content/images/hdfc.png"
+                                     alt="HDFC Bank">
+                            </div>
+
+                            <div class="bank-details">
+
+                                <div class="bank-line">
+                                    <span>Account No</span>
+                                    <strong>00030340055745</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>IFSC Code</span>
+                                    <strong>HDFC0000003</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Type</span>
+                                    <strong>Current</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Branch</span>
+                                    <strong>KG Marg Delhi</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="bank-footer">
+                                USCNBA ACCOUNT
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- HDFC -->
+                    <div class="col-md-6">
+
+                        <div class="bank-card">
+
+                            <div class="bank-top hdfc"></div>
+
+                            <div class="bank-logo">
+                                <img src="~/Content/images/hdfc.png"
+                                     alt="HDFC Bank">
+                            </div>
+
+                            <div class="bank-details">
+
+                                <div class="bank-line">
+                                    <span>Account No</span>
+                                    <strong>00030340055728</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>IFSC Code</span>
+                                    <strong>HDFC0000003</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Type</span>
+                                    <strong>Current</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Branch</span>
+                                    <strong>KG Marg Delhi</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="bank-footer">
+                                USCNBA ACCOUNT
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- AXIS -->
+                    <div class="col-md-6">
+
+                        <div class="bank-card">
+
+                            <div class="bank-top axis"></div>
+
+                            <div class="bank-logo">
+                                <img src="~/Content/images/axis.png"
+                                     alt="Axis Bank">
+                            </div>
+
+                            <div class="bank-details">
+
+                                <div class="bank-line">
+                                    <span>Account No</span>
+                                    <strong>913020034514552</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>IFSC Code</span>
+                                    <strong>UTIB0001602</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Type</span>
+                                    <strong>Current</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Branch</span>
+                                    <strong>Janak Puri Delhi</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="bank-footer">
+                                USCNBA ACCOUNT
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ICICI -->
+                    <div class="col-md-6">
+
+                        <div class="bank-card">
+
+                            <div class="bank-top icici"></div>
+
+                            <div class="bank-logo">
+                                <img src="~/Content/images/icici.png"
+                                     alt="ICICI Bank">
+                            </div>
+
+                            <div class="bank-details">
+
+                                <div class="bank-line">
+                                    <span>Account No</span>
+                                    <strong>000705042750</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>IFSC Code</span>
+                                    <strong>ICIC0000007</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Type</span>
+                                    <strong>Current</strong>
+                                </div>
+
+                                <div class="bank-line">
+                                    <span>Branch</span>
+                                    <strong>Connaught Place</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="bank-footer">
+                                USCNBA ACCOUNT
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.online-section{
+    background:#f4f7fc;
+    font-family:'Poppins',sans-serif;
+}
+
+/* TITLE */
+
+.section-title h2{
+    font-size:42px;
+    font-weight:800;
+    color:#112051;
+}
+
+.section-title p{
+    color:#666;
+    margin-top:12px;
+}
+
+.section-badge{
+    display:inline-block;
+    background:#112051;
+    color:#fff;
+    padding:10px 22px;
+    border-radius:50px;
+    font-size:13px;
+    margin-bottom:18px;
+    letter-spacing:1px;
+}
+
+/* BANK CARD */
+
+.bank-card{
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+    transition:.3s;
+    height:100%;
+}
+
+.bank-card:hover{
+    transform:translateY(-6px);
+}
+
+.bank-top{
+    height:7px;
+}
+
+.bank-top.hdfc{
+    background:#2563eb;
+}
+
+.bank-top.axis{
+    background:#be123c;
+}
+
+.bank-top.icici{
+    background:#ea580c;
+}
+
+.bank-logo{
+    text-align:center;
+    padding:28px 20px 10px;
+}
+
+.bank-logo img{
+    height:42px;
+}
+
+.bank-details{
+    padding:10px 25px 25px;
+}
+
+.bank-line{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px dashed #dbe3ef;
+}
+
+.bank-line span{
+    color:#64748b;
+    font-size:14px;
+}
+
+.bank-line strong{
+    color:#112051;
+    font-size:15px;
+}
+
+.bank-footer{
+    background:#112051;
+    color:#fff;
+    text-align:center;
+    padding:14px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+/* UPI CARD */
+
+.upi-payment-card{
+    background:#fff;
+    padding:40px 30px;
+    border-radius:28px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+}
+
+.upi-icon{
+    width:85px;
+    height:85px;
+    background:#112051;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    border-radius:24px;
+    margin:auto auto 20px;
+}
+
+.upi-payment-card h4{
+    font-size:30px;
+    font-weight:800;
+    color:#112051;
+}
+
+.upi-payment-card p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.upi-qr-box img{
+    width:240px;
+    max-width:100%;
+    border-radius:24px;
+    padding:10px;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.upi-pay-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(135deg,#112051,#1e3a8a);
+    color:#fff;
+    text-decoration:none;
+    padding:15px 34px;
+    border-radius:16px;
+    margin-top:28px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.upi-pay-btn:hover{
+    color:#fff;
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(17,32,81,.25);
+}
+
+.upi-note{
+    margin-top:25px;
+    background:#fff8e1;
+    color:#9a6700;
+    padding:15px 18px;
+    border-radius:14px;
+    border:1px solid #ffe08a;
+    display:flex;
+    gap:10px;
+    font-size:14px;
+    text-align:left;
+}
+
+.upi-note i{
+    margin-top:3px;
+}
+
+/* MOBILE */
+
+@@media(max-width:768px){
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    .bank-line{
+        flex-direction:column;
+        gap:5px;
+    }
+
+}
+
+</style>
+
+
+
+
+<!-- QR SHOW HIDE SCRIPT -->

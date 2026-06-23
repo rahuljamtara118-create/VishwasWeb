@@ -1,0 +1,288 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>AP Details</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+<section class="ap-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="ap-heading">
+            <h2>Authorised Person (AP) Details</h2>
+            <p>List of active authorised persons registered with exchanges.</p>
+        </div>
+
+        <!-- Main Table -->
+        <div class="table-card">
+            <div class="table-responsive">
+
+                <table class="custom-ap-table">
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>Name Of AP</th>
+                            <th>NSE AP</th>
+                            <th>BSE AP</th>
+                            <th>MCX AP</th>
+                            <th>Constitution</th>
+                            <th>Status</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>Pincode</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>1</td>
+                            <td>NAVEEN KUMAR SHARMA</td>
+                            <td>AP2473000021</td>
+                            <td>AP0162350132216</td>
+                            <td>MCX/AP/56843</td>
+                            <td>Individual</td>
+                            <td><span class="status-badge">Active</span></td>
+                            <td>456/4456/4 JACOBPURA NEAR KHUSHAL M STORE</td>
+                            <td>GURGAON</td>
+                            <td>122001</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>DHEERAJ KUMAR</td>
+                            <td>AP2473000091</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Individual</td>
+                            <td><span class="status-badge">Active</span></td>
+                            <td>6169/16741 GALI MAHADEVI PAKKI GALI</td>
+                            <td>NEW DELHI</td>
+                            <td>110006</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>SUMON CHANDRA PAUL</td>
+                            <td>AP2473000131</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Individual</td>
+                            <td><span class="status-badge">Active</span></td>
+                            <td>RNC ROAD, SUBHASGRAM</td>
+                            <td>24 PARGANAS (S)</td>
+                            <td>700147</td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>VIMLESH MOHAN SAINI</td>
+                            <td>AP2473000161</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Individual</td>
+                            <td><span class="status-badge">Active</span></td>
+                            <td>H.NO-579 CIVIL LINES</td>
+                            <td>UNNAO</td>
+                            <td>209801</td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td>ANOOP MISHRA</td>
+                            <td>AP2473000171</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Individual</td>
+                            <td><span class="status-badge">Active</span></td>
+                            <td>C-33 SANJAY NAGAR SECTOR-23</td>
+                            <td>GHAZIABAD</td>
+                            <td>201001</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Cancelled AP Section -->
+        <div class="ap-heading secondary-heading">
+            <h3>Cancelled Authorised Persons</h3>
+            <p>Cancelled by members on account of disciplinary reasons.</p>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-responsive">
+                <table class="custom-ap-table">
+
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>Name Of AP</th>
+                            <th>Date</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="4" class="empty-row">
+                                No cancelled records available.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+    body{
+        background:#f4f7fb;
+        font-family:'Poppins',sans-serif;
+    }
+
+    .ap-section{
+        padding:80px 0;
+    }
+
+    .container{
+        width:95%;
+        max-width:1400px;
+        margin:auto;
+    }
+
+    /* Heading */
+
+    .ap-heading{
+        margin-bottom:25px;
+    }
+
+    .ap-heading h2,
+    .ap-heading h3{
+        color:#112051;
+        font-size:34px;
+        font-weight:700;
+        margin-bottom:10px;
+    }
+
+    .ap-heading p{
+        color:#666;
+        font-size:15px;
+    }
+
+    .secondary-heading{
+        margin-top:60px;
+    }
+
+    /* Card */
+
+    .table-card{
+        background:#fff;
+        border-radius:18px;
+        padding:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Table */
+
+    .table-responsive{
+        overflow-x:auto;
+    }
+
+    .custom-ap-table{
+        width:100%;
+        min-width:1200px;
+        border-collapse:collapse;
+    }
+
+    .custom-ap-table thead{
+        background:#112051;
+    }
+
+    .custom-ap-table th{
+        color:#fff;
+        padding:16px;
+        font-size:13px;
+        font-weight:600;
+        text-transform:uppercase;
+        letter-spacing:.5px;
+        border:none;
+        white-space:nowrap;
+    }
+
+    .custom-ap-table td{
+        padding:15px;
+        font-size:14px;
+        color:#333;
+        border-bottom:1px solid #eee;
+        vertical-align:middle;
+    }
+
+    .custom-ap-table tbody tr{
+        transition:.3s;
+    }
+
+    .custom-ap-table tbody tr:hover{
+        background:rgba(17,32,81,0.04);
+    }
+
+    /* Status Badge */
+
+    .status-badge{
+        background:rgba(17,32,81,0.12);
+        color:#112051;
+        padding:7px 16px;
+        border-radius:30px;
+        font-size:12px;
+        font-weight:600;
+        display:inline-block;
+    }
+
+    /* Empty */
+
+    .empty-row{
+        text-align:center;
+        padding:25px !important;
+        color:#777;
+        font-style:italic;
+    }
+
+    /* Responsive */
+
+    @@media(max-width:768px){
+
+        .ap-heading h2,
+        .ap-heading h3{
+            font-size:26px;
+        }
+
+        .custom-ap-table th,
+        .custom-ap-table td{
+            padding:12px;
+            font-size:13px;
+        }
+
+    }
+
+</style>
+

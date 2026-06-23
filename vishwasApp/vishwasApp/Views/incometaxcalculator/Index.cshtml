@@ -1,0 +1,113 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_main.cshtml";
+}
+<link href="~/Content/css/index.css" rel="stylesheet" />
+ 
+
+<section class="online-section" data-aos="fade-up" style="margin-top:100px;">
+    <header class="page-title page-bg">
+        <div class="container">
+            <div class="page-title-inner">
+                <div class="section-title">
+                    <h1>INCOME TAX CALCULATOR</h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+</section>
+
+<div class="containertax">
+
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <div class="form-group">
+            <label>Total Income (New Tax Regime)</label>
+            <input type="text" id="newIncome" value="1260000">
+        </div>
+        <div class="form-group">
+            <label>Allowances (Old Regime)</label>
+            <input type="text" id="allowances" value="0">
+        </div>
+        <div class="form-group">
+            <label>VIA Deductions (Old Regime)</label>
+            <input type="text" id="deductions" value="0">
+        </div>
+        <div class="form-group">
+            <button onclick="calculateTax()">Calculate Tax</button>
+        </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-section">
+        <h3>Tax Summary</h3>
+        <div class="summary-item">Total Income (Old): <span class="currency" id="oldIncome">₹ 0</span></div>
+        <div class="summary-item">Total Income (New): <span class="currency" id="newIncomeDisplay">₹ 0</span></div>
+        <div class="summary-item">Tax (Old Regime): <span class="currency" id="oldTax">₹ 0</span></div>
+        <div class="summary-item">Tax (New Regime): <span class="currency" id="newTax">₹ 0</span></div>
+        <div class="summary-item compare-link">View Comparison</div>
+        <div class="summary-item highlight" id="savingsText"></div>
+    </div>
+</div>
+
+<script>
+    function calculateOldTax(income) {
+      let tax = 0;
+      if (income <= 250000) {
+        tax = 0;
+      } else if (income <= 500000) {
+        tax = (income - 250000) * 0.05;
+      } else if (income <= 1000000) {
+        tax = 12500 + (income - 500000) * 0.2;
+      } else {
+        tax = 112500 + (income - 1000000) * 0.3;
+      }
+      return tax;
+    }
+
+    function calculateNewTax(income) {
+      let tax = 0;
+      if (income <= 1200000) {
+        tax = 0;
+      } else if (income <= 600000) {
+        tax = (income - 300000) * 0.05;
+      } else if (income <= 900000) {
+        tax = 15000 + (income - 600000) * 0.1;
+      } else if (income <= 1200000) {
+        tax = 45000 + (income - 900000) * 0.15;
+      } else if (income <= 1500000) {
+        tax = 90000 + (income - 1200000) * 0.2;
+      } else {
+        tax = 150000 + (income - 1500000) * 0.3;
+      }
+      return tax;
+    }
+
+    function calculateTax() {
+        event.preventDefault(); // Prevent page refresh
+      const newIncome = parseFloat(document.getElementById('newIncome').value) || 0;
+      const allowances = parseFloat(document.getElementById('allowances').value) || 0;
+      const deductions = parseFloat(document.getElementById('deductions').value) || 0;
+
+      const oldIncome = newIncome - allowances - deductions;
+
+      const taxOld = calculateOldTax(oldIncome);
+      const taxNew = calculateNewTax(newIncome);
+
+      const savings = taxOld - taxNew;
+
+      // Update UI
+      document.getElementById('oldIncome').textContent = `₹ ${oldIncome.toLocaleString()}`;
+      document.getElementById('newIncomeDisplay').textContent = `₹ ${newIncome.toLocaleString()}`;
+      document.getElementById('oldTax').textContent = `₹ ${taxOld.toLocaleString()}`;
+      document.getElementById('newTax').textContent = `₹ ${taxNew.toLocaleString()}`;
+      document.getElementById('savingsText').textContent =
+        savings > 0
+          ? `You save ₹ ${savings.toLocaleString()} under the New Regime`
+          : `No savings in New Regime`;
+    }
+</script>
+
