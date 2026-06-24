@@ -6,25 +6,24 @@ using System.Web.Mvc;
 
 namespace vishwasApp.Controllers
 {
+    // Leftover default scaffolding. The real site lives in the index/about/contact
+    // controllers, so permanently redirect these away from the "My ASP.NET Application"
+    // template pages (kept as redirects in case any old link/bookmark points here).
     public class HomeController : Controller
     {
         public ActionResult Index()
         {
-            return View();
+            return RedirectPermanent("/index");
         }
 
         public ActionResult About()
         {
-            ViewBag.Message = "Your application description page.";
-
-            return View();
+            return RedirectPermanent("/about");
         }
 
         public ActionResult Contact()
         {
-            ViewBag.Message = "Your contact page.";
-
-            return View();
+            return RedirectPermanent("/contact");
         }
     }
 }

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Internal / account portals (no SEO value)
+Disallow: /Home
+Disallow: /bankdetails
+
+Sitemap: https://www.vishwasfincap.com/sitemap.xml

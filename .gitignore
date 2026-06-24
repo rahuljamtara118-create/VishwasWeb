@@ -1,0 +1,6 @@
+# Local secrets - never commit real credentials
+appSettings.local.config
+**/appSettings.local.config
+
+# Backups / scratch
+*.bak

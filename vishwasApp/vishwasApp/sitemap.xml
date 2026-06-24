@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.vishwasfincap.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.vishwasfincap.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vishwasfincap.com/EquityTrading</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vishwasfincap.com/DerivativesTrading</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vishwasfincap.com/DepositoryServices</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.vishwasfincap.com/insurance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vishwasfincap.com/cafirm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.vishwasfincap.com/sipcalculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.vishwasfincap.com/incometaxcalculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.vishwasfincap.com/blog</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.vishwasfincap.com/faqs</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.vishwasfincap.com/contact</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.vishwasfincap.com/investorcharter</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.vishwasfincap.com/download</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.vishwasfincap.com/gallery</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.vishwasfincap.com/videoAwareness</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>

@@ -1,4 +1,4 @@
-﻿
+
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_main.cshtml";
@@ -22,11 +22,11 @@
                 <div class="col-sm-12 col-md-12 col-lg-6">
                     <div class="header-content-2">
                         <h1 style="font-size: 30px !important;">
-                            Wealth Built on Vishwas. Because in the markets, with trust and conviction is how you win.
+                            Invest with conviction. Backed by AI — and a human who knows you.
                         </h1>
 
                         <p>
-                            From your first SIP to your boldest trade,  Join over 50,00 investors who've made Vishwas their financial partner of choice. A platform and a professional account manager with decades of experience that moves as fast as your ambitions do. Whether you're building your first portfolio or managing your most complex one, Vishwas gives you the edge and the confidence to invest smarter every single day.
+                            From your first SIP to your boldest trade, 5,000+ investors trust Vishwas for one-stop investing, insurance and tax — guided by a dedicated account manager with decades of experience.
                         </p>
                         <ul class="section-button">
                             <li>
@@ -141,6 +141,121 @@
     </div>
 
 </section>
+
+
+<!-- ============ WHY VISHWAS / USP SECTION ============ -->
+<section class="vf-why">
+    <div class="vf-why-inner">
+        <div class="vf-why-head">
+            <span class="vf-why-eyebrow">WHY INVESTORS CHOOSE VISHWAS</span>
+            <h2 class="vf-why-title">Four things a big broker can't give you</h2>
+            <p class="vf-why-sub">
+                Boutique by design — so you get technology <em>and</em> a human who knows your portfolio.
+            </p>
+        </div>
+
+        <div class="vf-why-grid">
+
+            <!-- USP 1: AI updates -->
+            <article class="vf-card">
+                <div class="vf-card-icon">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>
+                </div>
+                <h3>AI updates on the companies you own</h3>
+                <p>Whenever there's a material announcement in a company you've invested in, our AI writes you a plain-English email alert. Never miss the news that moves your money.</p>
+            </article>
+
+            <!-- USP 2: Personalised SIPs -->
+            <article class="vf-card">
+                <div class="vf-card-icon">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 16l3-4 3 2 4-6"/></svg>
+                </div>
+                <h3>One personalised SIP, every asset class</h3>
+                <p>Stocks, mutual funds, equity, debt and commodities — built into a single personalised SIP plan and managed in one place, not five.</p>
+            </article>
+
+            <!-- USP 3: One-stop -->
+            <article class="vf-card">
+                <div class="vf-card-icon">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg>
+                </div>
+                <h3>Investing, taxes &amp; insurance — one roof</h3>
+                <p>Your demat, mutual funds, insurance and tax advisory, handled together by one team that sees your full financial picture.</p>
+            </article>
+
+            <!-- USP 4: Experienced account managers -->
+            <article class="vf-card">
+                <div class="vf-card-icon">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                </div>
+                <h3>A dedicated manager, not a call-centre</h3>
+                <p>You get a named account manager with decades of market experience — reachable directly, and accountable for your outcomes.</p>
+            </article>
+
+        </div>
+
+        <div class="vf-why-cta">
+            <a href="https://myaccount.vishwasfincap.com/onboarding" target="_blank" rel="noopener" class="vf-btn-primary">
+                Open Your Free Account
+            </a>
+            <a href="/about" class="vf-btn-ghost">Meet the team →</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .vf-why {
+        background: linear-gradient(180deg, #0b1f5b 0%, #0a1746 100%);
+        padding: 72px 20px;
+        color: #fff;
+    }
+    .vf-why-inner { max-width: 1160px; margin: 0 auto; }
+    .vf-why-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .vf-why-eyebrow {
+        display: inline-block; letter-spacing: 2px; font-size: 12px; font-weight: 700;
+        color: #f5b301; margin-bottom: 14px;
+    }
+    .vf-why-title {
+        font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; font-weight: 800;
+        margin: 0 0 14px; color: #fff;
+    }
+    .vf-why-sub { font-size: 17px; color: #c7d0ec; margin: 0; }
+    .vf-why-sub em { color: #f5b301; font-style: normal; font-weight: 600; }
+    .vf-why-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    }
+    .vf-card {
+        background: #ffffff; border-radius: 16px; padding: 28px 22px;
+        box-shadow: 0 18px 40px rgba(4, 12, 40, .35);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .vf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 52px rgba(4, 12, 40, .45); }
+    .vf-card-icon {
+        width: 54px; height: 54px; border-radius: 14px; display: flex;
+        align-items: center; justify-content: center; margin-bottom: 18px;
+        background: linear-gradient(135deg, #f5b301, #ff8a00); color: #0b1f5b;
+    }
+    .vf-card h3 { font-size: 18px; font-weight: 700; color: #0b1f5b; margin: 0 0 10px; line-height: 1.3; }
+    .vf-card p { font-size: 14.5px; line-height: 1.6; color: #4a546e; margin: 0; }
+    .vf-why-cta { text-align: center; margin-top: 46px; }
+    .vf-btn-primary {
+        display: inline-block; background: linear-gradient(135deg, #f5b301, #ff8a00);
+        color: #0b1f5b; font-weight: 800; font-size: 16px; padding: 15px 34px;
+        border-radius: 50px; text-decoration: none; box-shadow: 0 10px 24px rgba(245, 179, 1, .35);
+        transition: transform .15s ease;
+    }
+    .vf-btn-primary:hover { transform: translateY(-2px); color: #0b1f5b; }
+    .vf-btn-ghost {
+        display: inline-block; margin-left: 14px; color: #c7d0ec; font-weight: 600;
+        text-decoration: none; padding: 15px 10px;
+    }
+    .vf-btn-ghost:hover { color: #fff; }
+    @@media (max-width: 980px) { .vf-why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @@media (max-width: 560px) {
+        .vf-why-grid { grid-template-columns: 1fr; }
+        .vf-btn-ghost { display: block; margin: 14px 0 0; }
+    }
+</style>
 
 
 <!-- header-support -->
@@ -724,6 +839,102 @@
     </div>
 </section>
 
+<!-- ============ ONE-STOP / INTEGRATED FINANCE SECTION ============ -->
+<section class="vf-onestop">
+    <div class="vf-onestop-inner">
+        <div class="vf-onestop-head">
+            <span class="vf-onestop-eyebrow">ONE PLATFORM</span>
+            <h2 class="vf-onestop-title">Your entire financial life, in one place</h2>
+            <p class="vf-onestop-sub">
+                Most people juggle a broker, an insurance agent and a CA who never talk to each other.
+                At Vishwas they're the <strong>same team</strong> — working from one view of your money.
+            </p>
+        </div>
+
+        <div class="vf-onestop-grid">
+
+            <div class="vf-pillar">
+                <div class="vf-pillar-num">01</div>
+                <h3>Invest</h3>
+                <p>Equity, mutual funds, IPOs, SIPs and commodities — one demat account, one dashboard, every asset class.</p>
+            </div>
+
+            <div class="vf-pillar">
+                <div class="vf-pillar-num">02</div>
+                <h3>Protect</h3>
+                <p>Life, health and general insurance matched to your real goals — recommended to fit your plan, not a sales target.</p>
+            </div>
+
+            <div class="vf-pillar">
+                <div class="vf-pillar-num">03</div>
+                <h3>Optimise tax</h3>
+                <p>CA-led tax planning and filing that uses your investments to legally reduce what you owe — since 1996.</p>
+            </div>
+
+        </div>
+
+        <div class="vf-onestop-foot">
+            <span class="vf-onestop-thread">All coordinated by your dedicated account manager — one point of contact for everything.</span>
+            <div class="vf-onestop-cta">
+                <a href="https://myaccount.vishwasfincap.com/onboarding" target="_blank" rel="noopener" class="vf-btn-primary">Open Your Free Account</a>
+                <a href="/contact" class="vf-btn-outline">Talk to an advisor</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .vf-onestop {
+        background: linear-gradient(180deg, #f6f8fd 0%, #eef2fb 100%);
+        padding: 76px 20px;
+    }
+    .vf-onestop-inner { max-width: 1100px; margin: 0 auto; }
+    .vf-onestop-head { text-align: center; max-width: 760px; margin: 0 auto 50px; }
+    .vf-onestop-eyebrow {
+        display: inline-block; letter-spacing: 2px; font-size: 12px; font-weight: 700;
+        color: #ff8a00; margin-bottom: 14px;
+    }
+    .vf-onestop-title {
+        font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: #0b1f5b;
+        line-height: 1.15; margin: 0 0 16px;
+    }
+    .vf-onestop-sub { font-size: 17px; line-height: 1.6; color: #51607e; margin: 0; }
+    .vf-onestop-sub strong { color: #0b1f5b; }
+    .vf-onestop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .vf-pillar {
+        background: #fff; border-radius: 16px; padding: 32px 26px;
+        border: 1px solid #e6ebf6; position: relative; overflow: hidden;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .vf-pillar::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(90deg, #f5b301, #ff8a00);
+    }
+    .vf-pillar:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(11, 31, 91, .12); }
+    .vf-pillar-num { font-size: 30px; font-weight: 800; color: #e2b53e; margin-bottom: 8px; }
+    .vf-pillar h3 { font-size: 21px; font-weight: 800; color: #0b1f5b; margin: 0 0 10px; }
+    .vf-pillar p { font-size: 15px; line-height: 1.6; color: #51607e; margin: 0; }
+    .vf-onestop-foot { text-align: center; margin-top: 44px; }
+    .vf-onestop-thread {
+        display: block; font-size: 16px; font-weight: 600; color: #0b1f5b; margin-bottom: 24px;
+    }
+    .vf-onestop-cta .vf-btn-primary {
+        display: inline-block; background: linear-gradient(135deg, #f5b301, #ff8a00);
+        color: #0b1f5b; font-weight: 800; font-size: 16px; padding: 14px 32px;
+        border-radius: 50px; text-decoration: none; box-shadow: 0 10px 24px rgba(245,179,1,.3);
+    }
+    .vf-onestop-cta .vf-btn-outline {
+        display: inline-block; margin-left: 12px; padding: 14px 28px; border-radius: 50px;
+        border: 2px solid #0b1f5b; color: #0b1f5b; font-weight: 700; text-decoration: none;
+    }
+    .vf-onestop-cta .vf-btn-outline:hover { background: #0b1f5b; color: #fff; }
+    @@media (max-width: 880px) { .vf-onestop-grid { grid-template-columns: 1fr; } }
+    @@media (max-width: 520px) {
+        .vf-onestop-cta .vf-btn-outline { display: block; margin: 12px auto 0; }
+    }
+</style>
+
+
 <section class="modern-blog-section py-5">
 
     <div class="container">
@@ -759,7 +970,10 @@
 
             <div class="swiper-wrapper">
 
-                @Html.Raw(@ViewBag.blog)
+                <!-- Slides are loaded asynchronously from /index/BlogFeed after page load -->
+                <div class="blog-loading" style="width:100%;text-align:center;padding:50px 10px;color:#7a869a;font-size:15px;">
+                    <i class="fas fa-spinner fa-spin"></i> &nbsp;Loading the latest corporate updates…
+                </div>
 
             </div>
 
@@ -776,43 +990,49 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
         <script>
-            var swiper = new Swiper(".blogSlider", {
-
-                slidesPerView: 3,
-                spaceBetween: 30,
-                loop: true,
-                autoplay: {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                },
-
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-
-                navigation: {
-                    nextEl: ".swiper-button-next",
-                    prevEl: ".swiper-button-prev",
-                },
-
-                breakpoints: {
-
-                    0: {
-                        slidesPerView: 1
-                    },
-
-                    768: {
-                        slidesPerView: 2
-                    },
-
-                    992: {
-                        slidesPerView: 3
-                    }
-
+            (function () {
+                function initBlogSwiper() {
+                    return new Swiper(".blogSlider", {
+                        slidesPerView: 3,
+                        spaceBetween: 30,
+                        loop: true,
+                        autoplay: { delay: 3000, disableOnInteraction: false },
+                        pagination: { el: ".swiper-pagination", clickable: true },
+                        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+                        breakpoints: {
+                            0: { slidesPerView: 1 },
+                            768: { slidesPerView: 2 },
+                            992: { slidesPerView: 3 }
+                        }
+                    });
                 }
 
-            });
+                function loadBlogFeed() {
+                    var wrapper = document.querySelector(".blogSlider .swiper-wrapper");
+                    var section = document.querySelector(".modern-blog-section");
+                    if (!wrapper) return;
+
+                    fetch("/index/BlogFeed", { headers: { "X-Requested-With": "XMLHttpRequest" } })
+                        .then(function (r) { return r.ok ? r.text() : ""; })
+                        .then(function (html) {
+                            if (html && html.trim()) {
+                                wrapper.innerHTML = html;
+                                initBlogSwiper();
+                            } else if (section) {
+                                section.style.display = "none"; // no updates -> hide gracefully
+                            }
+                        })
+                        .catch(function () {
+                            if (section) section.style.display = "none";
+                        });
+                }
+
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", loadBlogFeed);
+                } else {
+                    loadBlogFeed();
+                }
+            })();
         </script>
 
         <style>
@@ -1308,7 +1528,7 @@
 
                     <div class="featured-user">
 
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s" alt="client">
+                        <img src="~/Content/images/client-placeholder.svg" alt="client">
 
                         <div>
 
@@ -1350,7 +1570,7 @@
 
                             <div class="mini-user">
 
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"
+                                <img src="~/Content/images/client-placeholder.svg"
                                      alt="client">
 
                                 <div>
@@ -1395,7 +1615,7 @@
 
                             <div class="mini-user">
 
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"
+                                <img src="~/Content/images/client-placeholder.svg"
                                      alt="client">
 
                                 <div>
@@ -1440,7 +1660,7 @@
 
                             <div class="video-left">
 
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnSA1zygA3rubv-VK0DrVcQ02Po79kJhXo_A&s"
+                                <img src="~/Content/images/client-placeholder.svg"
                                      alt="Video">
 
                                 <a href="#"
@@ -1585,16 +1805,14 @@
         const modal = new bootstrap.Modal(document.getElementById('blogModal'));
         const iframe = document.getElementById("blogFrame");
 
-        document.querySelectorAll(".open-blog").forEach(btn => {
+        // Event delegation so dynamically-injected blog slides also work.
+        document.addEventListener("click", function (e) {
 
-            btn.addEventListener("click", function () {
+            var btn = e.target.closest(".open-blog");
+            if (!btn) return;
 
-                let url = this.getAttribute("data-url");
-
-                iframe.src = url;   // load blog page
-                modal.show();       // open popup
-
-            });
+            iframe.src = btn.getAttribute("data-url");  // load blog page
+            modal.show();                               // open popup
 
         });
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TEMPLATE for local secrets. Copy this file to "appSettings.local.config"
+  (same folder) and fill in real values. The real file is gitignored.
+  These keys are merged into <appSettings> at runtime via the file="" attribute in Web.config.
+-->
+<appSettings>
+  <!-- HTTP "Authorization" header sent to the blog API, e.g. "Basic base64(user:pass)" -->
+  <add key="BlogApiAuthHeader" value="" />
+  <!-- SMTP account password used by common.Sendemail -->
+  <add key="SmtpPassword" value="" />
+</appSettings>

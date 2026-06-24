@@ -1195,6 +1195,9 @@
     <Content Include="Content\js\popper.min.js" />
     <Content Include="Content\js\script.js" />
     <Content Include="favicon.ico" />
+    <Content Include="robots.txt" />
+    <Content Include="sitemap.xml" />
+    <Content Include="Content\images\client-placeholder.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />

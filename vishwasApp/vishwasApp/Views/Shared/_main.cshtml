@@ -1,11 +1,33 @@
 ﻿﻿
+@{
+    // Per-page SEO: views can set ViewBag.PageTitle / ViewBag.MetaDescription.
+    // Falls back to the brand defaults when a view doesn't override them.
+    var seoTitle = ViewBag.PageTitle != null
+        ? ViewBag.PageTitle + " | Vishwas Fincap"
+        : "Vishwas Fincap | Investments, Insurance & Tax Services";
+    var seoDesc = ViewBag.MetaDescription != null
+        ? (string)ViewBag.MetaDescription
+        : "Vishwas Fincap offers online stock trading, mutual funds, IPOs, SIPs, demat accounts, insurance and tax services — all in one place since 1996.";
+    var seoCanonical = (Request != null && Request.Url != null)
+        ? Request.Url.GetLeftPart(System.UriPartial.Path)
+        : "https://www.vishwasfincap.com/";
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vishwas Fincap | Investments, Insurance & Tax Services</title>
-    <meta name="description" content="Vishwas Fincap offers online stock trading, mutual funds, IPOs, SIPs, demat accounts, and investment solutions with advanced trading platforms.">
+    <title>@seoTitle</title>
+    <meta name="description" content="@seoDesc">
+    <link rel="canonical" href="@seoCanonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vishwas Fincap" />
+    <meta property="og:title" content="@seoTitle" />
+    <meta property="og:description" content="@seoDesc" />
+    <meta property="og:image" content="https://www.vishwasfincap.com/Content/images/nlogo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="@seoTitle" />
+    <meta name="twitter:description" content="@seoDesc" />
     <!-- bootstrap css -->
 
     <link rel="shortcut icon" href="~/Content/images/tem/short.png" />
