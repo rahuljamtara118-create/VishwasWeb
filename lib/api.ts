@@ -2,13 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import type { ZodType } from "zod";
 import { rateLimit } from "./rate-limit";
 import { sanitize } from "./validation";
+import { sendLeadEmail } from "./email";
 
 function clientIp(req: NextRequest): string {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-}
-
-function maskMobile(m: unknown) {
-  return typeof m === "string" && m.length >= 10 ? m.slice(0, 2) + "******" + m.slice(-2) : m;
 }
 
 /**
@@ -48,10 +45,13 @@ export async function handleLead<T extends Record<string, unknown>>(
     clean[k] = typeof v === "string" ? sanitize(v) : v;
   }
 
-  // 7. TODO: forward `clean` to the CRM / email webhook (e.g. Zoho, SES, or
-  //    the existing Vishwas backend). Use a server-side secret from env.
-  //    Keep transport over HTTPS/TLS; never persist plaintext beyond what's needed.
-  console.log(`[lead:${kind}]`, { ...clean, mobile: maskMobile(clean.mobile) });
+  // 7. Deliver to the configured inbox over TLS. Graceful if SMTP isn't set
+  //    (logs masked instead). Email failure never blocks the user's response.
+  try {
+    await sendLeadEmail(kind, clean);
+  } catch (err) {
+    console.error(`[lead:${kind}] email delivery failed`, err);
+  }
 
   return NextResponse.json({ ok: true });
 }
