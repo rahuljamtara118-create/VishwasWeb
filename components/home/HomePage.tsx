@@ -161,8 +161,8 @@ export default function HomePage() {
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 60, alignItems: "center" }}>
           <div>
             <Eyebrow label="Portfolio Pulse" />
-            <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 16px", lineHeight: 1.1 }}>Never get blindsided by a stock you own again</h2>
-            <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>Earnings, board changes, dividends, downgrades — the moment something moves in a company you hold, our AI writes you a plain-English brief and what it means for <i>your</i> position. No jargon, no noise, no chasing news.</p>
+            <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 16px", lineHeight: 1.1 }}>Real-time exchange updates, pushed straight to you</h2>
+            <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>The moment a stock, share or listed entity you hold publishes to the exchange — results, dividends, board changes, rating actions — we push a real-time update straight to you as an account holder. No chasing news, no delay.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {AI_POINTS.map((pt) => (
                 <div key={pt} style={{ display: "flex", alignItems: "center", gap: 13 }}>

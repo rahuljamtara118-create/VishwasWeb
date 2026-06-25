@@ -50,6 +50,12 @@ export const contactSchema = z.object({
   company: honeypot,
 });
 
+// Account registration / login — step 1 collects the mobile number.
+export const accountRegisterSchema = z.object({
+  mobile: z.string().trim().regex(MOBILE_RE, "Enter a valid 10-digit mobile number"),
+  company: honeypot,
+});
+
 export const loginSchema = z.object({
   mode: z.enum(["Email", "Code", "PAN"]),
   identifier: z.string().trim().min(1, "Required").max(120),

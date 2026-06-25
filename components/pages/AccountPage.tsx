@@ -1,72 +1,106 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { Smartphone, ArrowRight, ShieldCheck } from "lucide-react";
 import { usePalette } from "@/lib/palette";
-
-const TABS = ["Email", "Code", "PAN"] as const;
-const PLACEHOLDER: Record<(typeof TABS)[number], string> = {
-  Email: "Enter email or login ID", Code: "Enter your client code", PAN: "Enter your PAN",
-};
+import { MOBILE_RE } from "@/lib/validation";
 
 export default function AccountPage() {
   const p = usePalette();
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Email");
-  const [notice, setNotice] = useState(false);
+  const [step, setStep] = useState<"mobile" | "verify">("mobile");
+  const [mobile, setMobile] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const field: React.CSSProperties = {
-    padding: "15px 16px", borderRadius: 12, border: `1px solid ${p.hairStrong}`,
-    background: p.cardBg, color: p.ink, fontSize: 14.5, fontFamily: "inherit", outline: "none", width: "100%",
+  const masked = mobile ? `+91 ${mobile.slice(0, 2)}xxxx${mobile.slice(-2)}` : "";
+
+  const submitMobile = async () => {
+    if (!MOBILE_RE.test(mobile)) { setError("Enter a valid 10-digit mobile number"); return; }
+    setError(""); setBusy(true);
+    try {
+      // capture the number into the lead pipeline; OTP/registration is wired later
+      await fetch("/api/account-register", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobile, company: "" }),
+      });
+    } catch { /* non-blocking */ }
+    setBusy(false);
+    setStep("verify");
   };
 
   return (
     <main className="vf-login" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "calc(100vh - 110px)" }}>
-      {/* left image panel */}
-      <div style={{ position: "relative", background: "#0B1B3F", overflow: "hidden", minHeight: 360 }}>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,#00258E,#001D47)", display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,.35)", fontSize: 14 }}>Handshake / advisor photo</div>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(0,29,71,.05),rgba(0,29,71,.55))", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", left: 46, bottom: 46, zIndex: 1, maxWidth: 380 }}>
-          <h2 className="sg" style={{ fontSize: 28, fontWeight: 700, color: "#fff", letterSpacing: "-.6px", lineHeight: 1.15, marginBottom: 8 }}>Welcome back to Vishwas</h2>
-          <p style={{ fontSize: 15, lineHeight: 1.55, color: "rgba(255,255,255,.78)" }}>Your portfolio, AI Portfolio Pulse and dedicated advisor — all in one place.</p>
+      {/* left welcome panel */}
+      <div style={{ position: "relative", overflow: "hidden", minHeight: 360, background: "linear-gradient(135deg,#00258E,#001D47)" }}>
+        <div style={{ position: "absolute", top: -60, right: -40, width: 340, height: 340, background: "radial-gradient(circle,rgba(250,184,4,.20),transparent 65%)" }} />
+        <div style={{ position: "absolute", left: 46, bottom: 46, zIndex: 1, maxWidth: 400 }}>
+          <h2 className="sg" style={{ fontSize: 30, fontWeight: 700, color: "#fff", letterSpacing: "-.6px", lineHeight: 1.15, marginBottom: 10 }}>Your account, the modern way</h2>
+          <p style={{ fontSize: 15.5, lineHeight: 1.55, color: "rgba(255,255,255,.8)" }}>One number gets you in. Your portfolio, real-time exchange updates and a dedicated advisor — all in one place.</p>
         </div>
       </div>
 
-      {/* right sign-in card */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "50px 40px", background: p.cardBg }}>
-        <div style={{ width: "100%", maxWidth: 400 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 11, marginBottom: 14 }}>
+      {/* right card */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "50px 40px", background: p.bandBg }}>
+        <div style={{ width: "100%", maxWidth: 420, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 22, padding: "38px 34px", boxShadow: `0 24px 60px ${p.cardShadow}` }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 11, marginBottom: 22 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/vishwas-symbol.png" alt="" width={42} height={42} />
-            <span className="sg" style={{ fontSize: 23, fontWeight: 700, color: p.ink }}>Vishwas <span style={{ fontSize: 12, letterSpacing: "2px", color: p.accent2 }}>FINCAP</span></span>
-          </div>
-          <p style={{ fontSize: 14.5, color: p.inkSoft, marginBottom: 30 }}>Delivering on your trust, reliably and consistently.</p>
-          <h1 className="sg" style={{ fontSize: 30, fontWeight: 700, color: p.ink, letterSpacing: "-.8px", marginBottom: 22 }}>Sign in</h1>
-
-          <div style={{ display: "flex", gap: 4, background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 13, padding: 5, marginBottom: 22 }}>
-            {TABS.map((t) => {
-              const active = tab === t;
-              return (
-                <button key={t} onClick={() => setTab(t)}
-                  style={{ flex: 1, border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 14, fontWeight: 600, padding: 10, borderRadius: 9, background: active ? p.cardBg : "transparent", color: active ? p.accent : p.inkSoft, boxShadow: active ? "0 2px 8px rgba(11,27,63,.10)" : "none", transition: ".18s" }}>{t}</button>
-              );
-            })}
+            <img src="/assets/vishwas-symbol.png" alt="" width={44} height={44} />
+            <span className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink }}>Vishwas <span style={{ fontSize: 12, letterSpacing: "2px", color: p.accent2 }}>FINCAP</span></span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <input placeholder={PLACEHOLDER[tab]} aria-label={PLACEHOLDER[tab]} style={field} />
-            <input type="password" placeholder="Password" aria-label="Password" style={field} />
-            <button onClick={() => setNotice(true)}
-              style={{ background: p.accent, color: "#fff", border: "none", borderRadius: 12, padding: 15, fontSize: 15.5, fontWeight: 600, cursor: "pointer", boxShadow: `0 6px 18px ${p.accentGlow}`, marginTop: 4 }}>Sign in</button>
-            {notice && <div style={{ fontSize: 13, color: p.accent2dark, fontWeight: 600, textAlign: "center" }}>Client dashboard launches soon — sign-in will activate then.</div>}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 2 }}>
-              <a href="#" style={{ fontSize: 13.5, color: p.accent, fontWeight: 600, textDecoration: "none" }}>Forgot password?</a>
-              <span style={{ fontSize: 12.5, color: "#9AA8C2" }}>Version 3.1.6</span>
-            </div>
-          </div>
+          {step === "mobile" ? (
+            <>
+              <div style={{ width: 50, height: 50, borderRadius: 14, background: p.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+                <Smartphone size={24} color={p.accent} strokeWidth={1.8} />
+              </div>
+              <h1 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, textAlign: "center", marginBottom: 6 }}>Enter mobile number</h1>
+              <p style={{ fontSize: 14, color: p.inkSoft, textAlign: "center", marginBottom: 24, lineHeight: 1.5 }}>We&apos;ll send a one-time code to verify it. New or existing client — same number gets you in.</p>
 
-          <div style={{ marginTop: 26, paddingTop: 22, borderTop: `1px solid ${p.hair}`, textAlign: "center", fontSize: 14, color: p.inkSoft }}>
-            Don&apos;t have an account? <Link href="/contact" style={{ color: p.accent, fontWeight: 700, textDecoration: "none" }}>Open a Demat account →</Link>
-          </div>
-          <div style={{ marginTop: 18, background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 12, padding: "13px 15px", fontSize: 12.5, color: p.inkSoft, textAlign: "center" }}>🔒 Full client dashboard coming soon — inner workings built in a later stage.</div>
+              <label style={{ fontSize: 13, fontWeight: 600, color: p.ink, display: "block", marginBottom: 8 }}>Mobile number</label>
+              <div style={{ display: "flex", alignItems: "stretch", border: `1px solid ${error ? p.neg : p.hairStrong}`, borderRadius: 12, overflow: "hidden", background: p.cardBg }}>
+                <span style={{ display: "flex", alignItems: "center", padding: "0 14px", fontSize: 15, fontWeight: 600, color: p.inkSoft, background: p.bandBg, borderRight: `1px solid ${p.hair}` }}>+91</span>
+                <input value={mobile} onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  onKeyDown={(e) => { if (e.key === "Enter") submitMobile(); }}
+                  placeholder="Mobile Number" inputMode="numeric" aria-label="Mobile number" autoFocus
+                  style={{ flex: 1, padding: "15px 16px", border: "none", outline: "none", background: "transparent", color: p.ink, fontSize: 15.5, fontFamily: "inherit" }} />
+              </div>
+              {error && <div style={{ color: p.neg, fontSize: 12.5, marginTop: 6 }}>{error}</div>}
+
+              <button onClick={submitMobile} disabled={busy}
+                style={{ width: "100%", marginTop: 20, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: p.accent, color: "#fff", border: "none", borderRadius: 12, padding: 15, fontSize: 15.5, fontWeight: 700, cursor: busy ? "wait" : "pointer", boxShadow: `0 6px 18px ${p.accentGlow}`, opacity: busy ? 0.7 : 1 }}>
+                {busy ? "Please wait…" : <>Continue <ArrowRight size={17} strokeWidth={2.4} /></>}
+              </button>
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, marginTop: 16, fontSize: 12.5, color: p.inkSoft }}>
+                <ShieldCheck size={14} color={p.pos} /> Your number is encrypted and never shared.
+              </div>
+
+              <div style={{ marginTop: 22, paddingTop: 20, borderTop: `1px solid ${p.hair}`, textAlign: "center", fontSize: 13.5, color: p.inkSoft }}>
+                Prefer to talk first? <Link href="/contact" style={{ color: p.accent, fontWeight: 700, textDecoration: "none" }}>Request a callback →</Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <h1 className="sg" style={{ fontSize: 23, fontWeight: 700, color: p.ink, textAlign: "center", marginBottom: 6 }}>Verify your number</h1>
+              <p style={{ fontSize: 14, color: p.inkSoft, textAlign: "center", marginBottom: 22, lineHeight: 1.5 }}>We&apos;ll text a 6-digit code to <b style={{ color: p.ink }}>{masked}</b>.</p>
+
+              <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 18 }}>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <input key={i} disabled maxLength={1} aria-label={`Digit ${i + 1}`}
+                    style={{ width: 44, height: 52, textAlign: "center", fontSize: 20, fontWeight: 700, color: p.ink, border: `1px solid ${p.hairStrong}`, borderRadius: 11, background: p.bandBg, fontFamily: "inherit" }} />
+                ))}
+              </div>
+
+              <div style={{ background: p.accentFaint, border: `1px solid ${p.accentSoft}`, borderRadius: 12, padding: "13px 15px", fontSize: 13, color: p.inkSoft, lineHeight: 1.5, textAlign: "center", marginBottom: 18 }}>
+                🔒 OTP verification & account linking are launching soon. Your number has been received — we&apos;ll be in touch.
+              </div>
+
+              <button onClick={() => { setStep("mobile"); setMobile(""); }}
+                style={{ width: "100%", background: "transparent", color: p.accent, border: `1.5px solid ${p.hairStrong}`, borderRadius: 12, padding: 13, fontSize: 14.5, fontWeight: 600, cursor: "pointer" }}>
+                Use a different number
+              </button>
+            </>
+          )}
         </div>
       </div>
     </main>

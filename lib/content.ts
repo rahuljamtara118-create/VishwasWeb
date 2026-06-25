@@ -38,16 +38,16 @@ export const TICKER = [
 ];
 
 export const USPS: { no: string; icon: IconKey; yellow: boolean; t: string; d: string }[] = [
-  { no: "01", icon: "mail", yellow: false, t: "AI updates on every stock you own", d: "The moment a company you hold makes news, our AI emails you a clear brief and what it means for your position. No app-checking, no missed earnings." },
+  { no: "01", icon: "mail", yellow: false, t: "Real-time updates on every stock you own", d: "The instant a stock, share or listed entity you hold publishes to the exchange, we push you a real-time update — results, dividends, board changes and more. No app-checking, no missed news." },
   { no: "02", icon: "layers", yellow: true, t: "One personalised SIP, all asset classes", d: "Stocks, mutual funds, equity, debt and commodities — a single SIP tuned to your goals, not five disconnected products." },
   { no: "03", icon: "shield", yellow: false, t: "Investing, insurance & taxes under one roof", d: "Stop juggling apps and agents. Your whole financial life in one place, coordinated by one advisor who actually knows you." },
   { no: "04", icon: "users", yellow: true, t: "Account managers with decades of experience", d: "A dedicated, seasoned broker who has navigated every market cycle — reachable by name, not a ticket number." },
 ];
 
 export const AI_POINTS = [
-  "Earnings, dividends, downgrades & board changes",
-  "Written for your exact holding, in plain English",
-  "Delivered before the market opens",
+  "Real-time — the moment it's published to the exchange",
+  "Every stock, share & listed entity you hold",
+  "Pushed straight to account holders",
 ];
 
 export const MAIL_ITEMS = [
