@@ -63,15 +63,15 @@ export default function Header() {
             {resOpen && (
               <div role="menu" style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, minWidth: 220, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 14, boxShadow: `0 24px 60px ${p.cardShadow}`, padding: 8, maxHeight: "70vh", overflowY: "auto", zIndex: 70 }}>
                 {RESOURCES.map((r) => (
-                  <button key={r} role="menuitem" onClick={() => setResOpen(false)}
-                    style={{ display: "block", width: "100%", textAlign: "left", border: "none", background: "transparent", color: p.ink, fontFamily: "inherit", fontSize: 14, fontWeight: 500, padding: "9px 12px", borderRadius: 9, cursor: "pointer" }}
+                  <a key={r.label} role="menuitem" href={r.href} target="_blank" rel="noopener noreferrer" onClick={() => setResOpen(false)}
+                    style={{ display: "block", width: "100%", textAlign: "left", textDecoration: "none", color: p.ink, fontFamily: "inherit", fontSize: 14, fontWeight: 500, padding: "9px 12px", borderRadius: 9, cursor: "pointer" }}
                     onMouseOver={(e) => (e.currentTarget.style.background = p.bandBg)}
                     onMouseOut={(e) => (e.currentTarget.style.background = "transparent")}>
-                    {r}
-                  </button>
+                    {r.label}
+                  </a>
                 ))}
                 <div style={{ borderTop: `1px solid ${p.hair}`, margin: "6px 4px 0", padding: "9px 8px 4px", fontSize: 11.5, color: p.inkSoft, lineHeight: 1.4 }}>
-                  Available inside your account after login.
+                  Each opens your secure client portal.
                 </div>
               </div>
             )}
@@ -108,10 +108,11 @@ export default function Header() {
           <div style={{ padding: "14px 6px 8px", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", textTransform: "uppercase", color: p.inkSoft }}>Resources</div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4 }}>
             {RESOURCES.map((r) => (
-              <span key={r} style={{ fontSize: 13.5, color: p.inkSoft, padding: "7px 6px" }}>{r}</span>
+              <a key={r.label} href={r.href} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}
+                style={{ fontSize: 13.5, color: p.inkSoft, padding: "7px 6px", textDecoration: "none" }}>{r.label}</a>
             ))}
           </div>
-          <div style={{ fontSize: 11.5, color: p.inkSoft, padding: "6px 6px 14px" }}>Available inside your account after login.</div>
+          <div style={{ fontSize: 11.5, color: p.inkSoft, padding: "6px 6px 14px" }}>Each opens your secure client portal.</div>
           <div style={{ display: "flex", gap: 12 }}>
             <Link href="/account" onClick={() => setMobileOpen(false)} style={{ flex: 1, textAlign: "center", textDecoration: "none", color: p.ink, fontSize: 15, fontWeight: 600, padding: "13px", borderRadius: 11, border: `1.5px solid ${p.hairStrong}` }}>Login</Link>
             <button onClick={() => { setMobileOpen(false); open(); }} style={{ flex: 1, background: p.accent, color: "#fff", border: "none", borderRadius: 11, padding: "13px", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Open free account</button>

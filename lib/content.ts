@@ -14,12 +14,24 @@ export const NAV = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-// Resources dropdown — placeholders for now. These move behind the client login
-// later (one sign-in for the account, not a separate login per task).
-export const RESOURCES = [
-  "My Account", "Fund Transfer", "Download", "Online Trading", "IPO Online",
-  "Mutual Fund", "Reactivation", "Modification", "Segment Additions",
-  "Close KYC", "DP Transfer", "DDPI/POA", "Start SIP", "Pledge Request",
+// Resources dropdown — links to the existing client portals (the same
+// destinations the live site uses today). These can later be consolidated
+// behind a single account login instead of a separate sign-in per task.
+export const RESOURCES: { label: string; href: string }[] = [
+  { label: "My Account", href: "https://myaccount.vishwasfincap.com/" },
+  { label: "Fund Transfer", href: "https://www.vishwasfincap.com/bankdetails" },
+  { label: "Download", href: "https://www.vishwasfincap.com/download" },
+  { label: "Online Trading", href: "https://trade.vishwasonline.com/" },
+  { label: "IPO Online", href: "https://ipo.vishwasfincap.com:82/" },
+  { label: "Mutual Fund", href: "https://vishwasfincap.wealthmagic.in/" },
+  { label: "Reactivation", href: "https://kyc.vishwasfincap.com:97/" },
+  { label: "Modification", href: "https://kyc.vishwasfincap.com:2027/" },
+  { label: "Segment Additions", href: "https://kyc.vishwasfincap.com:98/" },
+  { label: "Close KYC", href: "https://kyc.vishwasfincap.com:96/" },
+  { label: "DP Transfer", href: "https://kyc.vishwasfincap.com:94/" },
+  { label: "DDPI/POA", href: "https://kyc.vishwasfincap.com:108/" },
+  { label: "Start SIP", href: "https://kyc.vishwasfincap.com:89/" },
+  { label: "Pledge Request", href: "https://kyc.vishwasfincap.com:106/login.aspx" },
 ];
 
 export const HERO_TRUST = [
