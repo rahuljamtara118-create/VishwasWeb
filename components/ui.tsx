@@ -23,20 +23,26 @@ const lift = (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.transf
 const drop = (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.transform = "translateY(0)");
 
 export function PrimaryBtn({
-  children, onClick, full, style,
-}: { children: ReactNode; onClick?: () => void; full?: boolean; style?: CSSProperties }) {
+  children, onClick, href, full, style,
+}: { children: ReactNode; onClick?: () => void; href?: string; full?: boolean; style?: CSSProperties }) {
   const p = usePalette();
+  const css: CSSProperties = {
+    display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
+    background: p.accent, color: "#fff", border: "none", borderRadius: 13,
+    padding: "15px 26px", fontSize: 15.5, fontWeight: 600, cursor: "pointer", textDecoration: "none",
+    boxShadow: `0 6px 20px ${p.accentGlow}`, transition: "transform .15s",
+    width: full ? "100%" : undefined, ...style,
+  };
+  // When href is set, render an external link (e.g. the onboarding flow).
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" onMouseOver={lift} onMouseOut={drop} style={css}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <button
-      onClick={onClick} onMouseOver={lift} onMouseOut={drop}
-      style={{
-        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-        background: p.accent, color: "#fff", border: "none", borderRadius: 13,
-        padding: "15px 26px", fontSize: 15.5, fontWeight: 600, cursor: "pointer",
-        boxShadow: `0 6px 20px ${p.accentGlow}`, transition: "transform .15s",
-        width: full ? "100%" : undefined, ...style,
-      }}
-    >
+    <button onClick={onClick} onMouseOver={lift} onMouseOut={drop} style={css}>
       {children}
     </button>
   );

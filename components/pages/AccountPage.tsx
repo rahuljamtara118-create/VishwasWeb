@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Smartphone, ArrowRight, ShieldCheck } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { MOBILE_RE } from "@/lib/validation";
+import { ONBOARDING_URL } from "@/lib/content";
 
 export default function AccountPage() {
   const p = usePalette();
@@ -53,8 +54,8 @@ export default function AccountPage() {
               <div style={{ width: 50, height: 50, borderRadius: 14, background: p.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
                 <Smartphone size={24} color={p.accent} strokeWidth={1.8} />
               </div>
-              <h1 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, textAlign: "center", marginBottom: 6 }}>Enter mobile number</h1>
-              <p style={{ fontSize: 14, color: p.inkSoft, textAlign: "center", marginBottom: 24, lineHeight: 1.5 }}>We&apos;ll send a one-time code to verify it. New or existing client — same number gets you in.</p>
+              <h1 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, textAlign: "center", marginBottom: 6 }}>Log in to your account</h1>
+              <p style={{ fontSize: 14, color: p.inkSoft, textAlign: "center", marginBottom: 24, lineHeight: 1.5 }}>Enter your registered mobile number and we&apos;ll text a one-time code to sign you in.</p>
 
               <label style={{ fontSize: 13, fontWeight: 600, color: p.ink, display: "block", marginBottom: 8 }}>Mobile number</label>
               <div style={{ display: "flex", alignItems: "stretch", border: `1px solid ${error ? p.neg : p.hairStrong}`, borderRadius: 12, overflow: "hidden", background: p.cardBg }}>
@@ -76,7 +77,8 @@ export default function AccountPage() {
               </div>
 
               <div style={{ marginTop: 22, paddingTop: 20, borderTop: `1px solid ${p.hair}`, textAlign: "center", fontSize: 13.5, color: p.inkSoft }}>
-                Prefer to talk first? <Link href="/contact" style={{ color: p.accent, fontWeight: 700, textDecoration: "none" }}>Request a callback →</Link>
+                New to Vishwas? <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" style={{ color: p.accent, fontWeight: 700, textDecoration: "none" }}>Open an account →</a>
+                <div style={{ marginTop: 8 }}>Prefer to talk first? <Link href="/contact" style={{ color: p.accent, fontWeight: 600, textDecoration: "none" }}>Request a callback</Link></div>
               </div>
             </>
           ) : (
@@ -92,7 +94,7 @@ export default function AccountPage() {
               </div>
 
               <div style={{ background: p.accentFaint, border: `1px solid ${p.accentSoft}`, borderRadius: 12, padding: "13px 15px", fontSize: 13, color: p.inkSoft, lineHeight: 1.5, textAlign: "center", marginBottom: 18 }}>
-                🔒 OTP verification & account linking are launching soon. Your number has been received — we&apos;ll be in touch.
+                🔒 OTP sign-in is launching soon. We&apos;ve noted your number — we&apos;ll be in touch.
               </div>
 
               <button onClick={() => { setStep("mobile"); setMobile(""); }}

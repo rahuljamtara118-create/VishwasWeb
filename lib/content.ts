@@ -4,6 +4,11 @@
 export type IconKey =
   | "mail" | "layers" | "shield" | "users" | "trend" | "pie" | "coins" | "file" | "target";
 
+// Account opening (NEW clients) — the existing onboarding flow. Kept separate
+// from Login (existing clients → /account). Env-overridable.
+export const ONBOARDING_URL =
+  process.env.NEXT_PUBLIC_ONBOARDING_URL || "https://myaccount.vishwasfincap.com/onboarding";
+
 // Top-bar page navigation — identical across the homepage and every inner page.
 export const NAV = [
   { label: "Home", href: "/" },

@@ -4,15 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
-import { useModal } from "@/lib/modal";
-import { NAV } from "@/lib/content";
+import { NAV, ONBOARDING_URL } from "@/lib/content";
 import { RESOURCES, resourcesByCategory, resourceIsExternal } from "@/lib/resources";
 import ThemeToggle from "./ThemeToggle";
 import ResourceItem from "./ResourceItem";
 
 export default function Header() {
   const p = usePalette();
-  const { open } = useModal();
   const pathname = usePathname();
   const [resOpen, setResOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -84,12 +82,12 @@ export default function Header() {
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 14 }}>
           <ThemeToggle />
           <Link href="/account" className="vf-desktop-only" style={{ textDecoration: "none", color: p.ink, fontSize: 14.5, fontWeight: 600, padding: "9px 4px" }}>Login</Link>
-          <button onClick={open} className="vf-desktop-only"
-            style={{ background: p.accent, color: "#fff", border: "none", borderRadius: 11, padding: "11px 20px", fontSize: 14.5, fontWeight: 600, cursor: "pointer", boxShadow: `0 4px 14px ${p.accentGlow}`, transition: "transform .15s", whiteSpace: "nowrap" }}
+          <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" className="vf-desktop-only"
+            style={{ background: p.accent, color: "#fff", textDecoration: "none", borderRadius: 11, padding: "11px 20px", fontSize: 14.5, fontWeight: 600, cursor: "pointer", boxShadow: `0 4px 14px ${p.accentGlow}`, transition: "transform .15s", whiteSpace: "nowrap" }}
             onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")}
             onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}>
             Open free account
-          </button>
+          </a>
 
           {/* mobile hamburger */}
           <button className="vf-burger" aria-label="Menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen((v) => !v)}
@@ -118,7 +116,7 @@ export default function Header() {
           <div style={{ fontSize: 11.5, color: p.inkSoft, padding: "6px 6px 14px" }}>{resourceIsExternal() ? "Each opens your secure client portal." : "All inside your Vishwas account."}</div>
           <div style={{ display: "flex", gap: 12 }}>
             <Link href="/account" onClick={() => setMobileOpen(false)} style={{ flex: 1, textAlign: "center", textDecoration: "none", color: p.ink, fontSize: 15, fontWeight: 600, padding: "13px", borderRadius: 11, border: `1.5px solid ${p.hairStrong}` }}>Login</Link>
-            <button onClick={() => { setMobileOpen(false); open(); }} style={{ flex: 1, background: p.accent, color: "#fff", border: "none", borderRadius: 11, padding: "13px", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Open free account</button>
+            <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} style={{ flex: 1, textAlign: "center", textDecoration: "none", background: p.accent, color: "#fff", borderRadius: 11, padding: "13px", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Open free account</a>
           </div>
         </div>
       )}

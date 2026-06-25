@@ -8,7 +8,7 @@ import { VfIcon } from "@/components/Icon";
 import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/components/ui";
 import {
   HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING, PRICING_NOTES,
-  COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL,
+  COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
 } from "@/lib/content";
 
 export default function HomePage() {
@@ -50,7 +50,7 @@ export default function HomePage() {
               Stocks, mutual funds, equity, debt &amp; commodities — managed in one place by people who pick up the phone. Backed by AI that keeps you informed, and account managers with decades on the desk.
             </p>
             <div style={{ display: "flex", gap: 13, marginBottom: 34, flexWrap: "wrap" }}>
-              <PrimaryBtn onClick={open}>Open free account<ArrowRight size={17} strokeWidth={2.2} /></PrimaryBtn>
+              <PrimaryBtn href={ONBOARDING_URL}>Open free account<ArrowRight size={17} strokeWidth={2.2} /></PrimaryBtn>
               <GhostBtn onClick={open}><Phone size={17} strokeWidth={1.9} />Talk to an advisor</GhostBtn>
             </div>
             <div style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
@@ -99,8 +99,8 @@ export default function HomePage() {
                   {sipBars.map((b, i) => <div key={i} style={{ width: 11, borderRadius: "4px 4px 0 0", background: b.c, height: b.h }} />)}
                 </div>
               </div>
-              <button onClick={open} onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-                style={{ width: "100%", marginTop: 16, background: p.accent, color: "#fff", border: "none", borderRadius: 12, padding: 14, fontSize: 14.5, fontWeight: 600, cursor: "pointer", transition: "transform .15s" }}>Start this SIP →</button>
+              <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
+                style={{ display: "block", width: "100%", marginTop: 16, background: p.accent, color: "#fff", textAlign: "center", textDecoration: "none", borderRadius: 12, padding: 14, fontSize: 14.5, fontWeight: 600, cursor: "pointer", transition: "transform .15s" }}>Start this SIP →</a>
             </div>
           </div>
         </div>
@@ -420,8 +420,8 @@ export default function HomePage() {
             <h2 className="sg" style={{ fontSize: 42, fontWeight: 700, letterSpacing: "-1.3px", color: "#fff", marginBottom: 14, lineHeight: 1.08 }}>Your money deserves a real partner</h2>
             <p style={{ fontSize: 17, color: "rgba(255,255,255,.78)", maxWidth: 520, margin: "0 auto 30px", lineHeight: 1.6 }}>Open a free account in minutes. Get your dedicated advisor and your first AI Portfolio Pulse this week.</p>
             <div style={{ display: "flex", gap: 13, justifyContent: "center", flexWrap: "wrap" }}>
-              <button onClick={open} onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-                style={{ background: p.accent2, color: "#001D47", border: "none", borderRadius: 13, padding: "16px 30px", fontSize: 16, fontWeight: 700, cursor: "pointer", transition: "transform .15s" }}>Open free account →</button>
+              <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
+                style={{ background: p.accent2, color: "#001D47", textDecoration: "none", borderRadius: 13, padding: "16px 30px", fontSize: 16, fontWeight: 700, cursor: "pointer", transition: "transform .15s" }}>Open free account →</a>
               <button onClick={open} style={{ background: "rgba(255,255,255,.12)", color: "#fff", border: "1px solid rgba(255,255,255,.3)", borderRadius: 13, padding: "16px 28px", fontSize: 16, fontWeight: 600, cursor: "pointer" }}>Request a callback</button>
             </div>
           </div>
