@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ============ Vishwas Fincap — design system base ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Space Grotesk for display / headings / big numbers */
+.sg { font-family: var(--font-grotesk), var(--font-inter), sans-serif; }
+
+::selection { background: #FAB804; color: #001D47; }
+
+/* keyframes from the approved design */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pulse  { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+
+/* range slider — accent-color set inline per-theme; this just tidies the track/thumb */
+input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; height: 6px; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 100px; background: currentColor; opacity: .15; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; margin-top: -6px;
+  width: 18px; height: 18px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border: none; border-radius: 50%; background: currentColor;
+}
+
+/* honour reduced-motion: stop floaty + the auto-ticker */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ---- responsive: desktop grids stack on tablet / mobile ---- */
+@media (max-width: 920px) {
+  .vf-hero, .vf-2col, .vf-login { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 760px) {
+  .vf-3col, .vf-foot-grid, .vf-4col { grid-template-columns: 1fr 1fr !important; }
+  .vf-journey { grid-template-columns: repeat(3, 1fr) !important; row-gap: 32px; }
+  .vf-nav, .vf-desktop-only { display: none !important; }
+  .vf-burger { display: flex !important; }
+  .vf-esc { font-size: 12px; }
+}
+@media (max-width: 540px) {
+  .vf-3col, .vf-4col, .vf-foot-grid { grid-template-columns: 1fr !important; }
+  .vf-journey { grid-template-columns: repeat(2, 1fr) !important; }
 }

@@ -1,0 +1,151 @@
+// All marketing copy/data lifted verbatim from the approved design files.
+// Theme colours are resolved in components via the palette; icons by key.
+
+export type IconKey =
+  | "mail" | "layers" | "shield" | "users" | "trend" | "pie" | "coins" | "file" | "target";
+
+// Top-bar page navigation — identical across the homepage and every inner page.
+export const NAV = [
+  { label: "Home", href: "/" },
+  { label: "Our Story", href: "/about" },
+  { label: "Broking", href: "/broking" },
+  { label: "Insurance", href: "/insurance" },
+  { label: "Tax & CA", href: "/tax" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+// Resources dropdown — placeholders for now. These move behind the client login
+// later (one sign-in for the account, not a separate login per task).
+export const RESOURCES = [
+  "My Account", "Fund Transfer", "Download", "Online Trading", "IPO Online",
+  "Mutual Fund", "Reactivation", "Modification", "Segment Additions",
+  "Close KYC", "DP Transfer", "DDPI/POA", "Start SIP", "Pledge Request",
+];
+
+export const HERO_TRUST = [
+  { n: "25+ yrs", l: "Trusted since 1996" },
+  { n: "₹110 Cr+", l: "Assets invested" },
+  { n: "10,000+", l: "Clients served" },
+];
+
+export const REG_BADGES = ["SEBI Registered", "Member NSE", "Member BSE", "CDSL DP", "AMFI Registered"];
+
+export const TICKER = [
+  { sym: "NIFTY 50", price: "23,847", chg: "0.84%", up: true },
+  { sym: "SENSEX", price: "78,492", chg: "0.71%", up: true },
+  { sym: "BANKNIFTY", price: "51,203", chg: "0.22%", up: false },
+  { sym: "RELIANCE", price: "2,941", chg: "1.12%", up: true },
+  { sym: "TCS", price: "4,118", chg: "0.38%", up: true },
+  { sym: "HDFCBANK", price: "1,684", chg: "0.31%", up: false },
+  { sym: "INFY", price: "1,892", chg: "0.94%", up: true },
+  { sym: "GOLD", price: "71,420", chg: "0.52%", up: true },
+  { sym: "USDINR", price: "83.41", chg: "0.08%", up: false },
+];
+
+export const USPS: { no: string; icon: IconKey; yellow: boolean; t: string; d: string }[] = [
+  { no: "01", icon: "mail", yellow: false, t: "AI updates on every stock you own", d: "The moment a company you hold makes news, our AI emails you a clear brief and what it means for your position. No app-checking, no missed earnings." },
+  { no: "02", icon: "layers", yellow: true, t: "One personalised SIP, all asset classes", d: "Stocks, mutual funds, equity, debt and commodities — a single SIP tuned to your goals, not five disconnected products." },
+  { no: "03", icon: "shield", yellow: false, t: "Investing, insurance & taxes under one roof", d: "Stop juggling apps and agents. Your whole financial life in one place, coordinated by one advisor who actually knows you." },
+  { no: "04", icon: "users", yellow: true, t: "Account managers with decades of experience", d: "A dedicated, seasoned broker who has navigated every market cycle — reachable by name, not a ticket number." },
+];
+
+export const AI_POINTS = [
+  "Earnings, dividends, downgrades & board changes",
+  "Written for your exact holding, in plain English",
+  "Delivered before the market opens",
+];
+
+export const MAIL_ITEMS = [
+  { co: "HDFC Bank", tag: "Earnings", kind: "pos", move: "+7.3%", txt: "Q3 net profit beat estimates on strong NII. Your 40-share position is up — long-term thesis intact." },
+  { co: "Tata Motors", tag: "Rating", kind: "warn", move: "Hold", txt: "Brokerage cut target on JLR margin pressure. Worth watching, no action needed on your SIP." },
+  { co: "ITC", tag: "Dividend", kind: "blue", move: "₹6.25", txt: "Board declared an interim dividend — credited to your account on the 28th." },
+] as const;
+
+export const SERVICES: { icon: IconKey; yellow: boolean; t: string; d: string }[] = [
+  { icon: "trend", yellow: false, t: "Equity & Derivatives", d: "Trade stocks, F&O and ETFs with a desk that calls you on the big moves." },
+  { icon: "pie", yellow: true, t: "Mutual Funds & SIPs", d: "Curated, personalised baskets across equity, debt and hybrid funds." },
+  { icon: "coins", yellow: false, t: "Commodities & Debt", d: "Gold, bonds and fixed income to balance and protect your portfolio." },
+  { icon: "shield", yellow: true, t: "Insurance", d: "Life and health cover matched to your goals — no mis-selling, ever." },
+  { icon: "file", yellow: false, t: "Tax Filing & Planning", d: "Capital-gains-aware filing and year-round planning, handled for you." },
+  { icon: "target", yellow: true, t: "Goal-based Advisory", d: "Retirement, education, a home — plans that adapt as life changes." },
+];
+
+export const COMPARE = [
+  { k: "Updates on your holdings", us: "AI brief, proactively emailed", them: "You find out yourself" },
+  { k: "Asset classes in one SIP", us: "Stocks, MF, debt & commodities", them: "Siloed products" },
+  { k: "Insurance & tax", us: "Included, one advisor", them: "Not their problem" },
+  { k: "Your advisor", us: "Dedicated, 25+ yrs experience", them: "Call centre / chatbot" },
+  { k: "When markets crash", us: "They call you first", them: "You wait on hold" },
+];
+
+export const STATS = [
+  { v: "₹110 Cr+", l: "Assets invested" },
+  { v: "5,000+", l: "Investors" },
+  { v: "10,000+", l: "Clients served" },
+  { v: "4.8★", l: "Google rating" },
+];
+
+export const PRICING = [
+  {
+    name: "Vishwas Classic", tag: "Straightforward percentage broking across every segment.", popular: false,
+    rows: [
+      { seg: "Equity Delivery", rate: "0.20%", sub: "on trade value" },
+      { seg: "Equity Intraday", rate: "0.02%", sub: "on trade value" },
+      { seg: "F&O", rate: "₹30", sub: "flat / order" },
+      { seg: "Commodity", rate: "₹30", sub: "flat / order" },
+    ],
+  },
+  {
+    name: "Vishwas Flat Saver", tag: "Equity brokerage capped at ₹30 — you always pay the lower amount.", popular: true,
+    rows: [
+      { seg: "Equity Delivery", rate: "₹30 or 0.20%", sub: "whichever is lower" },
+      { seg: "Equity Intraday", rate: "₹30 or 0.02%", sub: "whichever is lower" },
+      { seg: "F&O", rate: "₹30", sub: "flat / order" },
+      { seg: "Commodity", rate: "₹30", sub: "flat / order" },
+    ],
+  },
+];
+export const PRICING_NOTES = ["Free account opening", "No advisory retainer", "Same dedicated advisor on both plans"];
+
+export const ADVISOR_STATS = [
+  { n: "25+ yrs", l: "Avg desk experience" },
+  { n: "1:1", l: "Dedicated manager" },
+  { n: "<1 hr", l: "Callback time" },
+];
+
+export const APP_POINTS = ["Auto-rebalanced to your goals", "One number, not five apps", "Start, pause or step up anytime"];
+export const HOLDINGS = [
+  { i: "RE", yellow: false, n: "Reliance Ind.", t: "Equity · 40 sh", v: "₹1,17,640", p: "+12.4%" },
+  { i: "PP", yellow: true, n: "Parag Flexi Cap", t: "Mutual Fund", v: "₹3,82,100", p: "+18.9%" },
+  { i: "GD", yellow: true, n: "Sovereign Gold", t: "Commodity", v: "₹2,14,500", p: "+9.1%" },
+  { i: "BD", yellow: false, n: "Govt Bond 2034", t: "Debt", v: "₹1,40,000", p: "+6.2%" },
+];
+
+export const GOOGLE_URL = "https://share.google/RsAgiINEmdAkU61Kf";
+
+export const TESTIMONIALS = [
+  { q: "Amazing support for all my financial needs — approachable and friendly staff.", n: "Mukul Gupta", r: "Google review", in: "M", hue: "#7C3AED" },
+  { q: "A great supporting team. I was nervous about trading at first, but I am happy with it now and have earned solid profits with the help of Vishwas Fincap. Thank you!", n: "Rahul Kumar", r: "Google review", in: "RK", hue: "accent" },
+  { q: "I got an email about my HDFC shares before I even opened the news app. That alone is worth switching.", n: "Rohan Mehta", r: "Software engineer, Pune", in: "RM", hue: "#C98A00" },
+  { q: "My advisor moved my SIP allocation before the correction. A discount broker would never have called.", n: "Anjali Verma", r: "Doctor, Jaipur", in: "AV", hue: "accent" },
+  { q: "Investments, insurance and tax filing in one place, with one person to call. Finally simple.", n: "Suresh Iyer", r: "Business owner, Chennai", in: "SI", hue: "#C98A00" },
+  { q: "When the app went down on an expiry day, my manager placed my orders over the phone. I did not miss the move.", n: "Neha Kapoor", r: "Active trader, Gurgaon", in: "NK", hue: "accent" },
+];
+
+export const FAQS = [
+  { q: "What makes Vishwas unique?", a: "Discount brokers give you a platform and leave you alone; full-service brokers charge high fees for generic advice. Vishwas pairs a dedicated, experienced account manager with AI that proactively keeps you updated — across investing, insurance and taxes in one place, backed by 25+ years of local trust." },
+  { q: "What is the AI Portfolio Pulse email?", a: "Whenever a company you hold reports earnings, changes leadership, declares a dividend or sees a major rating change, our AI sends you a plain-English brief explaining what happened and what it means for your specific position — automatically." },
+  { q: "Can I really manage stocks, mutual funds, debt and commodities together?", a: "Yes. Your personalised SIP can span equity, mutual funds, debt and commodities, all rebalanced to your goals and visible as a single portfolio with one advisor behind it." },
+  { q: "Do you charge for opening an account?", a: "Opening an account is free. You only pay transparent brokerage and standard regulatory charges on trades — no hidden advisory retainers." },
+  { q: "Is my money and data safe?", a: "Vishwas is SEBI-registered and a member of NSE & BSE with CDSL depository participation. Your holdings sit in your own demat account, and your data is encrypted end to end." },
+];
+
+export const FOOT_COLS = [
+  { h: "Invest", items: ["Stocks & ETFs", "Mutual Funds", "SIP Calculator", "Commodities", "Bonds & Debt"] },
+  { h: "Protect", items: ["Life Insurance", "Health Insurance", "Tax Filing", "Goal Planning"] },
+  { h: "Company", items: ["About us", "Our advisors", "Pricing", "Contact", "Careers"] },
+];
+
+export const REG = {
+  sebi: "INZ000189835", cdsl: "12074200", nse: "14024", cin: "U65999DL1996PTC08204",
+};

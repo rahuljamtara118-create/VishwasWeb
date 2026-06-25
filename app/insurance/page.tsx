@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import SiteShell from "@/components/SiteShell";
+import InsurancePage from "@/components/pages/InsurancePage";
+
+export const metadata: Metadata = {
+  title: "Insurance",
+  description: "Life, health, vehicle and term cover from Vishwas Fincap — matched to your goals by the same advisor who manages your investments. No mis-selling.",
+};
+
+export default function Page() {
+  return <SiteShell><InsurancePage /></SiteShell>;
+}
