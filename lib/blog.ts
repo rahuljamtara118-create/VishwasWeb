@@ -1,8 +1,7 @@
 import "server-only";
 import type { BlogPost } from "./blog-types";
 
-// Live source (optional). Set both to pull real posts; otherwise SEED is shown.
-// Mirrors the legacy api.vishwasfincap.com/get_blogs feed.
+// Live source (optional). Set both in .env.local to pull real posts.
 const BASE = process.env.BLOG_API_URL;   // e.g. https://api.vishwasfincap.com/get_blogs
 const AUTH = process.env.BLOG_API_AUTH;  // e.g. "Basic ...."
 
@@ -15,6 +14,11 @@ const SEED: BlogPost[] = [
   { id: "s6", tag: "Tax", date: "Jun 2026", heading: "ITR season: your capital-gains checklist", summary: "Everything to keep ready before you file — and how a capital-gains-aware approach saves tax." },
 ];
 
+/** Instant seed for first paint (SSR). Live posts swap in client-side via /api/blog. */
+export function getSeedPosts(limit = 6): BlogPost[] {
+  return SEED.slice(0, limit);
+}
+
 function last30Days(): string {
   const to = new Date();
   const from = new Date();
@@ -23,13 +27,13 @@ function last30Days(): string {
   return `from_date=${fmt(from)}&to_date=${fmt(to)}`;
 }
 
-/** Server-side, cached (10 min), timed-out, with seed fallback. Never throws. */
-export async function getBlogPosts(limit = 6): Promise<BlogPost[]> {
+/** Live fetch (server-side only). Cached 10 min, 12s timeout, seed fallback. Never throws. */
+export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
   if (!BASE || !AUTH) return SEED.slice(0, limit);
   try {
     const url = BASE.includes("?") ? BASE : `${BASE}?${last30Days()}`;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 12000);
     const res = await fetch(url, {
       headers: { Authorization: AUTH, "Content-Type": "application/json" },
       signal: ctrl.signal,
@@ -39,8 +43,7 @@ export async function getBlogPosts(limit = 6): Promise<BlogPost[]> {
     if (!res.ok) return SEED.slice(0, limit);
     const data = (await res.json()) as { blogs?: Record<string, unknown>[] };
     const blogs = Array.isArray(data?.blogs) ? data.blogs : [];
-    if (!blogs.length) return SEED.slice(0, limit);
-    return blogs.slice(0, limit).map((b, i) => ({
+    const mapped: BlogPost[] = blogs.slice(0, limit).map((b, i) => ({
       id: String(b.blog_id ?? i),
       tag: "Update",
       date: typeof b.postdate === "string" ? b.postdate.slice(0, 10) : "",
@@ -48,6 +51,7 @@ export async function getBlogPosts(limit = 6): Promise<BlogPost[]> {
       summary: String(b.summary ?? ""),
       url: b.posturl ? String(b.posturl) : undefined,
     }));
+    return mapped.length ? mapped : SEED.slice(0, limit);
   } catch {
     return SEED.slice(0, limit);
   }

@@ -4,9 +4,11 @@ import { usePalette } from "@/lib/palette";
 import { cardHover } from "@/components/ui";
 import PageHero from "@/components/inner/PageHero";
 import type { BlogPost } from "@/lib/blog-types";
+import { useLivePosts } from "@/lib/use-live-posts";
 
 export default function BlogPage({ posts }: { posts: BlogPost[] }) {
   const p = usePalette();
+  const livePosts = useLivePosts(posts, 18);
   return (
     <>
       <PageHero
@@ -17,7 +19,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
       />
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "70px 32px 90px" }}>
         <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
-          {posts.map((post) => (
+          {livePosts.map((post) => (
             <article key={post.id} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
               <div style={{ height: 7, background: "linear-gradient(90deg,#00258E,#2E6BFF)" }} />
               <div style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>

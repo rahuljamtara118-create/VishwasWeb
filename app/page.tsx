@@ -1,12 +1,12 @@
 import SiteShell from "@/components/SiteShell";
 import HomePage from "@/components/home/HomePage";
-import { getBlogPosts } from "@/lib/blog";
+import { getSeedPosts } from "@/lib/blog";
 
-export default async function Page() {
-  const posts = await getBlogPosts(6);
+export default function Page() {
+  // Instant seed for first paint; live posts swap in client-side via /api/blog.
   return (
     <SiteShell>
-      <HomePage posts={posts} />
+      <HomePage posts={getSeedPosts(6)} />
     </SiteShell>
   );
 }

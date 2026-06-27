@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import BlogPage from "@/components/pages/BlogPage";
-import { getBlogPosts } from "@/lib/blog";
+import { getSeedPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Market Insights",
   description: "AI-curated corporate updates and market commentary from Vishwas Fincap — the intelligence behind your Portfolio Pulse.",
 };
 
-export default async function Page() {
-  const posts = await getBlogPosts(18);
+export default function Page() {
+  // Instant seed; live feed swaps in client-side via /api/blog.
   return (
     <SiteShell>
-      <BlogPage posts={posts} />
+      <BlogPage posts={getSeedPosts(18)} />
     </SiteShell>
   );
 }

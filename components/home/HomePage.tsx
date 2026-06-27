@@ -8,6 +8,7 @@ import { fmt, fmtFull, sipFutureValue } from "@/lib/format";
 import { VfIcon } from "@/components/Icon";
 import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/components/ui";
 import type { BlogPost } from "@/lib/blog-types";
+import { useLivePosts } from "@/lib/use-live-posts";
 import {
   HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING, PRICING_NOTES,
   COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
@@ -16,6 +17,7 @@ import {
 export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
   const p = usePalette();
   const { open } = useModal();
+  const livePosts = useLivePosts(posts, 6);
   const [sipAmt, setSipAmt] = useState(15000);
   const [sipYrs, setSipYrs] = useState(15);
   const [sipRate, setSipRate] = useState(12);
@@ -388,7 +390,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
       </section>
 
       {/* ── MARKET INSIGHTS / BLOG ── */}
-      {posts.length > 0 && (
+      {livePosts.length > 0 && (
       <section style={{ background: p.bandBg, padding: "80px 0", borderTop: `1px solid ${p.hair}`, borderBottom: `1px solid ${p.hair}` }}>
         <Container>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40, flexWrap: "wrap", gap: 18 }}>
@@ -400,7 +402,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <Link href="/blog" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: p.accent, fontWeight: 600, fontSize: 14.5, textDecoration: "none", whiteSpace: "nowrap" }}>View all <ArrowRight size={16} strokeWidth={2.2} /></Link>
           </div>
           <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
-            {posts.slice(0, 6).map((post) => (
+            {livePosts.slice(0, 6).map((post) => (
               <article key={post.id} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
                 <div style={{ height: 7, background: "linear-gradient(90deg,#00258E,#2E6BFF)" }} />
                 <div style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
