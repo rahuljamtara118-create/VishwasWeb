@@ -1,17 +1,19 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { Check, ArrowRight, Phone, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { useModal } from "@/lib/modal";
 import { fmt, fmtFull, sipFutureValue } from "@/lib/format";
 import { VfIcon } from "@/components/Icon";
 import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/components/ui";
+import type { BlogPost } from "@/lib/blog-types";
 import {
   HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING, PRICING_NOTES,
   COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
 } from "@/lib/content";
 
-export default function HomePage() {
+export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
   const p = usePalette();
   const { open } = useModal();
   const [sipAmt, setSipAmt] = useState(15000);
@@ -384,6 +386,38 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* ── MARKET INSIGHTS / BLOG ── */}
+      {posts.length > 0 && (
+      <section style={{ background: p.bandBg, padding: "80px 0", borderTop: `1px solid ${p.hair}`, borderBottom: `1px solid ${p.hair}` }}>
+        <Container>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40, flexWrap: "wrap", gap: 18 }}>
+            <div style={{ maxWidth: 600 }}>
+              <Eyebrow label="Market insights" />
+              <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 10px", lineHeight: 1.1 }}>Latest corporate updates</h2>
+              <p style={{ fontSize: 16, color: p.inkSoft, lineHeight: 1.6 }}>AI-curated company updates and market news — the same intelligence that powers your Portfolio Pulse.</p>
+            </div>
+            <Link href="/blog" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: p.accent, fontWeight: 600, fontSize: 14.5, textDecoration: "none", whiteSpace: "nowrap" }}>View all <ArrowRight size={16} strokeWidth={2.2} /></Link>
+          </div>
+          <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
+            {posts.slice(0, 6).map((post) => (
+              <article key={post.id} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
+                <div style={{ height: 7, background: "linear-gradient(90deg,#00258E,#2E6BFF)" }} />
+                <div style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+                    <span style={{ fontSize: 11.5, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "3px 9px", borderRadius: 7 }}>{post.tag}</span>
+                    {post.date && <span style={{ fontSize: 12.5, color: p.inkSoft }}>{post.date}</span>}
+                  </div>
+                  <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>{post.heading}</h3>
+                  <p style={{ fontSize: 14, color: p.inkSoft, lineHeight: 1.6, flex: 1 }}>{post.summary}</p>
+                  <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Read more <ArrowRight size={15} strokeWidth={2.2} /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+      )}
 
       {/* ── FAQ ── */}
       <section id="faq" style={{ background: p.bandBg, padding: "78px 0", borderTop: `1px solid ${p.hair}` }}>

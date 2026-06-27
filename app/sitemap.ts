@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE = "https://www.vishwasfincap.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/broking", "/insurance", "/tax", "/contact"];
+  const routes = ["", "/about", "/broking", "/insurance", "/tax", "/contact", "/blog"];
   return routes.map((path) => ({
     url: `${SITE}${path}`,
     changeFrequency: path === "" ? "daily" : "monthly",
