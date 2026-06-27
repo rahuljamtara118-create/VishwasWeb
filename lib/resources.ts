@@ -45,7 +45,7 @@ export const RESOURCES: Resource[] = [
   { id: "ipo-online",        label: "IPO Online",        category: "Trading",       portalUrl: `${HOST.ipo}/`,                dashboardPath: "/account/ipo",          requiresAuth: true },
   { id: "mutual-fund",       label: "Mutual Fund",       category: "Trading",       portalUrl: `${HOST.mf}/`,                 dashboardPath: "/account/mutual-funds", requiresAuth: true },
   { id: "start-sip",         label: "Start SIP",         category: "Trading",       portalUrl: `${HOST.kyc}:89/`,             dashboardPath: "/account/sip",          requiresAuth: true },
-  { id: "fund-transfer",     label: "Fund Transfer",     category: "Transact",      portalUrl: `${HOST.site}/bankdetails`,    dashboardPath: "/account/funds",        requiresAuth: true },
+  { id: "fund-transfer",     label: "Fund Transfer",     category: "Transact",      portalUrl: `/fund-transfer`,             dashboardPath: "/fund-transfer",        requiresAuth: true },
   { id: "dp-transfer",       label: "DP Transfer",       category: "Transact",      portalUrl: `${HOST.kyc}:94/`,             dashboardPath: "/account/dp-transfer",  requiresAuth: true },
   { id: "pledge-request",    label: "Pledge Request",    category: "Transact",      portalUrl: `${HOST.kyc}:106/login.aspx`,  dashboardPath: "/account/pledge",       requiresAuth: true },
   { id: "reactivation",      label: "Reactivation",      category: "KYC & Profile", portalUrl: `${HOST.kyc}:97/`,             dashboardPath: "/account/reactivation", requiresAuth: true },
