@@ -6,4 +6,5 @@ export type BlogPost = {
   heading: string;
   summary: string;
   url?: string;
+  thumbnail?: string;
 };

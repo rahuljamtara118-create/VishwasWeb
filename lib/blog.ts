@@ -50,6 +50,7 @@ export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
       heading: String(b.heading ?? "Market update"),
       summary: String(b.summary ?? ""),
       url: b.posturl ? String(b.posturl) : undefined,
+      thumbnail: b.thumbnail ? String(b.thumbnail) : undefined,
     }));
     return mapped.length ? mapped : SEED.slice(0, limit);
   } catch {

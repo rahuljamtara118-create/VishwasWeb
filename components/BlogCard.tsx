@@ -1,0 +1,34 @@
+"use client";
+import { ArrowRight } from "lucide-react";
+import { usePalette } from "@/lib/palette";
+import { cardHover } from "@/components/ui";
+import type { BlogPost } from "@/lib/blog-types";
+
+export default function BlogCard({ post }: { post: BlogPost }) {
+  const p = usePalette();
+  return (
+    <article {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
+      {/* thumbnail — gradient shows while loading or if the image is missing/broken */}
+      <div style={{ height: 170, background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden" }}>
+        {post.thumbnail && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={post.thumbnail} alt="" loading="lazy"
+            onError={(e) => { e.currentTarget.style.display = "none"; }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        )}
+      </div>
+      <div style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+          <span style={{ fontSize: 11.5, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "3px 9px", borderRadius: 7 }}>{post.tag}</span>
+          {post.date && <span style={{ fontSize: 12.5, color: p.inkSoft }}>{post.date}</span>}
+        </div>
+        <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>{post.heading}</h3>
+        <p style={{ fontSize: 14, color: p.inkSoft, lineHeight: 1.6, flex: 1 }}>{post.summary}</p>
+        <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
+          Read more <ArrowRight size={15} strokeWidth={2.2} />
+        </a>
+      </div>
+    </article>
+  );
+}

@@ -9,6 +9,7 @@ import { VfIcon } from "@/components/Icon";
 import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/components/ui";
 import type { BlogPost } from "@/lib/blog-types";
 import { useLivePosts } from "@/lib/use-live-posts";
+import BlogCard from "@/components/BlogCard";
 import {
   HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING, PRICING_NOTES,
   COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
@@ -403,18 +404,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           </div>
           <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
             {livePosts.slice(0, 6).map((post) => (
-              <article key={post.id} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
-                <div style={{ height: 7, background: "linear-gradient(90deg,#00258E,#2E6BFF)" }} />
-                <div style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "3px 9px", borderRadius: 7 }}>{post.tag}</span>
-                    {post.date && <span style={{ fontSize: 12.5, color: p.inkSoft }}>{post.date}</span>}
-                  </div>
-                  <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>{post.heading}</h3>
-                  <p style={{ fontSize: 14, color: p.inkSoft, lineHeight: 1.6, flex: 1 }}>{post.summary}</p>
-                  <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Read more <ArrowRight size={15} strokeWidth={2.2} /></a>
-                </div>
-              </article>
+              <BlogCard key={post.id} post={post} />
             ))}
           </div>
         </Container>
