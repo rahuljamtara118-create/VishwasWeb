@@ -148,3 +148,70 @@ export const FOOT_COLS = [
 export const REG = {
   sebi: "INZ000189835", cdsl: "12074200", nse: "14024", cin: "U65999DL1996PTC08204",
 };
+
+// ── Footer: contact, social, apps & compliance links (from the old site / link-comparison audit) ──
+const OLD = "https://www.vishwasfincap.com";
+
+export const CONTACT = {
+  phone: "+91 99113 45670",
+  phoneHref: "tel:+919911345670",
+  whatsapp: "https://wa.me/919911345670",
+  emailInfo: "info@vishwasfincap.com",
+  emailCompliance: "compliance@vishwasfincap.com",
+  emailGrievance: "grievance@vishwasfincap.com",
+};
+
+export type SocialKey = "facebook" | "linkedin" | "instagram";
+export const SOCIAL: { label: string; href: string; icon: SocialKey }[] = [
+  { label: "Facebook", href: "https://www.facebook.com/vishwasfincap", icon: "facebook" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/vishwasfincap", icon: "linkedin" },
+  { label: "Instagram", href: "https://www.instagram.com/vishwasfincap", icon: "instagram" },
+];
+
+export const APP_LINKS = {
+  ios: "https://apps.apple.com/in/app/vishwas-trading-app/id1449111165",
+  android: "https://play.google.com/store/apps/details?id=com.vishwas.mobile",
+};
+
+export const BACK_OFFICE = "https://bo.vishwasfincap.com:8443/CAP/";
+
+// Internal pages + key external portals, shown as a footer "Resources" column.
+export const FOOT_RESOURCES: { label: string; href: string }[] = [
+  { label: "My Account", href: "/account" },
+  { label: "Downloads", href: "/downloads" },
+  { label: "Fund Transfer", href: "/fund-transfer" },
+  { label: "Income Tax Calculator", href: "/tax" },
+  { label: "Back Office", href: BACK_OFFICE },
+];
+
+// SEBI / depository policies & disclosures (PDFs & pages live on the old domain).
+export const FOOT_REGULATORY: { label: string; href: string }[] = [
+  { label: "Investor Charter", href: `${OLD}/investor-charter.aspx` },
+  { label: "Risk Disclosures", href: `${OLD}/Downloads/RISKDISCLOSURES.pdf` },
+  { label: "PMLA Policy", href: `${OLD}/Policy/PMLA_Updated.pdf` },
+  { label: "RMS Policy", href: `${OLD}/Policy/RMS_POLICY.pdf` },
+  { label: "Inactive Accounts Policy", href: `${OLD}/Policy/Inactive_Client_Policy.pdf` },
+  { label: "Legal & Regulatory", href: `${OLD}/Legal_Regulatory.aspx` },
+];
+
+export const FOOT_AWARENESS: { label: string; href: string }[] = [
+  { label: "Investor Awareness (Do's & Don'ts)", href: `${OLD}/Downloads/policies/Do%20and%20Donts.pdf` },
+  { label: "Jago Grahak Jago", href: `${OLD}/Downloads/JagoGrahakJago.pdf` },
+  { label: "SEBI Awareness", href: `${OLD}/Downloads/INSP45565.pdf` },
+  { label: "Video Awareness", href: `${OLD}/videoAwareness.aspx` },
+];
+
+export const FOOT_EXTERNAL: { label: string; href: string }[] = [
+  { label: "SEBI", href: "https://www.sebi.gov.in/sebiweb/" },
+  { label: "NSE", href: "https://www.nseindia.com/" },
+  { label: "BSE", href: "https://www.bseindia.com/" },
+  { label: "CDSL", href: "https://www.cdslindia.com/index.html" },
+  { label: "MCX", href: "https://www.mcxindia.com/" },
+  { label: "NCDEX", href: "https://www.ncdex.com/" },
+  { label: "RBI", href: "https://www.rbi.org.in/" },
+  { label: "SEBI SCORES", href: "https://scores.sebi.gov.in/" },
+  { label: "Smart ODR", href: "https://smartodr.in/login" },
+  { label: "CDSL e-Voting", href: "https://evoting.cdslindia.com/Evoting/EvotingLogin" },
+  { label: "Investor Protection — NSE", href: "https://www.nseindia.com/invest/content/investor_serv_cell.htm" },
+  { label: "Investor Protection — BSE", href: "https://www.bseindia.com/static/investors/cac_tm.aspx" },
+];
