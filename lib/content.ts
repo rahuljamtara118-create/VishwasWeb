@@ -38,7 +38,6 @@ export const TICKER = [
   { sym: "TCS", price: "4,118", chg: "0.38%", up: true },
   { sym: "HDFCBANK", price: "1,684", chg: "0.31%", up: false },
   { sym: "INFY", price: "1,892", chg: "0.94%", up: true },
-  { sym: "GOLD", price: "71,420", chg: "0.52%", up: true },
   { sym: "USDINR", price: "83.41", chg: "0.08%", up: false },
 ];
 

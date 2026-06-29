@@ -1,10 +1,12 @@
 "use client";
 import { usePalette } from "@/lib/palette";
 import { TICKER } from "@/lib/content";
+import { useLiveTicker } from "@/lib/use-live-ticker";
 
 export default function TopTicker() {
   const p = usePalette();
-  const loop = [...TICKER, ...TICKER];
+  const ticker = useLiveTicker(TICKER);
+  const loop = [...ticker, ...ticker];
   return (
     <div style={{ background: p.tickerBg, borderBottom: `1px solid ${p.hair}`, overflow: "hidden", whiteSpace: "nowrap", height: 38, display: "flex", alignItems: "center" }}>
       <div style={{ display: "inline-flex", gap: 38, paddingLeft: 38, animation: "ticker 38s linear infinite", willChange: "transform" }} aria-hidden="true">
