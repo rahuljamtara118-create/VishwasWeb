@@ -163,9 +163,9 @@ export const CONTACT = {
 
 export type SocialKey = "facebook" | "linkedin" | "instagram";
 export const SOCIAL: { label: string; href: string; icon: SocialKey }[] = [
-  { label: "Facebook", href: "https://www.facebook.com/vishwasfincap", icon: "facebook" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/vishwasfincap", icon: "linkedin" },
-  { label: "Instagram", href: "https://www.instagram.com/vishwasfincap", icon: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/share/18WEKXLBmY/", icon: "facebook" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/vishwas-fincap-services-pvt-ltd/", icon: "linkedin" },
+  { label: "Instagram", href: "https://www.instagram.com/vishwas.fincap/", icon: "instagram" },
 ];
 
 export const APP_LINKS = {
