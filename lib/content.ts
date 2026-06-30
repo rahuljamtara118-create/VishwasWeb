@@ -155,6 +155,8 @@ const OLD = "https://www.vishwasfincap.com";
 export const CONTACT = {
   phone: "+91 99113 45670",
   phoneHref: "tel:+919911345670",
+  phone2: "+91 92121 87004",
+  phone2Href: "tel:+919212187004",
   whatsapp: "https://wa.me/919911345670",
   emailInfo: "info@vishwasfincap.com",
   emailCompliance: "compliance@vishwasfincap.com",
@@ -191,6 +193,11 @@ export const FOOT_REGULATORY: { label: string; href: string }[] = [
   { label: "PMLA Policy", href: `${OLD}/Policy/PMLA_Updated.pdf` },
   { label: "RMS Policy", href: `${OLD}/Policy/RMS_POLICY.pdf` },
   { label: "Inactive Accounts Policy", href: `${OLD}/Policy/Inactive_Client_Policy.pdf` },
+  { label: "Conflict of Interest Policy", href: `${OLD}/Policy/Conflict_of_Interest.pdf` },
+  { label: "Internal Control Policy", href: `${OLD}/Policy/Internal_Control.pdf` },
+  { label: "Policy on Limit Setting", href: `${OLD}/Policy/Policy_on_Limit_Setting.pdf` },
+  { label: "Beneficial Ownership", href: `${OLD}/Policy/Guidelines_on_Identification_of_Beneficial_Ownership.pdf` },
+  { label: "Voluntary Freezing of Account", href: `${OLD}/Policy/Policy_on_facility_of_voluntary_freezing.pdf` },
   { label: "Legal & Regulatory", href: `${OLD}/Legal_Regulatory.aspx` },
 ];
 
@@ -199,6 +206,8 @@ export const FOOT_AWARENESS: { label: string; href: string }[] = [
   { label: "Jago Grahak Jago", href: `${OLD}/Downloads/JagoGrahakJago.pdf` },
   { label: "SEBI Awareness", href: `${OLD}/Downloads/INSP45565.pdf` },
   { label: "Video Awareness", href: `${OLD}/videoAwareness.aspx` },
+  { label: "Update KYC via KRA", href: `${OLD}/Policy/How_do_I_update_my_KYC_details_through_a_KRA.pdf` },
+  { label: "Investor Alert (Impersonation)", href: `${OLD}/Policy/ImpersonationCautionNotice-INVESTOR%20ALERT.pdf` },
 ];
 
 export const FOOT_EXTERNAL: { label: string; href: string }[] = [
@@ -214,4 +223,17 @@ export const FOOT_EXTERNAL: { label: string; href: string }[] = [
   { label: "CDSL e-Voting", href: "https://evoting.cdslindia.com/Evoting/EvotingLogin" },
   { label: "Investor Protection — NSE", href: "https://www.nseindia.com/invest/content/investor_serv_cell.htm" },
   { label: "Investor Protection — BSE", href: "https://www.bseindia.com/static/investors/cac_tm.aspx" },
+  { label: "CKYC", href: "https://ckycindia.in/ckyc/index.php" },
+  { label: "NSE Investor Helpline", href: "https://investorhelpline.nseindia.com/" },
+  { label: "NSE Client Registration", href: "https://www.nseindia.com/trade/members-client-registration-documents" },
+  { label: "BSE Client Registration", href: "https://www.bseindia.com/static/investors/client_regislanguages.aspx" },
+  { label: "MCX Vernacular", href: "https://www.mcxindia.com/membership/members-compliance/vernacular-language" },
+];
+
+// Compact disclosure links rendered in the footer's bottom strip (kept subtle — not full columns).
+export const FOOT_COMPLIANCE: { label: string; href: string }[] = [
+  { label: "KMP & Compliance Officer", href: `${OLD}/KMP_and_compliance_officer_details.aspx` },
+  { label: "Authorized Persons", href: `${OLD}/ApDetails.aspx` },
+  { label: "Cyber Security Incident", href: `${OLD}/Cyber_security_incident.aspx` },
+  { label: "F&O Risk Disclosure", href: "https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html" },
 ];

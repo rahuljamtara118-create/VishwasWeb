@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePalette } from "@/lib/palette";
 import {
   FOOT_COLS, REG, CONTACT, SOCIAL, APP_LINKS, FOOT_RESOURCES,
-  FOOT_REGULATORY, FOOT_AWARENESS, FOOT_EXTERNAL, type SocialKey,
+  FOOT_REGULATORY, FOOT_AWARENESS, FOOT_EXTERNAL, FOOT_COMPLIANCE, type SocialKey,
 } from "@/lib/content";
 
 const LINKMAP: Record<string, string> = {
@@ -113,6 +113,7 @@ export default function Footer() {
             </div>
             <div style={{ fontSize: 13.5, color: "rgba(255,255,255,.66)", display: "flex", gap: 18, flexWrap: "wrap" }}>
               <a href={CONTACT.phoneHref} style={{ color: "rgba(255,255,255,.82)", textDecoration: "none" }}>{CONTACT.phone}</a>
+              <a href={CONTACT.phone2Href} style={{ color: "rgba(255,255,255,.82)", textDecoration: "none" }}>{CONTACT.phone2}</a>
               <a href={`mailto:${CONTACT.emailInfo}`} style={{ color: "rgba(255,255,255,.66)", textDecoration: "none" }}>{CONTACT.emailInfo}</a>
             </div>
           </div>
@@ -126,6 +127,9 @@ export default function Footer() {
         <div style={{ paddingTop: 24, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12.5, color: "rgba(255,255,255,.5)" }}>
           <span>© 2026 Vishwas Fincap Services Pvt. Ltd. · CIN {REG.cin}. Investments are subject to market risks.</span>
           <span style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            {FOOT_COMPLIANCE.map((c) => (
+              <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.5)", textDecoration: "none" }}>{c.label}</a>
+            ))}
             <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.5)", textDecoration: "none" }}>SEBI SCORES</a>
             <a href="https://smartodr.in/login" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.5)", textDecoration: "none" }}>Smart ODR</a>
             <a href={`mailto:${CONTACT.emailGrievance}`} style={{ color: "rgba(255,255,255,.5)", textDecoration: "none" }}>Grievances: {CONTACT.emailGrievance}</a>
