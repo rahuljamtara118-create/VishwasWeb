@@ -136,7 +136,7 @@ export default function Footer() {
             <a href={`mailto:${CONTACT.emailCompliance}`} style={{ color: "rgba(255,255,255,.5)", textDecoration: "none" }}>Compliance: {CONTACT.emailCompliance}</a>
           </span>
         </div>
-        <div style={{ paddingTop: 14, fontSize: 11.5, lineHeight: 1.7, color: "rgba(255,255,255,.4)" }}>
+        <div className="a11y-fineprint" style={{ paddingTop: 14, fontSize: 11.5, lineHeight: 1.7, color: "rgba(255,255,255,.4)" }}>
           Attention Investors: Prevent unauthorised transactions in your account — update your mobile number/email ID with your stock broker/depository participant.
           Receive alerts on your registered mobile/email for all debits and other important transactions directly from CDSL on the same day.
           KYC is a one-time exercise while dealing in securities markets. No need to issue cheques by investors while subscribing to an IPO — just write the bank account number and sign the application form.

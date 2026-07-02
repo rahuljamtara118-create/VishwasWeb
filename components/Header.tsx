@@ -37,7 +37,7 @@ export default function Header() {
           <img src="/assets/vishwas-symbol.png" alt="Vishwas Fincap" width={38} height={38} style={{ objectFit: "contain" }} />
           <span style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
             <span className="sg" style={{ fontSize: 20, fontWeight: 700, color: p.ink, letterSpacing: "-.5px" }}>Vishwas</span>
-            <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: "3px", color: p.accent2 }}>FINCAP</span>
+            <span className="a11y-gold-lt" style={{ fontSize: 10, fontWeight: 600, letterSpacing: "3px", color: p.accent2 }}>FINCAP</span>
           </span>
         </Link>
 

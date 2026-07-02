@@ -14,7 +14,7 @@ export default function TopTicker() {
           <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 9, fontSize: 13, fontWeight: 600, letterSpacing: ".2px" }}>
             <span style={{ color: p.inkSoft }}>{t.sym}</span>
             <span style={{ color: p.ink }}>{t.price}</span>
-            <span style={{ color: t.up ? p.pos : p.neg, fontWeight: 600 }}>{(t.up ? "▲ " : "▼ ") + t.chg}</span>
+            <span className={t.up ? "a11y-up" : "a11y-down"} style={{ color: t.up ? p.pos : p.neg, fontWeight: 600 }}>{(t.up ? "▲ " : "▼ ") + t.chg}</span>
           </span>
         ))}
       </div>

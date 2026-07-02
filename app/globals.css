@@ -37,6 +37,37 @@ input[type="range"]::-moz-range-thumb {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
+/* ============ Accessibility ============ */
+/* Skip link — off-screen until focused (no visual change to the design) */
+.vf-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: #00258E; color: #fff; padding: 10px 18px; border-radius: 0 0 10px 0;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.vf-skip:focus { left: 0; }
+
+/* Baseline keyboard focus ring (keyboard-only — invisible to mouse users) */
+:focus-visible { outline: 2px solid #00258E; outline-offset: 2px; border-radius: 3px; }
+
+/* ---- One-click Accessible mode: everything below only applies under html.a11y ---- */
+/* Stronger, always-visible focus ring */
+html.a11y :focus-visible { outline: 3px solid #0B57D0 !important; outline-offset: 3px !important; }
+/* Underline content links (don't rely on colour alone) */
+html.a11y footer a, html.a11y main p a { text-decoration: underline !important; }
+/* Freeze auto-motion: ticker marquee, floaty badges, pulse dots */
+html.a11y *, html.a11y *::before, html.a11y *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+}
+/* Larger hit area for dense footer links */
+html.a11y footer a { padding-top: 4px; padding-bottom: 4px; }
+/* AA contrast fixes — light theme only; the default palette is never touched.
+   Applied via hook classes on the exact low-contrast elements the audit flagged. */
+html.a11y:not(.dark) .a11y-gold-lt { color: #6b4f00 !important; }  /* gold text on light (wordmark, captions) */
+html.a11y:not(.dark) .a11y-stars   { color: #6b4f00 !important; }  /* rating stars on light */
+html.a11y:not(.dark) .a11y-up      { color: #067a4b !important; }  /* ticker/portfolio gain % */
+html.a11y:not(.dark) .a11y-down    { color: #c1121f !important; }  /* ticker/portfolio loss % */
+html.a11y .a11y-fineprint { color: rgba(255,255,255,.86) !important; font-size: 12.5px !important; }
+
 /* ---- responsive: desktop grids stack on tablet / mobile ---- */
 @media (max-width: 920px) {
   .vf-hero, .vf-2col, .vf-login { grid-template-columns: 1fr !important; }

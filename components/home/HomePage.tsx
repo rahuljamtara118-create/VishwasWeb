@@ -98,7 +98,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
                 <div>
                   <div style={{ fontSize: 12, color: p.inkSoft, fontWeight: 600, marginBottom: 3 }}>Projected value</div>
                   <div className="sg" style={{ fontSize: 32, fontWeight: 700, color: p.ink, letterSpacing: "-1px" }}>₹{fmt(total)}</div>
-                  <div style={{ fontSize: 12, color: p.accent2dark, fontWeight: 600, marginTop: 4 }}>Invested ₹{fmt(invested)} · Gain ₹{fmt(gain)}</div>
+                  <div className="a11y-gold-lt" style={{ fontSize: 12, color: p.accent2dark, fontWeight: 600, marginTop: 4 }}>Invested ₹{fmt(invested)} · Gain ₹{fmt(gain)}</div>
                 </div>
                 <div style={{ display: "flex", alignItems: "flex-end", gap: 5, height: 62 }}>
                   {sipBars.map((b, i) => <div key={i} style={{ width: 11, borderRadius: "4px 4px 0 0", background: b.c, height: b.h }} />)}
@@ -340,7 +340,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <div style={{ width: 300, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 28, padding: 18, boxShadow: `0 30px 70px ${p.cardShadow}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, padding: "4px 4px 0" }}>
                 <div><div style={{ fontSize: 12, color: p.inkSoft, fontWeight: 500 }}>Portfolio value</div><div className="sg" style={{ fontSize: 26, fontWeight: 700, color: p.ink, letterSpacing: "-.6px" }}>₹18,42,910</div></div>
-                <div style={{ background: p.accentSoft, color: p.accent2dark, fontSize: 13, fontWeight: 700, padding: "6px 10px", borderRadius: 9 }}>+14.2%</div>
+                <div className="a11y-gold-lt" style={{ background: p.accentSoft, color: p.accent2dark, fontSize: 13, fontWeight: 700, padding: "6px 10px", borderRadius: 9 }}>+14.2%</div>
               </div>
               <div style={{ height: 90, borderRadius: 14, background: p.chartBg, position: "relative", overflow: "hidden", marginBottom: 16 }}>
                 <svg viewBox="0 0 300 90" preserveAspectRatio="none" style={{ width: "100%", height: "100%" }}>
@@ -368,7 +368,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 11, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 100, padding: "9px 18px 9px 15px", textDecoration: "none", boxShadow: `0 6px 18px ${p.cardShadow}` }}>
             <svg width="19" height="19" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.5 6.6-16.1z" /><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.4 46 24 46z" /><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.2-2.9.7-4.2v-5.7H4.5C3 17.1 2.1 20.4 2.1 24s.9 6.9 2.4 9.9l7.3-5.7z" /><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z" /></svg>
             <span style={{ fontSize: 14.5, fontWeight: 700, color: p.ink }}>4.8</span>
-            <span style={{ color: p.accent2, fontSize: 13, letterSpacing: "1.5px" }}>★★★★★</span>
+            <span className="a11y-stars" role="img" aria-label="Rated 5 out of 5" style={{ color: p.accent2, fontSize: 13, letterSpacing: "1.5px" }}>★★★★★</span>
             <span style={{ fontSize: 13.5, color: p.inkSoft, fontWeight: 500 }}>on Google</span>
           </a>
         </div>
@@ -378,7 +378,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             const bg = t.hue === "accent" ? "rgba(0,37,142,.10)" : t.hue === "#7C3AED" ? "rgba(124,58,237,.15)" : "rgba(250,184,4,.2)";
             return (
               <div key={t.n} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, padding: 28, display: "flex", flexDirection: "column" }}>
-                <div style={{ fontSize: 15, color: p.accent2, marginBottom: 13, letterSpacing: "2px" }}>★★★★★</div>
+                <div className="a11y-stars" role="img" aria-label="Rated 5 out of 5" style={{ fontSize: 15, color: p.accent2, marginBottom: 13, letterSpacing: "2px" }}>★★★★★</div>
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: p.ink, fontWeight: 450, flex: 1 }}>&ldquo;{t.q}&rdquo;</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 11, marginTop: 20 }}>
                   <div style={{ width: 40, height: 40, borderRadius: "50%", background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 15 }}>{t.in}</div>
