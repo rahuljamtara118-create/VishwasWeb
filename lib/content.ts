@@ -153,12 +153,15 @@ export const FAQS = [
 export const FOOT_COLS = [
   { h: "Invest", items: ["Stocks & ETFs", "Mutual Funds", "SIP Calculator", "Commodities", "Bonds & Debt"] },
   { h: "Protect", items: ["Life Insurance", "Health Insurance", "Tax Filing", "Goal Planning"] },
-  { h: "Company", items: ["About us", "Our advisors", "Pricing", "Contact", "Careers"] },
+  { h: "Company", items: ["About us", "Our advisors", "Pricing", "Contact"] },
 ];
 
 export const REG = {
   sebi: "INZ000189835", cdsl: "12074200", nse: "14024", cin: "U65999DL1996PTC08204",
 };
+
+// Registered office (kept consistent with the Organization JSON-LD in app/layout.tsx).
+export const REGISTERED_ADDRESS = "WZ-310, Nangal Raya, Delhi Cantt, New Delhi 110046";
 
 // IRDAI Insurance Marketing Firm registration — held by the group insurance entity
 // (distinct from the broking company). Source: IRDAI Form D renewal certificate, 05-Apr-2024.

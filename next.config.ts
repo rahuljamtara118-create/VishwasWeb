@@ -26,9 +26,30 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+// 301s from the legacy ASP.NET URLs to the new routes, so old bookmarks and
+// search-engine link equity survive the cut-over to this site on the same domain.
+const legacyRedirects = [
+  { source: "/index.aspx", destination: "/" },
+  { source: "/about.aspx", destination: "/about" },
+  { source: "/blog.aspx", destination: "/blog" },
+  { source: "/contact.aspx", destination: "/contact" },
+  { source: "/Equity_Trading.aspx", destination: "/broking" },
+  { source: "/Derivatives_Trading.aspx", destination: "/broking" },
+  { source: "/Depository-Services.aspx", destination: "/broking" },
+  { source: "/Other-Services.aspx", destination: "/broking" },
+  { source: "/download.aspx", destination: "/downloads" },
+  { source: "/bankdetails.aspx", destination: "/fund-transfer" },
+  { source: "/sipcalculator.aspx", destination: "/#top" },
+  { source: "/incometaxcalculator.aspx", destination: "/tax" },
+  { source: "/gallery.aspx", destination: "/about" },
+].map((r) => ({ ...r, permanent: true }));
+
 const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
+  },
+  async redirects() {
+    return legacyRedirects;
   },
 };
 

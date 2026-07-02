@@ -4,6 +4,7 @@ import BlogPage from "@/components/pages/BlogPage";
 import { getSeedPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Market Insights",
   description: "AI-curated corporate updates and market commentary from Vishwas Fincap — the intelligence behind your Portfolio Pulse.",
 };

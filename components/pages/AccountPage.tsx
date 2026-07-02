@@ -45,7 +45,7 @@ export default function AccountPage() {
         <div style={{ width: "100%", maxWidth: 420, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 22, padding: "38px 34px", boxShadow: `0 24px 60px ${p.cardShadow}` }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 11, marginBottom: 22 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/vishwas-symbol.png" alt="" width={44} height={44} />
+            <img src="/assets/vishwas-symbol.png" alt="Vishwas Fincap" width={44} height={44} />
             <span className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink }}>Vishwas <span style={{ fontSize: 12, letterSpacing: "2px", color: p.accent2 }}>FINCAP</span></span>
           </div>
 

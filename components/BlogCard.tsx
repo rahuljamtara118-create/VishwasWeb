@@ -12,7 +12,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       <div style={{ height: 170, background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden" }}>
         {post.thumbnail && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.thumbnail} alt="" loading="lazy"
+          <img src={post.thumbnail} alt={post.heading} loading="lazy"
             onError={(e) => { e.currentTarget.style.display = "none"; }}
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         )}

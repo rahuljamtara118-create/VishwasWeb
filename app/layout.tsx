@@ -20,6 +20,7 @@ const SITE = "https://www.vishwasfincap.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  alternates: { canonical: "/" },
   title: {
     default: "Vishwas Fincap — The trust of a local broker. The tools of a modern one.",
     template: "%s · Vishwas Fincap",
