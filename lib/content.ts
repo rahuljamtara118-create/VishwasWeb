@@ -86,7 +86,7 @@ export const STATS = [
 ];
 
 export const PRICING_CLASSIC = {
-  name: "Vishwas Classic",
+  name: "Vishwas Nidhi",
   badge: "Most Popular",
   rateValue: "0.20%",
   rateSub: "on equity delivery",
