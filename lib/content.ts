@@ -64,7 +64,7 @@ export const SERVICES: { icon: IconKey; yellow: boolean; t: string; d: string }[
   { icon: "trend", yellow: false, t: "Equity & Derivatives", d: "Trade stocks, F&O and ETFs with a desk that calls you on the big moves." },
   { icon: "pie", yellow: true, t: "Mutual Funds & SIPs", d: "Curated, personalised baskets across equity, debt and hybrid funds." },
   { icon: "coins", yellow: false, t: "Commodities & Debt", d: "Gold, bonds and fixed income to balance and protect your portfolio." },
-  { icon: "shield", yellow: true, t: "Insurance", d: "Life and health cover matched to your goals — no mis-selling, ever." },
+  { icon: "shield", yellow: true, t: "Insurance", d: "Life and health cover matched to your goals — transparent, needs-first advice." },
   { icon: "file", yellow: false, t: "Tax Filing & Planning", d: "Capital-gains-aware filing and year-round planning, handled for you." },
   { icon: "target", yellow: true, t: "Goal-based Advisory", d: "Retirement, education, a home — plans that adapt as life changes." },
 ];

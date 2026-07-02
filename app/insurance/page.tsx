@@ -4,7 +4,7 @@ import InsurancePage from "@/components/pages/InsurancePage";
 
 export const metadata: Metadata = {
   title: "Insurance",
-  description: "Life, health, vehicle and term cover from Vishwas Fincap — matched to your goals by the same advisor who manages your investments. No mis-selling.",
+  description: "Life, health, vehicle and term cover from Vishwas Fincap — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice.",
 };
 
 export default function Page() {

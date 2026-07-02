@@ -22,7 +22,7 @@ export const ENTITIES: { icon: LineKey; n: string; d: string }[] = [
   { icon: "monitor", n: "Vishwas Online Pvt. Ltd.", d: "Online marketing & research services" },
 ];
 export const VALUES: { icon: LineKey; n: string; d: string }[] = [
-  { icon: "users", n: "Integrity & Transparency", d: "No hidden charges, no mis-selling" },
+  { icon: "users", n: "Integrity & Transparency", d: "No hidden charges, needs-first advice" },
   { icon: "heart", n: "Customer First Approach", d: "Your trust before our growth" },
   { icon: "zap", n: "Innovation & Technology", d: "AI-led updates and tooling" },
   { icon: "award", n: "Commitment to Excellence", d: "Disciplined, research-backed advice" },

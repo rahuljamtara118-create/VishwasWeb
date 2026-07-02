@@ -27,7 +27,7 @@ export default function InsurancePage() {
           <div>
             <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", color: p.accent, background: p.accentFaint, padding: "7px 14px", borderRadius: 100, marginBottom: 20 }}>Smart insurance solutions</span>
             <h1 className="sg" style={{ fontSize: 46, fontWeight: 700, letterSpacing: "-1.4px", color: p.ink, lineHeight: 1.06, marginBottom: 18 }}>Protect what matters most with <span style={{ color: p.accent }}>trusted plans</span></h1>
-            <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>Secure your family, health, vehicle and future with cover designed for complete peace of mind — matched to your goals by the same advisor who manages your investments. No mis-selling, ever.</p>
+            <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>Secure your family, health, vehicle and future with cover designed for complete peace of mind — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice — never a pushy sale.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 30 }}>
               {INSURANCE_POINTS.map((pt) => (
                 <div key={pt} style={{ display: "flex", alignItems: "center", gap: 12 }}>
