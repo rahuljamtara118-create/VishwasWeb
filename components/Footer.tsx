@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePalette } from "@/lib/palette";
 import {
   FOOT_COLS, REG, CONTACT, SOCIAL, APP_LINKS, FOOT_RESOURCES,
-  FOOT_REGULATORY, FOOT_AWARENESS, FOOT_EXTERNAL, FOOT_COMPLIANCE, type SocialKey,
+  FOOT_REGULATORY, FOOT_AWARENESS, FOOT_EXTERNAL, FOOT_COMPLIANCE, REG_INSURANCE, type SocialKey,
 } from "@/lib/content";
 
 const LINKMAP: Record<string, string> = {
@@ -53,7 +53,11 @@ export default function Footer() {
               One-stop wealth management — investing, insurance and taxes, backed by AI and decades of broking experience.
             </p>
             <p style={{ fontSize: 12.5, lineHeight: 1.7, marginTop: 16, color: "rgba(255,255,255,.5)" }}>
-              SEBI Reg {REG.sebi} · CDSL {REG.cdsl} · NSE {REG.nse}<br />Member NSE · BSE · MCX · AMFI-registered
+              SEBI Reg {REG.sebi} · CDSL {REG.cdsl} · NSE {REG.nse}<br />Member NSE · BSE · MCX · AMFI-registered<br />
+              <span style={{ color: "rgba(255,255,255,.42)" }}>
+                Insurance by {REG_INSURANCE.entity} ·{" "}
+                <a href={REG_INSURANCE.certificate} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.55)", textDecoration: "none" }}>IRDAI IMF Regn. {REG_INSURANCE.imf}</a>
+              </span>
             </p>
           </div>
           {FOOT_COLS.map((col) => (

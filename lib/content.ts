@@ -149,6 +149,17 @@ export const REG = {
   sebi: "INZ000189835", cdsl: "12074200", nse: "14024", cin: "U65999DL1996PTC08204",
 };
 
+// IRDAI Insurance Marketing Firm registration — held by the group insurance entity
+// (distinct from the broking company). Source: IRDAI Form D renewal certificate, 05-Apr-2024.
+export const REG_INSURANCE = {
+  entity: "Vishwas Financial and Insurance Marketing Private Limited",
+  imf: "IMF186648040220180197",
+  validFrom: "20 Feb 2024",
+  validTo: "19 Feb 2027",
+  area: "South West Delhi, Delhi",
+  certificate: "/certificates/IRDAI-IMF-Certificate.pdf",
+};
+
 // ── Footer: contact, social, apps & compliance links (from the old site / link-comparison audit) ──
 const OLD = "https://www.vishwasfincap.com";
 

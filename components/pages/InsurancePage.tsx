@@ -8,6 +8,7 @@ import { insuranceSchema } from "@/lib/validation";
 import { Input, Select, Textarea, Honeypot, SubmitBtn } from "@/components/forms/controls";
 import OneStopBand from "@/components/bands/OneStopBand";
 import { INSURANCE_POINTS, INS_STATS, INSURANCE_TYPES, INSURANCE_COVER_OPTS } from "@/lib/inner-content";
+import { REG_INSURANCE } from "@/lib/content";
 
 export default function InsurancePage() {
   const p = usePalette();
@@ -79,6 +80,20 @@ export default function InsurancePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* IRDAI regulatory disclosure — required wherever insurance is solicited */}
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "34px 32px" }}>
+        <div style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 16, padding: "22px 26px", fontSize: 13, lineHeight: 1.7, color: p.inkSoft }}>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".5px", textTransform: "uppercase", color: p.ink, marginBottom: 8 }}>IRDAI Registration</div>
+          <p style={{ margin: 0 }}>
+            Insurance products are solicited and procured by <strong style={{ color: p.ink }}>{REG_INSURANCE.entity}</strong>, a group company registered with the Insurance Regulatory and Development Authority of India (IRDAI) as an Insurance Marketing Firm — <strong style={{ color: p.ink }}>Registration No. {REG_INSURANCE.imf}</strong> (valid till {REG_INSURANCE.validTo}).{" "}
+            <a href={REG_INSURANCE.certificate} target="_blank" rel="noopener noreferrer" style={{ color: p.accent, fontWeight: 600, textDecoration: "none" }}>View certificate →</a>
+          </p>
+          <p style={{ margin: "8px 0 0" }}>
+            Insurance is the subject matter of solicitation. For more details on risk factors, terms and conditions, please read the sales brochure / policy document carefully before concluding a sale.
+          </p>
         </div>
       </section>
 
