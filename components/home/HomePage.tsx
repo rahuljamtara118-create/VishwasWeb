@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Check, ArrowRight, Phone, X } from "lucide-react";
+import { Check, ArrowRight, Phone } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { useModal } from "@/lib/modal";
 import { fmt, fmtFull, sipFutureValue } from "@/lib/format";
@@ -10,9 +10,12 @@ import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/component
 import type { BlogPost } from "@/lib/blog-types";
 import { useLivePosts } from "@/lib/use-live-posts";
 import BlogCard from "@/components/BlogCard";
+import PricingCard from "@/components/PricingCard";
+import ComparisonStrip from "@/components/ComparisonStrip";
+import AdvantageModal from "@/components/AdvantageModal";
 import {
-  HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING, PRICING_NOTES,
-  COMPARE, STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
+  HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING_CLASSIC, PRICING_ADVANTAGE, PRICING_NOTES,
+  STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
 } from "@/lib/content";
 
 export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
@@ -23,6 +26,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
   const [sipYrs, setSipYrs] = useState(15);
   const [sipRate, setSipRate] = useState(12);
   const [openFaq, setOpenFaq] = useState(0);
+  const [advOpen, setAdvOpen] = useState(false);
 
   const { total, invested, gain } = sipFutureValue(sipAmt, sipYrs, sipRate);
   const sipBars = [0.25, 0.4, 0.55, 0.7, 0.85, 1].map((f, i) => ({ h: Math.round(f * 100) + "%", c: i >= 4 ? p.accent2 : p.accent }));
@@ -235,27 +239,28 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 44px" }}>
           <Eyebrow label="Transparent pricing" />
           <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 12px", lineHeight: 1.1 }}>Two simple plans. Pick how you trade.</h2>
-          <p style={{ fontSize: 16.5, color: p.inkSoft, lineHeight: 1.6 }}>One transparent rate card per plan — no advisory retainer, no hidden charges. The same dedicated advisor either way.</p>
+          <p style={{ fontSize: 16.5, color: p.inkSoft, lineHeight: 1.6 }}>Personalised, advisory-led broking — SEBI &amp; IRDAI licensed, 25+ years of local trust. The same dedicated advisor either way.</p>
         </div>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, maxWidth: 880, margin: "0 auto" }}>
-          {PRICING.map((pl) => (
-            <div key={pl.name} {...cardHover(p)} style={{ background: p.cardBg, border: `1.5px solid ${pl.popular ? p.accent : p.hair}`, borderRadius: 22, padding: 30, position: "relative", boxShadow: `0 ${pl.popular ? "24px 60px" : "14px 40px"} ${p.cardShadow}`, transition: "transform .2s" }}>
-              {pl.popular && <span style={{ position: "absolute", top: 26, right: 28, background: p.accent2, color: "#001D47", fontSize: 10, fontWeight: 800, padding: "4px 11px", borderRadius: 100, letterSpacing: ".5px" }}>BEST VALUE</span>}
-              <h3 className="sg" style={{ fontSize: 21, fontWeight: 700, color: p.ink, marginBottom: 6 }}>{pl.name}</h3>
-              <p style={{ fontSize: 13.5, color: p.inkSoft, marginBottom: 20, lineHeight: 1.5, maxWidth: "88%" }}>{pl.tag}</p>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                {pl.rows.map((r) => (
-                  <div key={r.seg} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "13px 0", borderTop: `1px solid ${p.hair}` }}>
-                    <span style={{ fontSize: 14.5, fontWeight: 600, color: p.ink }}>{r.seg}</span>
-                    <span style={{ textAlign: "right" }}>
-                      <span className="sg" style={{ fontSize: 18, fontWeight: 700, color: pl.popular ? p.accent : p.ink, display: "block", lineHeight: 1.15 }}>{r.rate}</span>
-                      <span style={{ fontSize: 11.5, color: p.inkSoft, fontWeight: 500 }}>{r.sub}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+          <PricingCard
+            title={PRICING_CLASSIC.name}
+            badge={PRICING_CLASSIC.badge}
+            highlighted
+            rateValue={PRICING_CLASSIC.rateValue}
+            rateSub={PRICING_CLASSIC.rateSub}
+            tagline={PRICING_CLASSIC.tagline}
+            features={PRICING_CLASSIC.features}
+            ctaLabel="Open an Account"
+            ctaHref={ONBOARDING_URL}
+          />
+          <PricingCard
+            title={PRICING_ADVANTAGE.name}
+            badge={PRICING_ADVANTAGE.badge}
+            headline={PRICING_ADVANTAGE.headline}
+            body={PRICING_ADVANTAGE.body}
+            ctaLabel="Talk to a Relationship Manager"
+            onCtaClick={() => setAdvOpen(true)}
+          />
         </div>
         <div style={{ display: "flex", gap: 22, justifyContent: "center", flexWrap: "wrap", marginTop: 28 }}>
           {PRICING_NOTES.map((n) => (
@@ -264,30 +269,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
         </div>
       </section>
 
-      {/* ── COMPARISON ── */}
-      <section style={{ maxWidth: 1080, margin: "0 auto", padding: "82px 32px" }}>
-        <div style={{ textAlign: "center", maxWidth: 600, margin: "0 auto 44px" }}>
-          <Eyebrow label="The difference" />
-          <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>Vishwas vs a regular broker</h2>
-        </div>
-        <div style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 22, overflow: "hidden", boxShadow: `0 20px 50px ${p.cardShadow}` }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr" }}>
-            <div style={{ padding: "20px 26px", background: p.bandBg }} />
-            <div style={{ padding: "20px 22px", background: p.accent, color: "#fff", display: "flex", alignItems: "center", gap: 9, fontWeight: 700, fontSize: 15 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/vishwas-symbol.png" alt="" width={24} height={24} />Vishwas
-            </div>
-            <div style={{ padding: "20px 22px", background: p.bandBg, color: p.inkSoft, fontWeight: 700, fontSize: 15, display: "flex", alignItems: "center" }}>Regular broker</div>
-            {COMPARE.map((c) => (
-              <div key={c.k} style={{ display: "contents" }}>
-                <div style={{ padding: "18px 26px", fontSize: 14.5, fontWeight: 600, color: p.ink, borderTop: `1px solid ${p.hair}` }}>{c.k}</div>
-                <div style={{ padding: "18px 22px", borderTop: `1px solid ${p.hair}`, background: p.accentFaint, display: "flex", alignItems: "center", gap: 9, fontSize: 14, fontWeight: 600, color: p.ink }}>{tick(16, 2.6, p.accent2dark)}{c.us}</div>
-                <div style={{ padding: "18px 22px", borderTop: `1px solid ${p.hair}`, display: "flex", alignItems: "center", gap: 9, fontSize: 14, color: p.inkSoft }}><X size={15} strokeWidth={2.2} style={{ opacity: 0.55 }} />{c.them}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ComparisonStrip />
 
       {/* ── STATS ── */}
       <section style={{ background: p.darkBand, padding: "66px 0" }}>
@@ -453,6 +435,8 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           </div>
         </div>
       </section>
+
+      <AdvantageModal open={advOpen} onClose={() => setAdvOpen(false)} />
     </>
   );
 }

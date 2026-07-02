@@ -72,12 +72,16 @@ html.a11y .a11y-fineprint { color: rgba(255,255,255,.86) !important; font-size: 
 @media (max-width: 920px) {
   .vf-hero, .vf-2col, .vf-login { grid-template-columns: 1fr !important; }
 }
+/* Pricing comparison strip: table on desktop/tablet, accordion on small screens */
+.vf-compare-mobile { display: none; }
 @media (max-width: 760px) {
   .vf-3col, .vf-foot-grid, .vf-4col { grid-template-columns: 1fr 1fr !important; }
   .vf-journey { grid-template-columns: repeat(3, 1fr) !important; row-gap: 32px; }
   .vf-nav, .vf-desktop-only { display: none !important; }
   .vf-burger { display: flex !important; }
   .vf-esc { font-size: 12px; }
+  .vf-compare-desktop { display: none !important; }
+  .vf-compare-mobile { display: flex !important; }
 }
 @media (max-width: 540px) {
   .vf-3col, .vf-4col, .vf-foot-grid { grid-template-columns: 1fr !important; }

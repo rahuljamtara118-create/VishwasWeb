@@ -28,6 +28,7 @@ const SUBJECTS: Record<string, string> = {
   tax: "New tax & CA enquiry",
   contact: "New contact enquiry",
   "account-register": "New account registration (mobile)",
+  advantage: "New Vishwas Advantage enquiry (active investor)",
 };
 
 const escapeHtml = (s: string) =>

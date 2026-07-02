@@ -60,6 +60,34 @@ export function Textarea({
   );
 }
 
+/** Multi-select pill toggles (e.g. segments traded). */
+export function CheckboxGroup({
+  value, onChange, options, error, ariaLabel,
+}: { value: string[]; onChange: (v: string[]) => void; options: string[]; error?: string; ariaLabel?: string }) {
+  const p = usePalette();
+  const toggle = (o: string) => onChange(value.includes(o) ? value.filter((x) => x !== o) : [...value, o]);
+  return (
+    <div>
+      <div role="group" aria-label={ariaLabel} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        {options.map((o) => {
+          const checked = value.includes(o);
+          return (
+            <button key={o} type="button" onClick={() => toggle(o)} aria-pressed={checked}
+              style={{
+                padding: "8px 14px", borderRadius: 100, fontSize: 13, fontWeight: 600, fontFamily: "inherit", cursor: "pointer",
+                border: `1.5px solid ${checked ? p.accent : p.hairStrong}`,
+                background: checked ? p.accentSoft : "transparent", color: checked ? p.accent : p.inkSoft,
+              }}>
+              {o}
+            </button>
+          );
+        })}
+      </div>
+      {error && <div style={{ color: p.neg, fontSize: 12, marginTop: 6 }}>{error}</div>}
+    </div>
+  );
+}
+
 /** Honeypot — off-screen, not tab-focusable. Real users never fill it. */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (

@@ -9,7 +9,7 @@ export function useLead<T extends Record<string, unknown>>(schema: ZodType<T>, e
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const set = (k: keyof T) => (v: string) => setValues((s) => ({ ...s, [k]: v }));
+  const set = <K extends keyof T>(k: K) => (v: T[K]) => setValues((s) => ({ ...s, [k]: v }));
 
   const submit = async () => {
     const parsed = schema.safeParse(values);

@@ -69,12 +69,13 @@ export const SERVICES: { icon: IconKey; yellow: boolean; t: string; d: string }[
   { icon: "target", yellow: true, t: "Goal-based Advisory", d: "Retirement, education, a home — plans that adapt as life changes." },
 ];
 
-export const COMPARE = [
-  { k: "Updates on your holdings", us: "AI brief, proactively emailed", them: "You find out yourself" },
-  { k: "Asset classes in one SIP", us: "Stocks, MF, debt & commodities", them: "Siloed products" },
-  { k: "Insurance & tax", us: "Included, one advisor", them: "Not their problem" },
-  { k: "Your advisor", us: "Dedicated, 25+ yrs experience", them: "Call centre / chatbot" },
-  { k: "When markets crash", us: "They call you first", them: "You wait on hold" },
+// Qualitative only — no competitor names, no competitor prices (per pricing brief).
+export const COMPARE_ROWS = [
+  { k: "Dedicated Relationship Manager", us: "Yes", discount: "No", full: "Paid extra" },
+  { k: "Personalised advice", us: "Yes", discount: "No", full: "Limited" },
+  { k: "Tax & ITR support", us: "Yes", discount: "No", full: "No" },
+  { k: "Insurance advisory", us: "Yes", discount: "No", full: "Limited" },
+  { k: "Human help when markets move", us: "Yes", discount: "App-only", full: "Call centre" },
 ];
 
 export const STATS = [
@@ -84,27 +85,37 @@ export const STATS = [
   { v: "4.8★", l: "Google rating" },
 ];
 
-export const PRICING = [
-  {
-    name: "Vishwas Classic", tag: "Straightforward percentage broking across every segment.", popular: false,
-    rows: [
-      { seg: "Equity Delivery", rate: "0.20%", sub: "on trade value" },
-      { seg: "Equity Intraday", rate: "0.02%", sub: "on trade value" },
-      { seg: "F&O", rate: "₹30", sub: "flat / order" },
-      { seg: "Commodity", rate: "₹30", sub: "flat / order" },
-    ],
-  },
-  {
-    name: "Vishwas Flat Saver", tag: "Equity brokerage capped at ₹30 — you always pay the lower amount.", popular: true,
-    rows: [
-      { seg: "Equity Delivery", rate: "₹30 or 0.20%", sub: "whichever is lower" },
-      { seg: "Equity Intraday", rate: "₹30 or 0.02%", sub: "whichever is lower" },
-      { seg: "F&O", rate: "₹30", sub: "flat / order" },
-      { seg: "Commodity", rate: "₹30", sub: "flat / order" },
-    ],
-  },
-];
+export const PRICING_CLASSIC = {
+  name: "Vishwas Classic",
+  badge: "Most Popular",
+  rateValue: "0.20%",
+  rateSub: "on equity delivery",
+  tagline: "One transparent rate. Everything included.",
+  features: [
+    "Dedicated Relationship Manager",
+    "Personalised trade guidance & research",
+    "Annual portfolio review",
+    "Preferential rates on ITR filing & tax services",
+    "Insurance portfolio review",
+    "NSE, BSE & MCX access",
+  ],
+};
+
+export const PRICING_ADVANTAGE = {
+  name: "Vishwas Advantage",
+  badge: "For Active Investors",
+  headline: "Trade more, pay less — automatically.",
+  body: "High-turnover clients qualify for reduced brokerage that applies automatically as your annual volume grows. No upfront fees. No subscriptions. Your rate is reviewed with your Relationship Manager.",
+};
+
 export const PRICING_NOTES = ["Free account opening", "No advisory retainer", "Same dedicated advisor on both plans"];
+
+// Approximate-turnover / segment options for the Vishwas Advantage enquiry form.
+export const ADVANTAGE_TURNOVER_OPTS = ["Below ₹25L", "₹25L–₹1Cr", "₹1Cr–₹5Cr", "Above ₹5Cr"];
+export const ADVANTAGE_SEGMENT_OPTS = ["Delivery", "Intraday", "F&O", "Commodity"];
+
+export const BROKERAGE_DISCLAIMER =
+  "Brokerage as per agreed tariff schedule. Statutory charges (STT, exchange charges, GST, stamp duty, SEBI fees) apply additionally. Maximum brokerage as per SEBI regulations.";
 
 export const ADVISOR_STATS = [
   { n: "25+ yrs", l: "Avg desk experience" },

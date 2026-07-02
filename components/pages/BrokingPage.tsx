@@ -1,14 +1,18 @@
 "use client";
+import { useState } from "react";
 import { Mail, Phone } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { Eyebrow } from "@/components/ui";
 import { LineIcon } from "@/components/LineIcon";
 import CallbackBand from "@/components/bands/CallbackBand";
+import PricingCard from "@/components/PricingCard";
+import AdvantageModal from "@/components/AdvantageModal";
 import { BROKING_SERVICES, WHY_CHOOSE } from "@/lib/inner-content";
-import { PRICING } from "@/lib/content";
+import { PRICING_CLASSIC, PRICING_ADVANTAGE, ONBOARDING_URL } from "@/lib/content";
 
 export default function BrokingPage() {
   const p = usePalette();
+  const [advOpen, setAdvOpen] = useState(false);
   const hue = (h: string) => (h === "accent" ? p.accent : h === "yellow" ? p.accent2dark : h);
   const hueBg = (h: string) => (h === "accent" ? p.accentSoft : h === "yellow" ? "rgba(250,184,4,.16)" : `${h}1a`);
 
@@ -85,23 +89,30 @@ export default function BrokingPage() {
           <h2 className="sg" style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>Two plans. Pick how you trade.</h2>
         </div>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-          {PRICING.map((pl) => (
-            <div key={pl.name} style={{ background: p.cardBg, border: `1.5px solid ${pl.popular ? p.accent : p.hair}`, borderRadius: 20, padding: 28, position: "relative", boxShadow: `0 14px 40px ${p.cardShadow}` }}>
-              {pl.popular && <span style={{ position: "absolute", top: 24, right: 26, background: "#FAB804", color: "#001D47", fontSize: 10, fontWeight: 800, padding: "4px 11px", borderRadius: 100, letterSpacing: ".5px" }}>BEST VALUE</span>}
-              <h3 className="sg" style={{ fontSize: 20, fontWeight: 700, color: p.ink, marginBottom: 6 }}>{pl.name}</h3>
-              <p style={{ fontSize: 13, color: p.inkSoft, marginBottom: 18, maxWidth: "86%" }}>{pl.tag}</p>
-              {pl.rows.map((r) => (
-                <div key={r.seg} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "12px 0", borderTop: `1px solid ${p.hair}` }}>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: p.ink }}>{r.seg}</span>
-                  <span style={{ textAlign: "right" }}><span className="sg" style={{ fontSize: 17, fontWeight: 700, color: pl.popular ? p.accent : p.ink, display: "block", lineHeight: 1.15 }}>{r.rate}</span><span style={{ fontSize: 11, color: p.inkSoft }}>{r.sub}</span></span>
-                </div>
-              ))}
-            </div>
-          ))}
+          <PricingCard
+            title={PRICING_CLASSIC.name}
+            badge={PRICING_CLASSIC.badge}
+            highlighted
+            rateValue={PRICING_CLASSIC.rateValue}
+            rateSub={PRICING_CLASSIC.rateSub}
+            tagline={PRICING_CLASSIC.tagline}
+            features={PRICING_CLASSIC.features}
+            ctaLabel="Open an Account"
+            ctaHref={ONBOARDING_URL}
+          />
+          <PricingCard
+            title={PRICING_ADVANTAGE.name}
+            badge={PRICING_ADVANTAGE.badge}
+            headline={PRICING_ADVANTAGE.headline}
+            body={PRICING_ADVANTAGE.body}
+            ctaLabel="Talk to a Relationship Manager"
+            onCtaClick={() => setAdvOpen(true)}
+          />
         </div>
       </section>
 
       <CallbackBand />
+      <AdvantageModal open={advOpen} onClose={() => setAdvOpen(false)} />
     </>
   );
 }

@@ -41,6 +41,16 @@ export const insuranceSchema = z.object({
   company: honeypot,
 });
 
+export const advantageSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(80),
+  mobile: z.string().trim().regex(MOBILE_RE, "Enter a valid 10-digit mobile number"),
+  email: z.string().trim().regex(EMAIL_RE, "Enter a valid email").max(120),
+  turnover: z.string().trim().min(1, "Please select your approximate turnover"),
+  segments: z.array(z.string()).min(1, "Select at least one segment"),
+  plan_interest: z.literal("advantage"),
+  company: honeypot,
+});
+
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
   email: z.string().trim().regex(EMAIL_RE, "Enter a valid email").max(120),
