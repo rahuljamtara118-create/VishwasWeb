@@ -6,6 +6,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 import AccessibilityToggle from "./AccessibilityToggle";
+import ScrollProgress from "./ScrollProgress";
 
 /**
  * Scroll-choreographed section reveals. Progressive enhancement only:
@@ -33,7 +34,9 @@ function useSectionReveal() {
       // stays visible so first paint never flashes.
       tagged = sections.filter((s) => s.getBoundingClientRect().top > window.innerHeight * 0.9);
       if (!tagged.length) return;
-      tagged.forEach((s) => s.classList.add("vf-reveal"));
+      // Card-grid sections cascade their children (.vf-sreveal); everything
+      // else fades in as a block (.vf-reveal).
+      tagged.forEach((s) => s.classList.add(s.querySelector(".vf-stagger") ? "vf-sreveal" : "vf-reveal"));
       io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -63,7 +66,7 @@ function useSectionReveal() {
 
     return () => {
       io?.disconnect();
-      tagged.forEach((s) => s.classList.remove("vf-reveal", "vf-in"));
+      tagged.forEach((s) => s.classList.remove("vf-reveal", "vf-sreveal", "vf-in"));
     };
   }, []);
 }
@@ -74,6 +77,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div style={{ background: p.bg, color: p.ink, minHeight: "100vh", transition: "background .4s,color .4s", overflowX: "hidden" }}>
       <a href="#top" className="vf-skip">Skip to main content</a>
+      <ScrollProgress />
       <TopTicker />
       <Header />
       <main id="top" tabIndex={-1}>{children}</main>

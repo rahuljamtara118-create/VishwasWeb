@@ -36,13 +36,13 @@ export function PrimaryBtn({
   // When href is set, render an external link (e.g. the onboarding flow).
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" onMouseOver={lift} onMouseOut={drop} style={css}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className="vf-cta" onMouseOver={lift} onMouseOut={drop} style={css}>
         {children}
       </a>
     );
   }
   return (
-    <button onClick={onClick} onMouseOver={lift} onMouseOut={drop} style={css}>
+    <button onClick={onClick} className="vf-cta" onMouseOver={lift} onMouseOut={drop} style={css}>
       {children}
     </button>
   );

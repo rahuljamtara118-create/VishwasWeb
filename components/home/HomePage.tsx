@@ -49,21 +49,21 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
         <div style={{ position: "absolute", top: -40, right: -80, width: 480, height: 480, background: `radial-gradient(circle,${p.blob1} 0%,transparent 68%)`, pointerEvents: "none", zIndex: 0 }} />
         <div className="vf-hero" style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: p.chipBg, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "6px 15px 6px 7px", marginBottom: 22 }}>
+            <div className="vf-hero-el vf-d1" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: p.chipBg, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "6px 15px 6px 7px", marginBottom: 22 }}>
               <span style={{ background: p.accent2, color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 9px", borderRadius: 100 }}>SINCE 1996</span>
               <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>A local name your family knows — now AI-powered</span>
             </div>
-            <h1 className="sg" style={{ fontSize: 53, lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
+            <h1 className="sg vf-hero-el vf-d2" style={{ fontSize: 53, lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
               The trust of a local broker.<br /><span style={{ color: p.accent }}>The tools of a modern one.</span>
             </h1>
-            <p style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
+            <p className="vf-hero-el vf-d3" style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
               Stocks, mutual funds, equity, debt &amp; commodities — managed in one place by people who pick up the phone. Backed by AI that keeps you informed, and account managers with decades on the desk.
             </p>
-            <div style={{ display: "flex", gap: 13, marginBottom: 34, flexWrap: "wrap" }}>
+            <div className="vf-hero-el vf-d4" style={{ display: "flex", gap: 13, marginBottom: 34, flexWrap: "wrap" }}>
               <PrimaryBtn href={ONBOARDING_URL}>Open free account<ArrowRight size={17} strokeWidth={2.2} /></PrimaryBtn>
               <GhostBtn onClick={open}><Phone size={17} strokeWidth={1.9} />Talk to an advisor</GhostBtn>
             </div>
-            <div style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
+            <div className="vf-hero-el vf-d5" style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
               {HERO_TRUST.map((h) => (
                 <div key={h.l} style={{ display: "flex", flexDirection: "column", gap: 1 }}>
                   <span className="sg" style={{ fontSize: 25, fontWeight: 700, color: p.ink, letterSpacing: "-.5px" }}><CountUp value={h.n} /></span>
@@ -74,7 +74,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           </div>
 
           {/* SIP calculator */}
-          <div style={{ position: "relative" }}>
+          <div className="vf-hero-el vf-d4" style={{ position: "relative" }}>
             <div style={{ position: "absolute", top: -18, right: -6, background: p.accent2, color: "#001D47", fontSize: 12, fontWeight: 800, padding: "8px 15px", borderRadius: 11, boxShadow: "0 8px 20px rgba(250,184,4,.35)", zIndex: 3, animation: "floaty 4s ease-in-out infinite" }}>Personalised SIP</div>
             <div style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 24, padding: 30, boxShadow: `0 30px 70px ${p.cardShadow}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
@@ -137,7 +137,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <h2 className="sg" style={{ fontSize: 40, fontWeight: 700, letterSpacing: "-1.2px", color: p.ink, margin: "12px 0 14px", lineHeight: 1.08 }}>Four things a regular broker won&apos;t do for you</h2>
             <p style={{ fontSize: 16.5, color: p.inkSoft, lineHeight: 1.6 }}>Most brokers hand you a terminal and wish you luck. We do the opposite — a real advisor, AI that keeps you informed, and your whole financial life under one roof.</p>
           </div>
-          <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
+          <div className="vf-2col vf-stagger" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
             {USPS.map((u) => (
               <div key={u.no} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 20, padding: 30, display: "flex", gap: 20, alignItems: "flex-start", position: "relative", overflow: "hidden", transition: "transform .2s,box-shadow .2s" }}>
                 <div className="sg" style={{ position: "absolute", top: 18, right: 22, fontSize: 46, fontWeight: 700, color: p.ghostNum, lineHeight: 1 }}>{u.no}</div>
@@ -221,7 +221,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 10px", lineHeight: 1.1 }}>Invest, insure &amp; file taxes — without switching apps</h2>
             <p style={{ fontSize: 16, color: p.inkSoft, lineHeight: 1.6 }}>Most brokers stop at trades. We carry your whole financial life — and it all talks to one advisor.</p>
           </div>
-          <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          <div className="vf-3col vf-stagger" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
             {SERVICES.map((s) => (
               <div key={s.t} {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, padding: 26, transition: "transform .2s,box-shadow .2s", cursor: "pointer" }}>
                 <div style={{ width: 48, height: 48, borderRadius: 13, background: tintBg(s.yellow), display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
@@ -242,7 +242,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 12px", lineHeight: 1.1 }}>Two simple plans. Pick how you trade.</h2>
           <p style={{ fontSize: 16.5, color: p.inkSoft, lineHeight: 1.6 }}>Personalised, advisory-led broking — SEBI &amp; IRDAI licensed, 25+ years of local trust. The same dedicated advisor either way.</p>
         </div>
-        <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, maxWidth: 880, margin: "0 auto" }}>
+        <div className="vf-2col vf-stagger" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, maxWidth: 880, margin: "0 auto" }}>
           <PricingCard
             title={PRICING_CLASSIC.name}
             badge={PRICING_CLASSIC.badge}
@@ -274,7 +274,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
 
       {/* ── STATS ── */}
       <section style={{ background: p.darkBand, padding: "66px 0" }}>
-        <div className="vf-4col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
+        <div className="vf-4col vf-stagger" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
           {STATS.map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>
               <div className="sg" style={{ fontSize: 46, fontWeight: 700, color: "#fff", letterSpacing: "-1.5px" }}><CountUp value={s.v} /></div>
@@ -355,7 +355,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <span style={{ fontSize: 13.5, color: p.inkSoft, fontWeight: 500 }}>on Google</span>
           </a>
         </div>
-        <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
+        <div className="vf-3col vf-stagger" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
           {TESTIMONIALS.map((t) => {
             const fg = t.hue === "accent" ? p.accent : t.hue;
             const bg = t.hue === "accent" ? "rgba(0,37,142,.10)" : t.hue === "#7C3AED" ? "rgba(124,58,237,.15)" : "rgba(250,184,4,.2)";
@@ -385,7 +385,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             </div>
             <Link href="/blog" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: p.accent, fontWeight: 600, fontSize: 14.5, textDecoration: "none", whiteSpace: "nowrap" }}>View all <ArrowRight size={16} strokeWidth={2.2} /></Link>
           </div>
-          <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
+          <div className="vf-3col vf-stagger" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
             {livePosts.slice(0, 6).map((post) => (
               <BlogCard key={post.id} post={post} />
             ))}
