@@ -8,8 +8,8 @@ export default function TopTicker() {
   const ticker = useLiveTicker(TICKER);
   const loop = [...ticker, ...ticker];
   return (
-    <div style={{ background: p.tickerBg, borderBottom: `1px solid ${p.hair}`, overflow: "hidden", whiteSpace: "nowrap", height: 38, display: "flex", alignItems: "center" }}>
-      <div style={{ display: "inline-flex", gap: 38, paddingLeft: 38, animation: "ticker 38s linear infinite", willChange: "transform" }} aria-hidden="true">
+    <div className="vf-ticker" style={{ background: p.tickerBg, borderBottom: `1px solid ${p.hair}`, overflow: "hidden", whiteSpace: "nowrap", height: 38, display: "flex", alignItems: "center", WebkitMaskImage: "linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)", maskImage: "linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)" }}>
+      <div className="vf-ticker-track" style={{ display: "inline-flex", gap: 38, paddingLeft: 38, animation: "ticker 38s linear infinite", willChange: "transform" }} aria-hidden="true">
         {loop.map((t, i) => {
           // A near-zero change rounds to "0.00%" — show it as flat (no arrow), not a false ▼.
           const flat = t.chg === "0.00%";

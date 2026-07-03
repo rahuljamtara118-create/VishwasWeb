@@ -30,10 +30,11 @@ export default function AdvantageModal({ open, onClose }: { open: boolean; onClo
   return (
     <div
       onClick={onClose}
+      className="vf-overlay-in"
       style={{ position: "fixed", inset: 0, zIndex: 100, background: "rgba(0,29,71,.55)", backdropFilter: "blur(5px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
     >
       <div
-        role="dialog" aria-modal="true" aria-label="Talk to a Relationship Manager"
+        role="dialog" aria-modal="true" className="vf-modal-in" aria-label="Talk to a Relationship Manager"
         onClick={(e) => e.stopPropagation()}
         style={{ background: p.cardBg, borderRadius: 22, width: "100%", maxWidth: 460, padding: 34, boxShadow: "0 40px 100px rgba(0,0,0,.4)", position: "relative", maxHeight: "90vh", overflowY: "auto" }}
       >

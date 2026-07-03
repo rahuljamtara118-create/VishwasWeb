@@ -32,9 +32,38 @@ input[type="range"]::-moz-range-thumb {
   width: 18px; height: 18px; border: none; border-radius: 50%; background: currentColor;
 }
 
-/* honour reduced-motion: stop floaty + the auto-ticker */
+/* ============ Motion system ============ */
+/* One easing curve site-wide for a consistent motion language. */
+
+/* Scroll-choreographed section reveals.
+   Sections are VISIBLE by default (SSR / no-JS never blanks); SiteShell's
+   observer adds .vf-reveal only to below-fold sections, then .vf-in on entry. */
+.vf-reveal { opacity: 0; transform: translateY(22px); }
+.vf-reveal.vf-in {
+  opacity: 1; transform: none;
+  transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Smooth-scroll anchors land clear of the sticky header + ticker. */
+main[id], main [id] { scroll-margin-top: 118px; }
+
+/* Ticker: pause the marquee on hover so it can be read without chasing.
+   (The soft edge-fade mask is applied inline in TopTicker.) */
+.vf-ticker:hover .vf-ticker-track { animation-play-state: paused; }
+
+/* Modal entrances: overlay fades, dialog pops up-and-in. */
+@keyframes vf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vf-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.vf-overlay-in { animation: vf-fade .25s ease-out; }
+.vf-modal-in { animation: vf-pop .32s cubic-bezier(.22,.61,.36,1); }
+
+/* honour reduced-motion: stop floaty + the auto-ticker + reveals/transitions */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+  .vf-reveal { opacity: 1; transform: none; }
 }
 
 /* ============ Accessibility ============ */
@@ -58,6 +87,8 @@ html.a11y footer a, html.a11y main p a { text-decoration: underline !important; 
 html.a11y *, html.a11y *::before, html.a11y *::after {
   animation-duration: .001ms !important; animation-iteration-count: 1 !important;
 }
+/* And the scroll reveals — everything stays fully visible, no movement. */
+html.a11y .vf-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 /* Larger hit area for dense footer links */
 html.a11y footer a { padding-top: 4px; padding-bottom: 4px; }
 /* AA contrast fixes — light theme only; the default palette is never touched.

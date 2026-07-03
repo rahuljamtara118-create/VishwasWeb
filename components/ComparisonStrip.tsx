@@ -69,7 +69,7 @@ export default function ComparisonStrip() {
                   <span style={{ fontSize: 20, fontWeight: 400, color: p.accent, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s" }}>+</span>
                 </span>
               </button>
-              <div style={{ maxHeight: isOpen ? 160 : 0, overflow: "hidden", transition: "max-height .3s ease" }}>
+              <div style={{ maxHeight: isOpen ? 160 : 0, overflow: "hidden", transition: "max-height .42s cubic-bezier(.22,.61,.36,1)" }}>
                 <div style={{ padding: "0 18px 16px", display: "flex", flexDirection: "column", gap: 8, borderTop: `1px solid ${p.hair}`, paddingTop: 12 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13.5 }}><span style={{ color: p.inkSoft }}>Vishwas</span><Answer v={c.us} /></div>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13.5 }}><span style={{ color: p.inkSoft }}>Discount brokers</span><Answer v={c.discount} dim /></div>

@@ -10,6 +10,7 @@ import { Eyebrow, PrimaryBtn, GhostBtn, Container, cardHover } from "@/component
 import type { BlogPost } from "@/lib/blog-types";
 import { useLivePosts } from "@/lib/use-live-posts";
 import BlogCard from "@/components/BlogCard";
+import CountUp from "@/components/CountUp";
 import PricingCard from "@/components/PricingCard";
 import ComparisonStrip from "@/components/ComparisonStrip";
 import AdvantageModal from "@/components/AdvantageModal";
@@ -65,7 +66,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <div style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
               {HERO_TRUST.map((h) => (
                 <div key={h.l} style={{ display: "flex", flexDirection: "column", gap: 1 }}>
-                  <span className="sg" style={{ fontSize: 25, fontWeight: 700, color: p.ink, letterSpacing: "-.5px" }}>{h.n}</span>
+                  <span className="sg" style={{ fontSize: 25, fontWeight: 700, color: p.ink, letterSpacing: "-.5px" }}><CountUp value={h.n} /></span>
                   <span style={{ fontSize: 12.5, color: p.inkSoft, fontWeight: 500 }}>{h.l}</span>
                 </div>
               ))}
@@ -276,7 +277,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
         <div className="vf-4col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
           {STATS.map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>
-              <div className="sg" style={{ fontSize: 46, fontWeight: 700, color: "#fff", letterSpacing: "-1.5px" }}>{s.v}</div>
+              <div className="sg" style={{ fontSize: 46, fontWeight: 700, color: "#fff", letterSpacing: "-1.5px" }}><CountUp value={s.v} /></div>
               <div style={{ fontSize: 14, color: "rgba(255,255,255,.62)", fontWeight: 500, marginTop: 4 }}>{s.l}</div>
             </div>
           ))}
@@ -410,7 +411,7 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
                     <span style={{ fontSize: 16, fontWeight: 600, color: p.ink }}>{f.q}</span>
                     <span style={{ fontSize: 22, fontWeight: 400, color: p.accent, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s", flexShrink: 0 }}>+</span>
                   </button>
-                  <div style={{ maxHeight: isOpen ? 260 : 0, overflow: "hidden", transition: "max-height .3s ease" }}>
+                  <div style={{ maxHeight: isOpen ? 260 : 0, overflow: "hidden", transition: "max-height .42s cubic-bezier(.22,.61,.36,1)" }}>
                     <p style={{ padding: "0 24px 22px", fontSize: 14.5, lineHeight: 1.65, color: p.inkSoft }}>{f.a}</p>
                   </div>
                 </div>
