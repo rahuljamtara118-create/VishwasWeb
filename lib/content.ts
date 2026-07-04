@@ -30,6 +30,13 @@ export const HERO_TRUST = [
 
 export const REG_BADGES = ["SEBI Registered", "Member NSE", "Member BSE", "CDSL DP", "AMFI Registered"];
 
+// Rotating hook lines shown beside the open-account CTAs (2s cadence).
+export const CTA_TAGLINES = [
+  "Make Your Money Show Up for Work",
+  "The Market's Open. Are You?",
+  "Less Watching, More Owning",
+];
+
 export const TICKER = [
   { sym: "NIFTY 50", price: "23,847", chg: "0.84%", up: true },
   { sym: "SENSEX", price: "78,492", chg: "0.71%", up: true },

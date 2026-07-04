@@ -12,12 +12,13 @@ import { useLivePosts } from "@/lib/use-live-posts";
 import BlogCard from "@/components/BlogCard";
 import CountUp from "@/components/CountUp";
 import TweenNumber from "@/components/TweenNumber";
+import RotatingTagline from "@/components/RotatingTagline";
 import PricingCard from "@/components/PricingCard";
 import ComparisonStrip from "@/components/ComparisonStrip";
 import AdvantageModal from "@/components/AdvantageModal";
 import {
   HERO_TRUST, REG_BADGES, USPS, AI_POINTS, MAIL_ITEMS, SERVICES, PRICING_CLASSIC, PRICING_ADVANTAGE, PRICING_NOTES,
-  STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL,
+  STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL, CTA_TAGLINES,
 } from "@/lib/content";
 
 export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
@@ -60,6 +61,9 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
             <p className="vf-hero-el vf-d3" style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
               Stocks, mutual funds, equity, debt &amp; commodities — managed in one place by people who pick up the phone. Backed by AI that keeps you informed, and account managers with decades on the desk.
             </p>
+            <div className="vf-hero-el vf-d4" style={{ marginBottom: 12 }}>
+              <RotatingTagline lines={CTA_TAGLINES} style={{ fontSize: 15, fontWeight: 700, color: p.accent }} />
+            </div>
             <div className="vf-hero-el vf-d4" style={{ display: "flex", gap: 13, marginBottom: 34, flexWrap: "wrap" }}>
               <PrimaryBtn href={ONBOARDING_URL}>Open free account<ArrowRight size={17} strokeWidth={2.2} /></PrimaryBtn>
               <GhostBtn onClick={open}><Phone size={17} strokeWidth={1.9} />Talk to an advisor</GhostBtn>
@@ -433,7 +437,8 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           <div style={{ position: "absolute", top: -60, right: -40, width: 300, height: 300, background: "radial-gradient(circle,rgba(250,184,4,.28),transparent 65%)", pointerEvents: "none" }} />
           <div style={{ position: "relative", zIndex: 1 }}>
             <h2 className="sg" style={{ fontSize: 42, fontWeight: 700, letterSpacing: "-1.3px", color: "#fff", marginBottom: 14, lineHeight: 1.08 }}>Your money deserves a real partner</h2>
-            <p style={{ fontSize: 17, color: "rgba(255,255,255,.78)", maxWidth: 520, margin: "0 auto 30px", lineHeight: 1.6 }}>Open a free account in minutes. Get your dedicated advisor and your first AI Portfolio Pulse this week.</p>
+            <p style={{ fontSize: 17, color: "rgba(255,255,255,.78)", maxWidth: 520, margin: "0 auto 22px", lineHeight: 1.6 }}>Open a free account in minutes. Get your dedicated advisor and your first AI Portfolio Pulse this week.</p>
+            <RotatingTagline lines={CTA_TAGLINES} style={{ fontSize: 15.5, fontWeight: 700, color: "#FAB804", textAlign: "center", marginBottom: 20 }} />
             <div style={{ display: "flex", gap: 13, justifyContent: "center", flexWrap: "wrap" }}>
               <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 style={{ background: p.accent2, color: "#001D47", textDecoration: "none", borderRadius: 13, padding: "16px 30px", fontSize: 16, fontWeight: 700, cursor: "pointer", transition: "transform .15s" }}>Open free account →</a>

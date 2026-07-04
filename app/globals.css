@@ -107,6 +107,10 @@ main[id], main [id] { scroll-margin-top: 118px; }
 .vf-cta svg { transition: transform .2s cubic-bezier(.22,.61,.36,1); }
 .vf-cta:hover svg { transform: translateX(3px); }
 
+/* Rotating CTA tagline: each phrase slides up + fades in on swap. */
+@keyframes vf-tagline { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.vf-tagline-in { animation: vf-tagline .38s cubic-bezier(.22,.61,.36,1); }
+
 /* Slim scroll-progress bar (top edge). */
 .vf-progress {
   position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 70;
@@ -204,6 +208,7 @@ html.a11y .vf-num, html.a11y .vf-svc-icon, html.a11y .vf-item,
 html.a11y .vf-row, html.a11y .vf-crow, html.a11y .vf-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
 html.a11y .vf-starfill { clip-path: none !important; transition: none !important; }
 html.a11y .vf-hero-el { animation: none !important; opacity: 1 !important; transform: none !important; }
+html.a11y .vf-tagline-in { animation: none !important; }
 html.a11y .vf-progress { display: none !important; }
 html.a11y .vf-cta:hover svg, html.a11y .vf-cta:active { transform: none !important; }
 /* Testimonials: static wrapped grid, no auto-scroll. */
