@@ -11,40 +11,39 @@ import ScrollProgress from "./ScrollProgress";
 /**
  * Scroll-choreographed section reveals. Progressive enhancement only:
  * sections are visible by default (SSR / no-JS / crawlers see everything);
- * we hide just the BELOW-fold sections a beat before observing them, then
- * reveal each as it enters the viewport. Skipped entirely under
- * prefers-reduced-motion or the accessibility toggle.
+ * we hide just the BELOW-fold sections, then reveal each as it enters view.
+ * Skipped entirely under prefers-reduced-motion or the accessibility toggle.
+ * No visibilityState gating — that proved unreliable (Safari) and blocked the
+ * whole effect; below-fold reveals are safe because a user only reaches them
+ * once the tab is visible, and a fallback guards against a missed observer.
  */
 function useSectionReveal() {
   useEffect(() => {
     const reduced =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       document.documentElement.classList.contains("a11y");
-    if (reduced || !("IntersectionObserver" in window)) return;
+    if (reduced) return;
 
-    let io: IntersectionObserver | null = null;
+    if (!("IntersectionObserver" in window)) return;
+
     let tagged: HTMLElement[] = [];
+    let io: IntersectionObserver | null = null;
+    const reveal = (el: HTMLElement) => el.classList.add("vf-in");
 
-    // Defer until layout is settled AND the tab is actually visible —
-    // IntersectionObserver never fires in a hidden tab, which would otherwise
-    // leave below-fold sections stuck hidden. Guarantees no blank sections.
-    const start = () => {
-      // Confirmed live + motion-OK tab: enable the hero entrance here too, so a
-      // page that loaded hidden still animates once it's brought to the front.
-      document.documentElement.classList.add("vf-anim");
+    // Run after a frame so layout is settled.
+    const raf = requestAnimationFrame(() => {
       const sections = Array.from(document.querySelectorAll("main section")) as HTMLElement[];
-      // Only hide sections comfortably BELOW the fold; anything near the top
-      // stays visible so first paint never flashes.
+      // Only hide sections below the fold; above-fold stays visible (no flash).
       tagged = sections.filter((s) => s.getBoundingClientRect().top > window.innerHeight * 0.9);
       if (!tagged.length) return;
-      // Card-grid sections cascade their children (.vf-sreveal); everything
-      // else fades in as a block (.vf-reveal).
+      // Card-grid sections cascade their children (.vf-sreveal); the rest fade
+      // in as a block (.vf-reveal).
       tagged.forEach((s) => s.classList.add(s.querySelector(".vf-stagger") ? "vf-sreveal" : "vf-reveal"));
       io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             if (e.isIntersecting) {
-              (e.target as HTMLElement).classList.add("vf-in");
+              reveal(e.target as HTMLElement);
               io!.unobserve(e.target);
             }
           }
@@ -52,22 +51,21 @@ function useSectionReveal() {
         { rootMargin: "0px 0px -8% 0px", threshold: 0 },
       );
       tagged.forEach((s) => io!.observe(s));
-    };
+    });
 
-    const kick = () => requestAnimationFrame(() => requestAnimationFrame(start));
-    if (document.visibilityState === "visible") {
-      kick();
-    } else {
-      const onVis = () => {
-        if (document.visibilityState === "visible") {
-          document.removeEventListener("visibilitychange", onVis);
-          kick();
-        }
-      };
-      document.addEventListener("visibilitychange", onVis);
-    }
+    // Safety net: if the observer never fires for a section that's actually in
+    // view (throttled/hidden-then-shown edge cases), reveal in-view ones so
+    // nothing can stay hidden. Runs off a timer, which fires even when throttled.
+    const fallback = window.setTimeout(() => {
+      tagged.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) reveal(s);
+      });
+    }, 1200);
 
     return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(fallback);
       io?.disconnect();
       tagged.forEach((s) => s.classList.remove("vf-reveal", "vf-sreveal", "vf-in"));
     };
