@@ -57,12 +57,12 @@ main[id], main [id] { scroll-margin-top: 118px; }
 .vf-overlay-in { animation: vf-fade .25s ease-out; }
 .vf-modal-in { animation: vf-pop .32s cubic-bezier(.22,.61,.36,1); }
 
-/* Hero entrance — content-safe BY DESIGN: a transform-only slide (opacity stays
-   1), so even if the animation is frozen (backgrounded/throttled tab) the hero
-   is fully visible, just momentarily offset — it can never be blank, and needs
-   no JS gating. Under reduced-motion/a11y it snaps to its final position. */
-@keyframes vf-rise { from { transform: translateY(18px); } to { transform: none; } }
-.vf-hero-el { animation: vf-rise .55s both cubic-bezier(.22,.61,.36,1); }
+/* Hero entrance — a clear fade + rise, but content-safe BY DESIGN: it fades
+   from a dimmed-but-visible state (opacity .2, not 0), so even if the animation
+   is ever frozen (backgrounded/throttled tab) the hero is still legible, never
+   blank — and it needs no JS gating. Snaps to final under reduced-motion/a11y. */
+@keyframes vf-rise { from { opacity: .2; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.vf-hero-el { animation: vf-rise .65s both cubic-bezier(.22,.61,.36,1); }
 .vf-d1 { animation-delay: .05s; } .vf-d2 { animation-delay: .13s; } .vf-d3 { animation-delay: .21s; }
 .vf-d4 { animation-delay: .29s; } .vf-d5 { animation-delay: .37s; } .vf-d6 { animation-delay: .45s; }
 
