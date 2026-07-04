@@ -10,9 +10,12 @@ export default function ScrollProgress() {
       raf = 0;
       const el = ref.current;
       if (!el) return;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      // window.scrollY is reliable across browsers (documentElement.scrollTop
+      // is unreliable in Safari); scrollingElement covers the rest.
+      const se = document.scrollingElement || document.documentElement;
+      const y = window.scrollY || window.pageYOffset || se.scrollTop || 0;
+      const max = se.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
       el.style.width = pct + "%";
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
