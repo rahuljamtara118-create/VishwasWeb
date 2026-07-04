@@ -2,6 +2,7 @@
 import { Check } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { cardHover, PrimaryBtn } from "@/components/ui";
+import CountUp from "@/components/CountUp";
 
 type Props = {
   title: string;
@@ -45,7 +46,7 @@ export default function PricingCard({
 
       {rateValue && (
         <div style={{ margin: "8px 0 4px", display: "flex", alignItems: "baseline", gap: 8 }}>
-          <span className="sg" style={{ fontSize: 34, fontWeight: 700, color: p.accent, lineHeight: 1 }}>{rateValue}</span>
+          <span className="sg" style={{ fontSize: 34, fontWeight: 700, color: p.accent, lineHeight: 1 }}><CountUp value={rateValue} /></span>
           {rateSub && <span style={{ fontSize: 13, color: p.inkSoft, fontWeight: 500 }}>{rateSub}</span>}
         </div>
       )}
@@ -55,9 +56,9 @@ export default function PricingCard({
 
       {features && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 8, flex: 1 }}>
-          {features.map((f) => (
+          {features.map((f, i) => (
             <div key={f} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 22, height: 22, borderRadius: 6, background: p.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <div className="vf-pop" style={{ width: 22, height: 22, borderRadius: 6, background: p.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, ["--d" as string]: `${0.15 + i * 0.09}s` }}>
                 <Check size={12} strokeWidth={3} color={p.accent} />
               </div>
               <span style={{ fontSize: 14, color: p.ink, fontWeight: 500 }}>{f}</span>

@@ -93,6 +93,50 @@ main[id], main [id] { scroll-margin-top: 118px; }
   will-change: width;
 }
 
+/* ===== Per-section choreography — plays once when a (stagger-host) section
+   scrolls into view. Same content-safe contract as the card stagger: elements
+   are hidden ONLY after JS tags the section (.vf-sreveal), then revealed on
+   .vf-in. Transitions only (flash-free), moves <30px, 400–600ms, one entrance
+   each. Per-item delay comes from an inline `--d` custom property. ===== */
+
+/* USP big 01–04 numerals: scale up */
+.vf-sreveal .vf-num { opacity: 0; transform: scale(.72); }
+.vf-sreveal.vf-in .vf-num { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1); transition-delay: calc(.2s + var(--d, 0s)); }
+
+/* Service icons: scale + rotate in */
+.vf-sreveal .vf-svc-icon { opacity: 0; transform: scale(.55) rotate(-16deg); }
+.vf-sreveal.vf-in .vf-svc-icon { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.15s + var(--d, 0s)); }
+
+/* Generic item drop/slide-in (mail cards, holdings rows) */
+.vf-sreveal .vf-item { opacity: 0; transform: translateY(-12px); }
+.vf-sreveal.vf-in .vf-item { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0s); }
+.vf-sreveal .vf-row { opacity: 0; transform: translateX(-12px); }
+.vf-sreveal.vf-in .vf-row { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.22,.61,.36,1), transform .45s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0s); }
+
+/* Comparison rows: slide in from alternating sides */
+.vf-sreveal .vf-crow { opacity: 0; }
+.vf-sreveal .vf-crow-l { transform: translateX(-18px); }
+.vf-sreveal .vf-crow-r { transform: translateX(18px); }
+.vf-sreveal.vf-in .vf-crow { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0s); }
+
+/* Pop — badges & check marks, with a little spring overshoot */
+.vf-sreveal .vf-pop { opacity: 0; transform: scale(.4); }
+.vf-sreveal.vf-in .vf-pop { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .45s cubic-bezier(.34,1.56,.64,1); transition-delay: var(--d, 0s); }
+
+/* Rating stars fill left-to-right (works in block- or stagger-reveal sections) */
+.vf-reveal .vf-starfill, .vf-sreveal .vf-starfill { clip-path: inset(0 100% 0 0); }
+.vf-reveal.vf-in .vf-starfill, .vf-sreveal.vf-in .vf-starfill { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.22,.61,.36,1); transition-delay: .2s; }
+
+/* Button press feedback */
+.vf-cta:active { transform: translateY(0) scale(.975); }
+
+/* Slow auto-scroll testimonial marquee (pause on hover). */
+@keyframes vf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.vf-marquee { overflow: hidden; }
+.vf-marquee-track { display: flex; gap: 22px; width: max-content; animation: vf-marquee 46s linear infinite; }
+.vf-marquee:hover .vf-marquee-track { animation-play-state: paused; }
+.vf-marquee-track > * { width: 360px; flex-shrink: 0; }
+
 /* honour reduced-motion: stop floaty + the auto-ticker + reveals/transitions */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -102,6 +146,10 @@ main[id], main [id] { scroll-margin-top: 118px; }
   .vf-reveal, .vf-sreveal .vf-stagger > * { opacity: 1; transform: none; }
   .vf-hero-el { animation: none; }
   .vf-progress { display: none; }
+  /* Testimonials: no auto-scroll — wrap into a static, fully-visible grid. */
+  .vf-marquee { overflow: visible !important; }
+  .vf-marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto !important; }
+  .vf-marquee-track > .vf-dup { display: none; }
 }
 
 /* ============ Accessibility ============ */
@@ -127,10 +175,17 @@ html.a11y *, html.a11y *::before, html.a11y *::after {
 }
 /* And every motion layer — everything stays fully visible, no movement. */
 html.a11y .vf-reveal,
-html.a11y .vf-sreveal .vf-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.a11y .vf-sreveal .vf-stagger > *,
+html.a11y .vf-num, html.a11y .vf-svc-icon, html.a11y .vf-item,
+html.a11y .vf-row, html.a11y .vf-crow, html.a11y .vf-pop { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.a11y .vf-starfill { clip-path: none !important; transition: none !important; }
 html.a11y .vf-hero-el { animation: none !important; opacity: 1 !important; transform: none !important; }
 html.a11y .vf-progress { display: none !important; }
-html.a11y .vf-cta:hover svg { transform: none !important; }
+html.a11y .vf-cta:hover svg, html.a11y .vf-cta:active { transform: none !important; }
+/* Testimonials: static wrapped grid, no auto-scroll. */
+html.a11y .vf-marquee { overflow: visible !important; }
+html.a11y .vf-marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto !important; }
+html.a11y .vf-marquee-track > .vf-dup { display: none; }
 /* Larger hit area for dense footer links */
 html.a11y footer a { padding-top: 4px; padding-bottom: 4px; }
 /* AA contrast fixes — light theme only; the default palette is never touched.

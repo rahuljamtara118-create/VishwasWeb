@@ -8,7 +8,7 @@ import { COMPARE_ROWS } from "@/lib/content";
 /** Small qualitative-answer chip: green check for Yes, muted X for No, neutral dash otherwise (e.g. "Limited", "Paid extra"). */
 function Answer({ v, dim }: { v: string; dim?: boolean }) {
   const p = usePalette();
-  if (v === "Yes") return <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, color: dim ? p.inkSoft : p.ink }}><Check size={15} strokeWidth={2.6} color={p.accent2dark} />{v}</span>;
+  if (v === "Yes") return <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, color: dim ? p.inkSoft : p.ink }}><Check className="vf-pop" style={{ ["--d" as string]: "0.4s" }} size={15} strokeWidth={2.6} color={p.accent2dark} />{v}</span>;
   if (v === "No") return <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, color: p.inkSoft }}><X size={14} strokeWidth={2.2} style={{ opacity: 0.55 }} />{v}</span>;
   return <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, color: p.inkSoft }}><Minus size={14} strokeWidth={2.2} style={{ opacity: 0.55 }} />{v}</span>;
 }
@@ -19,6 +19,9 @@ export default function ComparisonStrip() {
 
   return (
     <section style={{ maxWidth: 1080, margin: "0 auto", padding: "82px 32px" }}>
+      {/* zero-size marker: makes the reveal observer treat this as a stagger-host
+          (so the section doesn't block-fade) and lets the rows choreograph. */}
+      <span className="vf-stagger" aria-hidden="true" style={{ display: "none" }} />
       <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 44px" }}>
         <Eyebrow label="The difference" />
         <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>What you get with Vishwas</h2>
@@ -33,13 +36,17 @@ export default function ComparisonStrip() {
             <img src="/assets/vishwas-symbol.png" alt="" width={22} height={22} />Vishwas
           </div>
           <div style={{ padding: "20px 20px", background: p.bandBg, color: p.inkSoft, fontWeight: 700, fontSize: 14.5, display: "flex", alignItems: "center" }}>Discount brokers</div>
-          {COMPARE_ROWS.map((c) => (
-            <div key={c.k} style={{ display: "contents" }}>
-              <div style={{ padding: "18px 26px", fontSize: 14, fontWeight: 600, color: p.ink, borderTop: `1px solid ${p.hair}` }}>{c.k}</div>
-              <div style={{ padding: "18px 20px", borderTop: `1px solid ${p.hair}`, background: p.accentFaint, display: "flex", alignItems: "center" }}><Answer v={c.us} /></div>
-              <div style={{ padding: "18px 20px", borderTop: `1px solid ${p.hair}`, display: "flex", alignItems: "center" }}><Answer v={c.discount} dim /></div>
-            </div>
-          ))}
+          {COMPARE_ROWS.map((c, i) => {
+            const dir = i % 2 === 0 ? "vf-crow-l" : "vf-crow-r";
+            const d = { ["--d" as string]: `${i * 0.09}s` };
+            return (
+              <div key={c.k} style={{ display: "contents" }}>
+                <div className={`vf-crow ${dir}`} style={{ padding: "18px 26px", fontSize: 14, fontWeight: 600, color: p.ink, borderTop: `1px solid ${p.hair}`, ...d }}>{c.k}</div>
+                <div className={`vf-crow ${dir}`} style={{ padding: "18px 20px", borderTop: `1px solid ${p.hair}`, background: p.accentFaint, display: "flex", alignItems: "center", ...d }}><Answer v={c.us} /></div>
+                <div className={`vf-crow ${dir}`} style={{ padding: "18px 20px", borderTop: `1px solid ${p.hair}`, display: "flex", alignItems: "center", ...d }}><Answer v={c.discount} dim /></div>
+              </div>
+            );
+          })}
         </div>
         <div style={{ padding: "12px 26px 20px", borderTop: `1px solid ${p.hair}`, background: p.bandBg }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: p.inkSoft, marginBottom: 10 }}>vs. other full-service brokers</div>
