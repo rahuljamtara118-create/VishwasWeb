@@ -1,5 +1,5 @@
 "use client";
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, ViewTransition } from "react";
 import { usePalette } from "@/lib/palette";
 import TopTicker from "./TopTicker";
 import Header from "./Header";
@@ -81,7 +81,13 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       <ScrollProgress />
       <TopTicker />
       <Header />
-      <main id="top" tabIndex={-1}>{children}</main>
+      {/* Whole-screen route transition: old page fades out fast, new page fades
+          in with a gentle rise (.vf-page classes in globals.css). The ticker and
+          header carry their own view-transition-names, so they stay anchored
+          while the content transitions beneath them. */}
+      <ViewTransition default="vf-page">
+        <main id="top" tabIndex={-1}>{children}</main>
+      </ViewTransition>
       <Footer />
       <WhatsAppButton />
       <AccessibilityToggle />

@@ -45,6 +45,11 @@ const legacyRedirects = [
 ].map((r) => ({ ...r, permanent: true }));
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // React <ViewTransition> integration — animates route navigations
+    // (whole-screen page transitions). Graceful no-op in older browsers.
+    viewTransition: true,
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

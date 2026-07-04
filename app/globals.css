@@ -57,6 +57,27 @@ main[id], main [id] { scroll-margin-top: 118px; }
 .vf-overlay-in { animation: vf-fade .25s ease-out; }
 .vf-modal-in { animation: vf-pop .32s cubic-bezier(.22,.61,.36,1); }
 
+/* ===== Whole-screen route transitions (View Transitions API) =====
+   On navigation the old page fades out fast (180ms) and the new page fades in
+   with a gentle rise (420ms) — one continuous surface instead of a hard cut.
+   The ticker + header carry their own view-transition-names with animation
+   suppressed, so the content transitions beneath an anchored frame.
+   Unsupported browsers simply hard-cut (graceful). */
+@keyframes vf-vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vf-vt-rise { from { transform: translateY(14px); } to { transform: none; } }
+::view-transition-old(.vf-page) { animation: 180ms ease-in both vf-vt-fade reverse; }
+::view-transition-new(.vf-page) {
+  animation:
+    300ms cubic-bezier(.22,.61,.36,1) 120ms both vf-vt-fade,
+    420ms cubic-bezier(.22,.61,.36,1) both vf-vt-rise;
+}
+/* Keep the root snapshot's default crossfade brief so the page group leads. */
+::view-transition-group(root) { animation-duration: 200ms; }
+/* Anchored chrome: never moves during a route transition. */
+::view-transition-group(vf-header), ::view-transition-group(vf-tickerbar) { animation: none; z-index: 90; }
+::view-transition-old(vf-header), ::view-transition-old(vf-tickerbar) { display: none; }
+::view-transition-new(vf-header), ::view-transition-new(vf-tickerbar) { animation: none; }
+
 /* Hero entrance — a clear fade + rise, but content-safe BY DESIGN: it fades
    from a dimmed-but-visible state (opacity .2, not 0), so even if the animation
    is ever frozen (backgrounded/throttled tab) the hero is still legible, never
@@ -150,6 +171,9 @@ main[id], main [id] { scroll-margin-top: 118px; }
   .vf-marquee { overflow: visible !important; }
   .vf-marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto !important; }
   .vf-marquee-track > .vf-dup { display: none; }
+  /* Route transitions: hard-cut instead of animating. */
+  ::view-transition-group(*), ::view-transition-image-pair(*),
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* ============ Accessibility ============ */
@@ -186,6 +210,9 @@ html.a11y .vf-cta:hover svg, html.a11y .vf-cta:active { transform: none !importa
 html.a11y .vf-marquee { overflow: visible !important; }
 html.a11y .vf-marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto !important; }
 html.a11y .vf-marquee-track > .vf-dup { display: none; }
+/* Route transitions: hard-cut in accessibility mode. */
+html.a11y::view-transition-group(*), html.a11y::view-transition-image-pair(*),
+html.a11y::view-transition-old(*), html.a11y::view-transition-new(*) { animation: none !important; }
 /* Larger hit area for dense footer links */
 html.a11y footer a { padding-top: 4px; padding-bottom: 4px; }
 /* AA contrast fixes — light theme only; the default palette is never touched.
