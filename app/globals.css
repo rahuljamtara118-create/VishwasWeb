@@ -57,9 +57,13 @@ main[id], main [id] { scroll-margin-top: 118px; }
 .vf-overlay-in { animation: vf-fade .25s ease-out; }
 .vf-modal-in { animation: vf-pop .32s cubic-bezier(.22,.61,.36,1); }
 
-/* Hero entrance — plays on load (pure CSS; snaps visible under reduced-motion/a11y). */
+/* Hero entrance — content-safe: hero elements are VISIBLE by default and only
+   animate once JS confirms a live, motion-OK tab by adding `html.vf-anim`
+   (set pre-paint in layout, so there's no flash). In any frozen/throttled/
+   hidden context, or under reduced-motion/a11y, the hero simply shows static —
+   it can never be left blank. */
 @keyframes vf-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-.vf-hero-el { animation: vf-rise .6s both cubic-bezier(.22,.61,.36,1); }
+html.vf-anim .vf-hero-el { animation: vf-rise .6s both cubic-bezier(.22,.61,.36,1); }
 .vf-d1 { animation-delay: .05s; } .vf-d2 { animation-delay: .13s; } .vf-d3 { animation-delay: .21s; }
 .vf-d4 { animation-delay: .29s; } .vf-d5 { animation-delay: .37s; } .vf-d6 { animation-delay: .45s; }
 

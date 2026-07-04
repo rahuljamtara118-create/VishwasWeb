@@ -29,6 +29,9 @@ function useSectionReveal() {
     // IntersectionObserver never fires in a hidden tab, which would otherwise
     // leave below-fold sections stuck hidden. Guarantees no blank sections.
     const start = () => {
+      // Confirmed live + motion-OK tab: enable the hero entrance here too, so a
+      // page that loaded hidden still animates once it's brought to the front.
+      document.documentElement.classList.add("vf-anim");
       const sections = Array.from(document.querySelectorAll("main section")) as HTMLElement[];
       // Only hide sections comfortably BELOW the fold; anything near the top
       // stays visible so first paint never flashes.

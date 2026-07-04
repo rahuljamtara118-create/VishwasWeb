@@ -70,6 +70,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable}`}>
       <body>
+        {/* Pre-paint: enable the hero entrance only in a live, motion-OK tab, so
+            it animates with no flash — and never blanks in a frozen/hidden tab. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(document.visibilityState==='visible'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('vf-a11y')!=='1'){document.documentElement.classList.add('vf-anim')}}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         <Providers>{children}</Providers>
         <Analytics />
