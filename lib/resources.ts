@@ -39,7 +39,7 @@ const HOST = {
 };
 
 export const RESOURCES: Resource[] = [
-  { id: "my-account",        label: "My Account",        category: "Account",       portalUrl: `/account`,                   dashboardPath: "/account/overview",     requiresAuth: true },
+  { id: "my-account",        label: "My Account",        category: "Account",       portalUrl: `${HOST.account}/`,           dashboardPath: "/account/overview",     requiresAuth: true },
   { id: "download",          label: "Download",          category: "Account",       portalUrl: `/downloads`,                 dashboardPath: "/downloads",            requiresAuth: false },
   { id: "online-trading",    label: "Online Trading",    category: "Trading",       portalUrl: `${HOST.trade}/`,              dashboardPath: "/account/trade",        requiresAuth: true },
   { id: "ipo-online",        label: "IPO Online",        category: "Trading",       portalUrl: `${HOST.ipo}/`,                dashboardPath: "/account/ipo",          requiresAuth: true },

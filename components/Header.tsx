@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
-import { NAV, ONBOARDING_URL } from "@/lib/content";
+import { NAV, ONBOARDING_URL, LOGIN_PORTALS, LOGIN_LEGACY } from "@/lib/content";
 import { RESOURCES, resourcesByCategory, resourceIsExternal } from "@/lib/resources";
 import ThemeToggle from "./ThemeToggle";
 import ResourceItem from "./ResourceItem";
@@ -13,12 +13,17 @@ export default function Header() {
   const p = usePalette();
   const pathname = usePathname();
   const [resOpen, setResOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const resRef = useRef<HTMLDivElement>(null);
+  const loginRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onDoc = (e: MouseEvent) => { if (resRef.current && !resRef.current.contains(e.target as Node)) setResOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setResOpen(false); setMobileOpen(false); } };
+    const onDoc = (e: MouseEvent) => {
+      if (resRef.current && !resRef.current.contains(e.target as Node)) setResOpen(false);
+      if (loginRef.current && !loginRef.current.contains(e.target as Node)) setLoginOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setResOpen(false); setLoginOpen(false); setMobileOpen(false); } };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
@@ -81,7 +86,28 @@ export default function Header() {
 
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 14 }}>
           <ThemeToggle />
-          <Link href="/account" className="vf-desktop-only" style={{ textDecoration: "none", color: p.ink, fontSize: 14.5, fontWeight: 600, padding: "9px 4px" }}>Login</Link>
+          <div ref={loginRef} className="vf-desktop-only" style={{ position: "relative" }}>
+            <button onClick={() => setLoginOpen((v) => !v)} aria-expanded={loginOpen} aria-haspopup="true"
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, border: "none", background: "transparent", color: p.ink, fontFamily: "inherit", fontSize: 14.5, fontWeight: 600, padding: "9px 4px", cursor: "pointer" }}>
+              Login <ChevronDown size={15} style={{ transform: loginOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
+            </button>
+            {loginOpen && (
+              <div role="menu" style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, minWidth: 250, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 14, boxShadow: `0 24px 60px ${p.cardShadow}`, padding: 8, zIndex: 70 }}>
+                {LOGIN_PORTALS.map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={() => setLoginOpen(false)}
+                    onMouseOver={(e) => (e.currentTarget.style.background = p.accentSoft)} onMouseOut={(e) => (e.currentTarget.style.background = "transparent")}
+                    style={{ display: "block", textDecoration: "none", padding: "9px 12px", borderRadius: 9, transition: "background .15s" }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: p.ink }}>{l.label}</div>
+                    <div style={{ fontSize: 12, color: p.inkSoft, marginTop: 1 }}>{l.desc}</div>
+                  </a>
+                ))}
+                <a href={LOGIN_LEGACY.href} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={() => setLoginOpen(false)}
+                  style={{ display: "block", textDecoration: "none", borderTop: `1px solid ${p.hair}`, margin: "6px 4px 0", padding: "9px 8px 4px", fontSize: 12, color: p.inkSoft }}>
+                  {LOGIN_LEGACY.label} →
+                </a>
+              </div>
+            )}
+          </div>
           <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" className="vf-desktop-only"
             style={{ background: p.accent, color: "#fff", textDecoration: "none", borderRadius: 11, padding: "11px 20px", fontSize: 14.5, fontWeight: 600, cursor: "pointer", boxShadow: `0 4px 14px ${p.accentGlow}`, transition: "transform .15s", whiteSpace: "nowrap" }}
             onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")}
@@ -114,10 +140,19 @@ export default function Header() {
             ))}
           </div>
           <div style={{ fontSize: 11.5, color: p.inkSoft, padding: "6px 6px 14px" }}>{resourceIsExternal() ? "Each opens your secure client portal." : "All inside your Vishwas account."}</div>
-          <div style={{ display: "flex", gap: 12 }}>
-            <Link href="/account" onClick={() => setMobileOpen(false)} style={{ flex: 1, textAlign: "center", textDecoration: "none", color: p.ink, fontSize: 15, fontWeight: 600, padding: "13px", borderRadius: 11, border: `1.5px solid ${p.hairStrong}` }}>Login</Link>
-            <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} style={{ flex: 1, textAlign: "center", textDecoration: "none", background: p.accent, color: "#fff", borderRadius: 11, padding: "13px", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Open free account</a>
+          <div style={{ padding: "14px 6px 8px", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", textTransform: "uppercase", color: p.inkSoft }}>Login</div>
+          <div style={{ display: "grid", gap: 8, marginBottom: 12 }}>
+            {LOGIN_PORTALS.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}
+                style={{ textDecoration: "none", border: `1.5px solid ${p.hairStrong}`, borderRadius: 11, padding: "11px 14px" }}>
+                <div style={{ fontSize: 15, fontWeight: 600, color: p.ink }}>{l.label}</div>
+                <div style={{ fontSize: 12.5, color: p.inkSoft }}>{l.desc}</div>
+              </a>
+            ))}
+            <a href={LOGIN_LEGACY.href} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}
+              style={{ textDecoration: "none", fontSize: 12.5, color: p.inkSoft, padding: "2px 6px" }}>{LOGIN_LEGACY.label} →</a>
           </div>
+          <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} style={{ display: "block", textAlign: "center", textDecoration: "none", background: p.accent, color: "#fff", borderRadius: 11, padding: "13px", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>Open free account</a>
         </div>
       )}
     </header>

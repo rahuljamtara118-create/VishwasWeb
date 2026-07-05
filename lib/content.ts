@@ -209,9 +209,25 @@ export const APP_LINKS = {
 
 export const BACK_OFFICE = "https://bo.vishwasfincap.com:8443/CAP/";
 
+// Existing-client sign-in. "Login" opens the current portals below; the older
+// back-office is kept reachable but de-emphasized for legacy accounts. Every
+// URL is env-overridable so it can change without touching components.
+export const LOGIN_PORTALS: { label: string; desc: string; href: string }[] = [
+  { label: "Online Trading", desc: "Live web trading terminal",
+    href: process.env.NEXT_PUBLIC_LOGIN_TRADE || "https://trade.vishwasonline.com/" },
+  { label: "My Account", desc: "Portfolio, holdings & dashboard",
+    href: process.env.NEXT_PUBLIC_LOGIN_PORTAL || "https://myaccount.vishwasfincap.com/" },
+];
+
+// Legacy back-office — kept available for older clients, shown low-key.
+export const LOGIN_LEGACY: { label: string; href: string } = {
+  label: "Old Back Office login",
+  href: process.env.NEXT_PUBLIC_LOGIN_LEGACY || BACK_OFFICE,
+};
+
 // Internal pages + key external portals, shown as a footer "Resources" column.
 export const FOOT_RESOURCES: { label: string; href: string }[] = [
-  { label: "My Account", href: "/account" },
+  { label: "My Account", href: LOGIN_PORTALS[1].href },
   { label: "Downloads", href: "/downloads" },
   { label: "Fund Transfer", href: "/fund-transfer" },
   { label: "Income Tax Calculator", href: "/tax" },
