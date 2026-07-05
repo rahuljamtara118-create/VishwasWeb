@@ -42,6 +42,8 @@ const legacyRedirects = [
   { source: "/sipcalculator.aspx", destination: "/#top" },
   { source: "/incometaxcalculator.aspx", destination: "/tax" },
   { source: "/gallery.aspx", destination: "/about" },
+  // Retired the in-app /account OTP stub — send old links to the real client sign-in.
+  { source: "/account", destination: "https://myaccount.vishwasfincap.com/sign-in" },
 ].map((r) => ({ ...r, permanent: true }));
 
 const nextConfig: NextConfig = {

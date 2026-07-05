@@ -5,7 +5,7 @@ export type IconKey =
   | "mail" | "layers" | "shield" | "users" | "trend" | "pie" | "coins" | "file" | "target";
 
 // Account opening (NEW clients) — the existing onboarding flow. Kept separate
-// from Login (existing clients → /account). Env-overridable.
+// from Login (existing clients → the myaccount.vishwasfincap.com sign-in). Env-overridable.
 export const ONBOARDING_URL =
   process.env.NEXT_PUBLIC_ONBOARDING_URL || "https://myaccount.vishwasfincap.com/onboarding";
 
@@ -216,7 +216,7 @@ export const LOGIN_PORTALS: { label: string; desc: string; href: string }[] = [
   { label: "Online Trading", desc: "Live web trading terminal",
     href: process.env.NEXT_PUBLIC_LOGIN_TRADE || "https://trade.vishwasonline.com/" },
   { label: "My Account", desc: "Portfolio, holdings & dashboard",
-    href: process.env.NEXT_PUBLIC_LOGIN_PORTAL || "https://myaccount.vishwasfincap.com/" },
+    href: process.env.NEXT_PUBLIC_LOGIN_PORTAL || "https://myaccount.vishwasfincap.com/sign-in" },
 ];
 
 // Legacy back-office — kept available for older clients, shown low-key.

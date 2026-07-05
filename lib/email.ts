@@ -27,7 +27,6 @@ const SUBJECTS: Record<string, string> = {
   insurance: "New insurance quote request",
   tax: "New tax & CA enquiry",
   contact: "New contact enquiry",
-  "account-register": "New account registration (mobile)",
   advantage: "New Vishwas Advantage enquiry (active investor)",
 };
 

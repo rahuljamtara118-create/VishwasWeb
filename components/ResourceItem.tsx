@@ -13,7 +13,7 @@ export default function ResourceItem({
 }: { resource: Resource; onNavigate: () => void; style: React.CSSProperties; hover?: boolean }) {
   const p = usePalette();
   const href = resourceHref(resource);
-  // Relative paths (e.g. /account) route internally; absolute URLs open the
+  // Relative paths (e.g. /downloads) route internally; absolute URLs open the
   // external portal in a new tab.
   const isInternal = href.startsWith("/");
 
