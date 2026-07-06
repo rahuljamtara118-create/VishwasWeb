@@ -292,8 +292,9 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
       {/* ── ADVISOR ── */}
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "82px 32px" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
-          <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${p.hair}`, boxShadow: `0 30px 70px ${p.cardShadow}`, aspectRatio: "5 / 4", background: p.resultBg, display: "flex", alignItems: "center", justifyContent: "center", color: p.inkSoft, fontSize: 13 }}>
-            Team / desk photo
+          <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${p.hair}`, boxShadow: `0 30px 70px ${p.cardShadow}`, aspectRatio: "16 / 10", background: p.resultBg }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/advisor-team.webp" alt="A Vishwas Fincap advisor reviewing portfolio documents with a client family" width={1920} height={1072} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" />
           </div>
           <div>
             <Eyebrow label="Real people" />

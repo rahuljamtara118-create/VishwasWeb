@@ -21,7 +21,10 @@ export default function AboutPage() {
             <p style={{ fontSize: 16, lineHeight: 1.7, color: p.inkSoft, marginBottom: 16 }}>Vishwas Group was founded in 1996 in New Delhi by a team of Chartered Accountants with one conviction: <b style={{ color: p.ink }}>retail investors deserve the same quality of service that institutions take for granted.</b> What began as a single-office brokerage has grown, over nearly three decades, into a multi-vertical financial services group.</p>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: p.inkSoft }}>Through bull and bear markets, the dematerialisation revolution and the rise of retail SIPs, we&apos;ve stayed anchored to one principle — <b style={{ color: p.ink }}>your trust comes before our growth.</b> Today Vishwas is a SEBI-registered stockbroker, a member of NSE, BSE &amp; MCX, a CDSL depository participant and an AMFI-registered mutual fund distributor.</p>
           </div>
-          <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${p.hair}`, boxShadow: `0 30px 70px ${p.cardShadow}`, aspectRatio: "5 / 4.4", background: p.bandBg, display: "flex", alignItems: "center", justifyContent: "center", color: p.inkSoft, fontSize: 13 }}>Office / team photo</div>
+          <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${p.hair}`, boxShadow: `0 30px 70px ${p.cardShadow}`, aspectRatio: "16 / 11", background: p.bandBg }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/office-team.jpg" alt="Vishwas Fincap advisors in a client meeting at the office" width={1760} height={982} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" />
+          </div>
         </div>
       </section>
 
