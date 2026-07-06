@@ -209,6 +209,10 @@ export const APP_LINKS = {
 
 export const BACK_OFFICE = "https://bo.vishwasfincap.com:8443/CAP/";
 
+// The previous (legacy) website, kept online for users who prefer it.
+// NOTE: the `old` subdomain must be pointed in DNS before this resolves.
+export const OLD_SITE_URL = process.env.NEXT_PUBLIC_OLD_SITE_URL || "https://old.vishwasfincap.com";
+
 // Existing-client sign-in. "Login" opens the current portals below; the older
 // back-office is kept reachable but de-emphasized for legacy accounts. Every
 // URL is env-overridable so it can change without touching components.
