@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import type { ZodType } from "zod";
 import { rateLimit } from "./rate-limit";
 import { sanitize } from "./validation";
-import { sendLeadEmail } from "./email";
 import { sendLeadToTippi } from "./tippi";
 
 function clientIp(req: NextRequest): string {
@@ -46,17 +45,13 @@ export async function handleLead<T extends Record<string, unknown>>(
     clean[k] = typeof v === "string" ? sanitize(v) : v;
   }
 
-  // 7. Deliver to the CRM (Tippi) and the inbox (SMTP), in parallel. Both are
-  //    best-effort: a delivery failure is logged but never fails the user's
-  //    submission, and either can be unconfigured without breaking the other.
-  const results = await Promise.allSettled([
-    sendLeadToTippi(kind, clean),
-    sendLeadEmail(kind, clean),
-  ]);
-  const channels = ["tippi", "email"];
-  results.forEach((r, i) => {
-    if (r.status === "rejected") console.error(`[lead:${kind}] ${channels[i]} delivery failed`, r.reason);
-  });
+  // 7. Deliver to the CRM (Tippi). Best-effort: a delivery failure is logged
+  //    but never fails the user's submission.
+  try {
+    await sendLeadToTippi(kind, clean);
+  } catch (err) {
+    console.error(`[lead:${kind}] tippi delivery failed`, err);
+  }
 
   return NextResponse.json({ ok: true });
 }
