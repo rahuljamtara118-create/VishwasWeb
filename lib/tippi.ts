@@ -9,12 +9,13 @@ import "server-only";
 //   TIPPI_API_TOKEN    — JWT bearer token (REQUIRED to activate; without it,
 //                        this is a no-op so the site still builds/runs)
 //   TIPPI_CATEGORY_ID  — ticketCategory.id for the Vishwas lead queue
-//   TIPPI_AUTH_SCHEME  — header scheme, default "Bearer" ("" = raw token)
+//   TIPPI_AUTH_SCHEME  — header scheme, default "" (Tippi wants the RAW JWT in
+//                        Authorization, no "Bearer" prefix); set "Bearer" to prefix
 //   TIPPI_AUTH_HEADER  — header name, default "Authorization"
 const API_URL = process.env.TIPPI_API_URL || "https://tippi.linuxmantra.com/api/tickets";
 const TOKEN = process.env.TIPPI_API_TOKEN;
 const CATEGORY_ID = process.env.TIPPI_CATEGORY_ID || "6a4d018ebb823914372ff051";
-const AUTH_SCHEME = process.env.TIPPI_AUTH_SCHEME ?? "Bearer";
+const AUTH_SCHEME = process.env.TIPPI_AUTH_SCHEME ?? "";
 const AUTH_HEADER = process.env.TIPPI_AUTH_HEADER || "Authorization";
 
 const configured = Boolean(TOKEN);
