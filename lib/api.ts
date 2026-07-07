@@ -3,6 +3,7 @@ import type { ZodType } from "zod";
 import { rateLimit } from "./rate-limit";
 import { sanitize } from "./validation";
 import { sendLeadEmail } from "./email";
+import { sendLeadToTippi } from "./tippi";
 
 function clientIp(req: NextRequest): string {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -45,13 +46,17 @@ export async function handleLead<T extends Record<string, unknown>>(
     clean[k] = typeof v === "string" ? sanitize(v) : v;
   }
 
-  // 7. Deliver to the configured inbox over TLS. Graceful if SMTP isn't set
-  //    (logs masked instead). Email failure never blocks the user's response.
-  try {
-    await sendLeadEmail(kind, clean);
-  } catch (err) {
-    console.error(`[lead:${kind}] email delivery failed`, err);
-  }
+  // 7. Deliver to the CRM (Tippi) and the inbox (SMTP), in parallel. Both are
+  //    best-effort: a delivery failure is logged but never fails the user's
+  //    submission, and either can be unconfigured without breaking the other.
+  const results = await Promise.allSettled([
+    sendLeadToTippi(kind, clean),
+    sendLeadEmail(kind, clean),
+  ]);
+  const channels = ["tippi", "email"];
+  results.forEach((r, i) => {
+    if (r.status === "rejected") console.error(`[lead:${kind}] ${channels[i]} delivery failed`, r.reason);
+  });
 
   return NextResponse.json({ ok: true });
 }
