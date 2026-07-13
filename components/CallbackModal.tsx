@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Phone, Check, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
-import { callbackSchema } from "@/lib/validation";
+import { callbackSchema, FALLBACK_PHONE } from "@/lib/validation";
+import { ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 
 const INTERESTS = ["Investing & SIPs", "Insurance", "Tax filing", "Everything (one-stop)"];
 
@@ -11,16 +12,18 @@ export default function CallbackModal({ open, onClose }: { open: boolean; onClos
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [interest, setInterest] = useState(INTERESTS[0]);
+  const [consent, setConsent] = useState(false);
   const [company, setCompany] = useState(""); // honeypot
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [failedPhone, setFailedPhone] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const firstField = useRef<HTMLInputElement>(null);
 
   // reset + focus on open; ESC to close; lock body scroll
   useEffect(() => {
     if (!open) return;
-    setSubmitted(false); setErrors({});
+    setSubmitted(false); setErrors({}); setFailedPhone(null);
     const t = setTimeout(() => firstField.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
@@ -32,23 +35,29 @@ export default function CallbackModal({ open, onClose }: { open: boolean; onClos
   if (!open) return null;
 
   const submit = async () => {
-    const parsed = callbackSchema.safeParse({ name, mobile, interest, company });
+    const parsed = callbackSchema.safeParse({ name, mobile, interest, consent, company });
     if (!parsed.success) {
       const e: Record<string, string> = {};
       for (const issue of parsed.error.issues) e[String(issue.path[0])] = issue.message;
       setErrors(e);
       return;
     }
-    setErrors({}); setBusy(true);
+    setErrors({}); setFailedPhone(null); setBusy(true);
     try {
-      await fetch("/api/callback", {
+      const res = await fetch("/api/callback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      setSubmitted(true); // show success regardless (graceful); server logs/validates
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        // Capture failed (503) — tell the visitor the truth, never a fake thank-you.
+        const body = (await res.json().catch(() => ({}))) as { fallbackPhone?: string };
+        setFailedPhone(typeof body.fallbackPhone === "string" ? body.fallbackPhone : FALLBACK_PHONE);
+      }
     } catch {
-      setSubmitted(true);
+      setFailedPhone(FALLBACK_PHONE); // network failure — the lead never reached us
     } finally {
       setBusy(false);
     }
@@ -108,6 +117,8 @@ export default function CallbackModal({ open, onClose }: { open: boolean; onClos
             <select value={interest} onChange={(e) => setInterest(e.target.value)} aria-label="Interest" style={field}>
               {INTERESTS.map((i) => <option key={i} value={i}>{`I'm interested in… ${i}`}</option>)}
             </select>
+            <ConsentCheckbox checked={consent} onChange={setConsent} error={errors.consent} />
+            {failedPhone && <CaptureFailed phone={failedPhone} />}
             {/* honeypot — visually hidden, off-screen, not tab-focusable */}
             <input value={company} onChange={(e) => setCompany(e.target.value)} name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
               style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />

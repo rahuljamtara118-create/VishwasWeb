@@ -4,7 +4,7 @@ import { usePalette } from "@/lib/palette";
 import { LineIcon } from "@/components/LineIcon";
 import { useLead } from "@/lib/useLead";
 import { contactSchema } from "@/lib/validation";
-import { Input, Textarea, Honeypot, SubmitBtn } from "@/components/forms/controls";
+import { Input, Textarea, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import PageHero from "@/components/inner/PageHero";
 import { HO_LINES, BRANCHES, ESCALATION } from "@/lib/inner-content";
 
@@ -12,9 +12,9 @@ const MAP_SRC = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5519
 
 export default function ContactPage() {
   const p = usePalette();
-  const { values, set, errors, submitted, busy, submit } = useLead(
+  const { values, set, errors, submitted, failedPhone, busy, submit } = useLead(
     contactSchema, "/api/contact",
-    { name: "", email: "", mobile: "", subject: "", query: "", company: "" } as Record<string, string>,
+    { name: "", email: "", mobile: "", subject: "", query: "", consent: false as boolean, company: "" },
   );
 
   return (
@@ -80,7 +80,9 @@ export default function ContactPage() {
             </div>
             <Input value={values.subject} onChange={set("subject")} placeholder="Subject *" error={errors.subject} />
             <Textarea value={values.query} onChange={set("query")} placeholder="Your query *" rows={4} error={errors.query} />
+            <ConsentCheckbox checked={values.consent} onChange={set("consent")} error={errors.consent} />
             <Honeypot value={values.company} onChange={set("company")} />
+            {failedPhone && <CaptureFailed phone={failedPhone} />}
             <SubmitBtn onClick={submit} busy={busy} submitted={submitted} label="Send message" />
           </div>
         </div>

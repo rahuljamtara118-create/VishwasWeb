@@ -10,6 +10,7 @@ const schema = z.object({
   mobile: z.string().trim().regex(MOBILE_RE),
   interest: z.string().trim().min(1).max(60),
   email: z.string().trim().regex(EMAIL_RE).max(120).optional().or(z.literal("")),
+  consent: z.literal(true), // DPDP: required before anyone dials the number
   company: z.string().max(0).optional().or(z.literal("")),
 });
 

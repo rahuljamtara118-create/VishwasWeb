@@ -4,14 +4,14 @@ import { TrendingUp, Check, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { useLead } from "@/lib/useLead";
 import { advantageSchema } from "@/lib/validation";
-import { Input, Select, CheckboxGroup, Honeypot } from "@/components/forms/controls";
+import { Input, Select, CheckboxGroup, Honeypot, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import { ADVANTAGE_TURNOVER_OPTS, ADVANTAGE_SEGMENT_OPTS } from "@/lib/content";
 
 export default function AdvantageModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const p = usePalette();
-  const { values, set, errors, submitted, busy, submit } = useLead(
+  const { values, set, errors, submitted, failedPhone, busy, submit } = useLead(
     advantageSchema, "/api/advantage",
-    { name: "", mobile: "", email: "", turnover: "", segments: [] as string[], plan_interest: "advantage" as const, company: "" },
+    { name: "", mobile: "", email: "", turnover: "", segments: [] as string[], plan_interest: "advantage" as const, consent: false as boolean, company: "" },
   );
   const firstField = useRef<HTMLInputElement>(null);
 
@@ -77,7 +77,9 @@ export default function AdvantageModal({ open, onClose }: { open: boolean; onClo
                 ariaLabel="Segments traded"
               />
             </div>
+            <ConsentCheckbox checked={values.consent} onChange={set("consent")} error={errors.consent} />
             <Honeypot value={values.company ?? ""} onChange={set("company")} />
+            {failedPhone && <CaptureFailed phone={failedPhone} />}
             <button onClick={submit} disabled={busy}
               style={{ background: p.accent, color: "#fff", border: "none", borderRadius: 11, padding: 14, fontSize: 15, fontWeight: 600, cursor: busy ? "wait" : "pointer", marginTop: 4, opacity: busy ? 0.7 : 1 }}>
               {busy ? "Sending…" : "Talk to a Relationship Manager"}

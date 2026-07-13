@@ -1,6 +1,7 @@
 "use client";
 import { Lock, ShieldCheck } from "lucide-react";
 import { usePalette } from "@/lib/palette";
+import { CONSENT_TEXT } from "@/lib/validation";
 
 function useFieldStyle() {
   const p = usePalette();
@@ -119,6 +120,43 @@ export function SecureNote() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textAlign: "center", fontSize: 12.5, color: p.pos, fontWeight: 600 }}>
       <Lock size={13} /> 256-bit TLS encrypted · Your data is safe
+    </div>
+  );
+}
+
+/** DPDP consent — required on every lead form. Renders the exact CONSENT_TEXT
+ *  constant (the same string stored with the lead) with Privacy Policy linked. */
+export function ConsentCheckbox({
+  checked, onChange, error,
+}: { checked: boolean; onChange: (v: boolean) => void; error?: string }) {
+  const p = usePalette();
+  const [before, after] = CONSENT_TEXT.split("Privacy Policy");
+  return (
+    <div>
+      <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontSize: 12.5, lineHeight: 1.55, color: p.inkSoft }}>
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}
+          style={{ marginTop: 2, width: 15, height: 15, accentColor: p.accent, flexShrink: 0, cursor: "pointer" }} />
+        <span>
+          {before}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: p.accent, fontWeight: 600, textDecoration: "none" }} onClick={(e) => e.stopPropagation()}>Privacy Policy</a>
+          {after}
+        </span>
+      </label>
+      {error && <div style={{ color: p.neg, fontSize: 12, marginTop: 4 }}>{error}</div>}
+    </div>
+  );
+}
+
+/** Honest failure state: shown when the server could NOT capture the lead
+ *  (503) or the request never arrived. Never show a thank-you in that case. */
+export function CaptureFailed({ phone }: { phone: string }) {
+  const p = usePalette();
+  return (
+    <div role="alert" style={{ background: "rgba(220,38,38,.07)", border: `1.5px solid ${p.neg}`, borderRadius: 12, padding: "14px 16px", fontSize: 13.5, lineHeight: 1.6, color: p.ink }}>
+      <b style={{ color: p.neg }}>Something went wrong on our side and we didn&apos;t capture your details.</b>{" "}
+      Please call us on <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} style={{ color: p.accent, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>{phone}</a> or{" "}
+      <a href={`https://wa.me/${phone.replace(/[^\d]/g, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: p.accent, fontWeight: 700, textDecoration: "none" }}>WhatsApp us</a>
+      {" "}— we don&apos;t want to lose you.
     </div>
   );
 }

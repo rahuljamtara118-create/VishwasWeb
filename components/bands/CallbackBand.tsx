@@ -3,16 +3,16 @@ import { Check } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { useLead } from "@/lib/useLead";
 import { callbackBandSchema } from "@/lib/validation";
-import { Input, Select, Honeypot, SubmitBtn, SecureNote } from "@/components/forms/controls";
+import { Input, Select, Honeypot, SubmitBtn, SecureNote, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 
 const BULLETS = ["Free 1-on-1 onboarding call", "Live demo of the trading platform", "Customised brokerage quote for active traders"];
 const INTERESTS = ["Equity trading", "Derivatives (F&O)", "Commodity trading", "Demat account"];
 
 export default function CallbackBand() {
   const p = usePalette();
-  const { values, set, errors, submitted, busy, submit } = useLead(
+  const { values, set, errors, submitted, failedPhone, busy, submit } = useLead(
     callbackBandSchema, "/api/callback",
-    { name: "", mobile: "", email: "", interest: "", company: "" } as Record<string, string>,
+    { name: "", mobile: "", email: "", interest: "", consent: false as boolean, company: "" },
   );
 
   return (
@@ -39,7 +39,9 @@ export default function CallbackBand() {
             <Input value={values.mobile} onChange={set("mobile")} placeholder="Mobile Number" numeric error={errors.mobile} />
             <Input value={values.email} onChange={set("email")} placeholder="Email Address" type="email" error={errors.email} />
             <Select value={values.interest} onChange={set("interest")} options={INTERESTS} placeholder="I'm interested in…" error={errors.interest} />
+            <ConsentCheckbox checked={values.consent} onChange={set("consent")} error={errors.consent} />
             <Honeypot value={values.company} onChange={set("company")} />
+            {failedPhone && <CaptureFailed phone={failedPhone} />}
             <SubmitBtn onClick={submit} busy={busy} submitted={submitted} />
             <SecureNote />
           </div>

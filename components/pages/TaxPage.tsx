@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/ui";
 import { LineIcon } from "@/components/LineIcon";
 import { useLead } from "@/lib/useLead";
 import { taxSchema } from "@/lib/validation";
-import { Input, Select, Honeypot, SubmitBtn } from "@/components/forms/controls";
+import { Input, Select, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import PageHero from "@/components/inner/PageHero";
 import OneStopBand from "@/components/bands/OneStopBand";
 import { TAX_SERVICES } from "@/lib/inner-content";
@@ -13,9 +13,9 @@ const SERVICES_OPTS = ["GST & tax filing", "Business registration", "Financial a
 
 export default function TaxPage() {
   const p = usePalette();
-  const { values, set, errors, submitted, busy, submit } = useLead(
+  const { values, set, errors, submitted, failedPhone, busy, submit } = useLead(
     taxSchema, "/api/tax",
-    { name: "", mobile: "", email: "", service: "", company: "" } as Record<string, string>,
+    { name: "", mobile: "", email: "", service: "", consent: false as boolean, company: "" },
   );
 
   return (
@@ -48,7 +48,9 @@ export default function TaxPage() {
               </div>
               <Input value={values.email} onChange={set("email")} placeholder="Email Address" type="email" error={errors.email} />
               <Select value={values.service} onChange={set("service")} options={SERVICES_OPTS} placeholder="Select service" error={errors.service} />
+              <ConsentCheckbox checked={values.consent} onChange={set("consent")} error={errors.consent} />
               <Honeypot value={values.company} onChange={set("company")} />
+              {failedPhone && <CaptureFailed phone={failedPhone} />}
               <SubmitBtn onClick={submit} busy={busy} submitted={submitted} />
             </div>
           </div>

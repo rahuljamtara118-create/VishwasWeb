@@ -5,16 +5,16 @@ import { Eyebrow } from "@/components/ui";
 import { LineIcon } from "@/components/LineIcon";
 import { useLead } from "@/lib/useLead";
 import { insuranceSchema } from "@/lib/validation";
-import { Input, Select, Textarea, Honeypot, SubmitBtn } from "@/components/forms/controls";
+import { Input, Select, Textarea, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import OneStopBand from "@/components/bands/OneStopBand";
 import { INSURANCE_POINTS, INS_STATS, INSURANCE_TYPES, INSURANCE_COVER_OPTS } from "@/lib/inner-content";
 import { REG_INSURANCE } from "@/lib/content";
 
 export default function InsurancePage() {
   const p = usePalette();
-  const { values, set, errors, submitted, busy, submit } = useLead(
+  const { values, set, errors, submitted, failedPhone, busy, submit } = useLead(
     insuranceSchema, "/api/insurance",
-    { name: "", mobile: "", email: "", type: "", requirement: "", company: "" } as Record<string, string>,
+    { name: "", mobile: "", email: "", type: "", requirement: "", consent: false as boolean, company: "" },
   );
   const hue = (h: string) => (h === "accent" ? p.accent : h === "yellow" ? p.accent2dark : h);
   const hueBg = (h: string) => (h === "accent" ? p.accentSoft : h === "yellow" ? "rgba(250,184,4,.16)" : `${h}1a`);
@@ -57,7 +57,9 @@ export default function InsurancePage() {
               <Input value={values.email} onChange={set("email")} placeholder="Email Address" type="email" error={errors.email} />
               <Select value={values.type} onChange={set("type")} options={INSURANCE_COVER_OPTS} placeholder="Select insurance type" error={errors.type} />
               <Textarea value={values.requirement} onChange={set("requirement")} placeholder="Your requirement (optional)" rows={3} />
+              <ConsentCheckbox checked={values.consent} onChange={set("consent")} error={errors.consent} />
               <Honeypot value={values.company} onChange={set("company")} />
+              {failedPhone && <CaptureFailed phone={failedPhone} />}
               <SubmitBtn onClick={submit} busy={busy} submitted={submitted} label="Request quote" />
             </div>
           </div>
