@@ -7,6 +7,7 @@ import { contactSchema } from "@/lib/validation";
 import { Input, Textarea, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import PageHero from "@/components/inner/PageHero";
 import { HO_LINES, BRANCHES, ESCALATION } from "@/lib/inner-content";
+import { RESPONSE_PROMISE } from "@/lib/content";
 
 const MAP_SRC = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5519725858903!2d77.10958049999999!3d28.6132146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03533461ecab%3A0x5629ae542e368714!2sVishwas%20Fincap%20Services%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1782323849146!5m2!1sen!2sin";
 
@@ -66,7 +67,7 @@ export default function ContactPage() {
         <div className="vf-2col" style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 24, padding: 46, display: "grid", gridTemplateColumns: ".85fr 1fr", gap: 48, alignItems: "center" }}>
           <div>
             <h2 className="sg" style={{ fontSize: 32, fontWeight: 700, color: p.ink, letterSpacing: "-1px", lineHeight: 1.1, marginBottom: 14 }}>Have an inquiry or feedback?</h2>
-            <p style={{ fontSize: 15.5, lineHeight: 1.6, color: p.inkSoft, marginBottom: 24 }}>Our helpline is always open. Fill the form and we&apos;ll get back to you shortly — usually within an hour.</p>
+            <p style={{ fontSize: 15.5, lineHeight: 1.6, color: p.inkSoft, marginBottom: 24 }}>Fill the form and we&apos;ll get back to you {RESPONSE_PROMISE}.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14.5, color: p.ink, fontWeight: 500 }}><Mail size={16} color={p.accent} /> info@vishwasfincap.com</div>
               <div style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14.5, color: p.ink, fontWeight: 500 }}><Phone size={16} color={p.accent} /> 011 47115555-75 · IVR 9911345670</div>

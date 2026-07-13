@@ -50,6 +50,11 @@ async function getAccessToken(): Promise<string> {
   return cachedToken.value;
 }
 
+// Leads are owned by the relationship manager, not the admin account.
+// Must be the numeric Zoho USER id (Setup → Users), not an email/record id —
+// a wrong value makes the insert fail with INVALID_DATA on Owner.
+const OWNER_ID = process.env.ZOHO_OWNER_ID;
+
 function toZohoRecord(lead: Lead): Record<string, unknown> {
   const { first, last } = splitName(lead.name);
   return {
@@ -63,6 +68,7 @@ function toZohoRecord(lead: Lead): Record<string, unknown> {
     Lead_Source: ZOHO_LEAD_SOURCE[lead.service],
     Lead_Status: "New",
     Description: describeExtras(lead),
+    ...(OWNER_ID ? { Owner: { id: OWNER_ID } } : {}),
   };
 }
 

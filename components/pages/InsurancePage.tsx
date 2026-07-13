@@ -8,7 +8,7 @@ import { insuranceSchema } from "@/lib/validation";
 import { Input, Select, Textarea, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import OneStopBand from "@/components/bands/OneStopBand";
 import { INSURANCE_POINTS, INS_STATS, INSURANCE_TYPES, INSURANCE_COVER_OPTS } from "@/lib/inner-content";
-import { REG_INSURANCE } from "@/lib/content";
+import { REG_INSURANCE, RESPONSE_PROMISE } from "@/lib/content";
 
 export default function InsurancePage() {
   const p = usePalette();
@@ -48,7 +48,7 @@ export default function InsurancePage() {
           <div style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 22, padding: 32, boxShadow: `0 24px 60px ${p.cardShadow}` }}>
             <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "6px 13px", borderRadius: 100, marginBottom: 14 }}>Get free consultation</span>
             <h3 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, marginBottom: 6 }}>Request insurance quote</h3>
-            <p style={{ fontSize: 13.5, color: p.inkSoft, marginBottom: 22 }}>Our insurance expert will contact you shortly.</p>
+            <p style={{ fontSize: 13.5, color: p.inkSoft, marginBottom: 22 }}>Our insurance expert will call you {RESPONSE_PROMISE}.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 13 }}>
                 <Input value={values.name} onChange={set("name")} placeholder="Full Name" error={errors.name} />

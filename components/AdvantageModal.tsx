@@ -5,7 +5,7 @@ import { usePalette } from "@/lib/palette";
 import { useLead } from "@/lib/useLead";
 import { advantageSchema } from "@/lib/validation";
 import { Input, Select, CheckboxGroup, Honeypot, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
-import { ADVANTAGE_TURNOVER_OPTS, ADVANTAGE_SEGMENT_OPTS } from "@/lib/content";
+import { ADVANTAGE_TURNOVER_OPTS, ADVANTAGE_SEGMENT_OPTS, RESPONSE_PROMISE } from "@/lib/content";
 
 export default function AdvantageModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const p = usePalette();
@@ -57,7 +57,7 @@ export default function AdvantageModal({ open, onClose }: { open: boolean; onClo
               <Check size={24} color="#001D47" strokeWidth={3} />
             </div>
             <div style={{ fontSize: 16, fontWeight: 700, color: p.ink, marginBottom: 4 }}>Thank you!</div>
-            <div style={{ fontSize: 13.5, color: p.inkSoft }}>Our Relationship Manager will call you within 1 working day.</div>
+            <div style={{ fontSize: 13.5, color: p.inkSoft }}>Our Relationship Manager will call you {RESPONSE_PROMISE}.</div>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>

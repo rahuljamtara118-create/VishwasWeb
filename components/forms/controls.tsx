@@ -2,6 +2,7 @@
 import { Lock, ShieldCheck } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { CONSENT_TEXT } from "@/lib/validation";
+import { RESPONSE_PROMISE } from "@/lib/content";
 
 function useFieldStyle() {
   const p = usePalette();
@@ -103,7 +104,7 @@ export function SubmitBtn({ onClick, busy, submitted, label = "Submit securely" 
   if (submitted) {
     return (
       <button disabled style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: p.pos, color: "#fff", border: "none", borderRadius: 11, padding: 14, fontSize: 15, fontWeight: 600, cursor: "default" }}>
-        <ShieldCheck size={16} /> Thank you — we&apos;ll call you
+        <ShieldCheck size={16} /> Thank you — we&apos;ll call you {RESPONSE_PROMISE}
       </button>
     );
   }

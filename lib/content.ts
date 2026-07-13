@@ -30,6 +30,12 @@ export const HERO_TRUST = [
 
 export const REG_BADGES = ["SEBI Registered", "Member NSE", "Member BSE", "CDSL DP", "AMFI Registered"];
 
+// THE response-time promise. One source of truth — the site copy, form
+// success states and the lead emails all import this exact string. If the
+// business changes the SLA, change it here (and LEAD_RESPONSE_PROMISE in
+// Vercel to match); never fork the wording per-surface.
+export const RESPONSE_PROMISE = "within 1 working day (Mon–Sat, 9:30 AM – 6:30 PM)";
+
 // Rotating hook lines shown beside the open-account CTAs (2s cadence).
 export const CTA_TAGLINES = [
   "Make Your Money Show Up for Work",
@@ -127,7 +133,7 @@ export const BROKERAGE_DISCLAIMER =
 export const ADVISOR_STATS = [
   { n: "25+ yrs", l: "Avg desk experience" },
   { n: "1:1", l: "Dedicated manager" },
-  { n: "<1 hr", l: "Callback time" },
+  { n: "≤1 day", l: "Callback (Mon–Sat)" },
 ];
 
 export const APP_POINTS = ["Auto-rebalanced to your goals", "One number, not five apps", "Start, pause or step up anytime"];

@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { type Lead, describeExtras } from "./lead-types";
+import { RESPONSE_PROMISE as SITE_RESPONSE_PROMISE } from "./content";
 
 /**
  * Two emails per lead:
@@ -30,9 +31,9 @@ const MANAGER_EMAIL = process.env.LEAD_MANAGER_EMAIL ?? "nipunr1@gmail.com";
 const MANAGER_NAME = process.env.LEAD_MANAGER_NAME ?? "Nipun Rana";
 const FROM = process.env.LEAD_FROM_EMAIL ?? `Vishwas Fincap <${SMTP_USER}>`;
 
-/** The one place the callback promise is defined. Change it here, it changes everywhere. */
-export const RESPONSE_PROMISE =
-  process.env.LEAD_RESPONSE_PROMISE ?? "within 1 working day (Mon–Sat, 9:30 AM – 6:30 PM)";
+/** The callback promise — env-overridable, defaulting to the SAME constant the
+ *  site copy renders (lib/content.ts). Code default and env must agree. */
+export const RESPONSE_PROMISE = process.env.LEAD_RESPONSE_PROMISE ?? SITE_RESPONSE_PROMISE;
 
 const CONTACT_PHONE = process.env.LEAD_CONTACT_PHONE ?? "+91 92121 87004";
 

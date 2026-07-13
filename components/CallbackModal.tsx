@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Phone, Check, X } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { callbackSchema, FALLBACK_PHONE } from "@/lib/validation";
+import { RESPONSE_PROMISE } from "@/lib/content";
 import { ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 
 const INTERESTS = ["Investing & SIPs", "Insurance", "Tax filing", "Everything (one-stop)"];
@@ -93,7 +94,7 @@ export default function CallbackModal({ open, onClose }: { open: boolean; onClos
         </div>
         <h3 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, marginBottom: 7 }}>Let&apos;s talk</h3>
         <p style={{ fontSize: 14.5, color: p.inkSoft, marginBottom: 22, lineHeight: 1.55 }}>
-          Leave your number and a senior advisor will call you back — usually within an hour.
+          Leave your number and a senior advisor will call you back {RESPONSE_PROMISE}.
         </p>
 
         {submitted ? (
@@ -102,7 +103,7 @@ export default function CallbackModal({ open, onClose }: { open: boolean; onClos
               <Check size={24} color="#001D47" strokeWidth={3} />
             </div>
             <div style={{ fontSize: 16, fontWeight: 700, color: p.ink, marginBottom: 4 }}>Thank you!</div>
-            <div style={{ fontSize: 13.5, color: p.inkSoft }}>We&apos;ll call you shortly.</div>
+            <div style={{ fontSize: 13.5, color: p.inkSoft }}>We&apos;ll call you {RESPONSE_PROMISE}.</div>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
