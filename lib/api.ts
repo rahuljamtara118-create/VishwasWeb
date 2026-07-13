@@ -4,6 +4,7 @@ import { rateLimit } from "./rate-limit";
 import { sanitize, CONSENT_TEXT, FALLBACK_PHONE } from "./validation";
 import type { Lead, LeadService } from "./lead-types";
 import { deliverLead } from "./lead-delivery";
+import { sendLeadEmails } from "./email";
 import { sendLeadToTippi } from "./tippi";
 
 function clientIp(req: NextRequest): string {
@@ -121,12 +122,12 @@ export async function handleLead<T extends Record<string, unknown>>(
   }
 
   // 7. Durable delivery: archive to the sink we own FIRST, then fan out to
-  //    Zoho CRM. If the archive fails, the visitor is told the truth and
-  //    given a phone number — never a comforting lie.
-  //    (No email sender is wired: lib/email.ts was removed when its SMTP
-  //    credential died. Wire one back through deliverLead's second arg.)
+  //    Zoho CRM + notification emails (manager + client acknowledgement).
+  //    If the archive fails, the visitor is told the truth and given a phone
+  //    number — never a comforting lie. Email runs post-archive: it can fail
+  //    (alert fires) but can never lose a lead.
   const lead = toLead(kind, clean, req);
-  const result = await deliverLead(lead);
+  const result = await deliverLead(lead, sendLeadEmails);
 
   if (!result.ok) {
     return NextResponse.json(
