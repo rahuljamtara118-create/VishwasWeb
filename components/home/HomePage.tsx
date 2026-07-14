@@ -119,8 +119,12 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
                   {sipBars.map((b, i) => <div key={i} style={{ width: 11, borderRadius: "4px 4px 0 0", background: b.c, height: b.h }} />)}
                 </div>
               </div>
+              {/* SEBI: an assumed-rate calculator must say so — this is not a promise of returns */}
+              <div style={{ fontSize: 11.5, lineHeight: 1.5, color: p.inkSoft, marginTop: 10 }}>
+                Illustrative only, not a projection — assumes a constant annual return compounded monthly. Actual returns depend on markets and are not assured. Investments are subject to market risks.
+              </div>
               <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px)")} onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-                style={{ display: "block", width: "100%", marginTop: 16, background: p.accent, color: "#fff", textAlign: "center", textDecoration: "none", borderRadius: 12, padding: 14, fontSize: 14.5, fontWeight: 600, cursor: "pointer", transition: "transform .15s" }}>Start this SIP →</a>
+                style={{ display: "block", width: "100%", marginTop: 14, background: p.accent, color: "#fff", textAlign: "center", textDecoration: "none", borderRadius: 12, padding: 14, fontSize: 14.5, fontWeight: 600, cursor: "pointer", transition: "transform .15s" }}>Start this SIP →</a>
             </div>
           </div>
         </div>
