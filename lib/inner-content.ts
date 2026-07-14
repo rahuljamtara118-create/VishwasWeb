@@ -82,9 +82,5 @@ export const BRANCHES = [
   { city: "Gurgaon", addr: "456/4 New Railway Road, Jacobpura, Near Khushal Medical Store, Gurgaon - 122001", phone: "9582200953 · 0124-4229748", person: "Naveen Sharma" },
   { city: "Bhikaji Cama Place", addr: "B-15 & 16 Somdatt Chamber 29, Bhikaji Cama Place, New Delhi - 110066", phone: "011-45581533", person: "Deepak Gupta" },
 ];
-export const ESCALATION = [
-  { level: "Customer Care", person: "Mr Shriram Singh", email: "grievance@vishwasfincap.com", hours: "9 AM – 6 PM" },
-  { level: "Head of Customer Care", person: "Mr Manish Kumar", email: "it@vishwasfincap.com", hours: "9 AM – 6 PM" },
-  { level: "Compliance Officer", person: "Mr Vibhanshu Rana", email: "vibhanshu@vishwasfincap.com", hours: "10 AM – 7 PM" },
-  { level: "CEO", person: "Mr Naresh Kumar Rana", email: "naresh@vishwasfincap.com", hours: "10 AM – 7 PM" },
-];
+// Escalation matrix moved to lib/legal-data.ts (ESCALATION_MATRIX) — the KMP page
+// and /contact both import it from there so the two can never drift.

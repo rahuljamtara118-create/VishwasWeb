@@ -6,7 +6,10 @@ import { useLead } from "@/lib/useLead";
 import { contactSchema } from "@/lib/validation";
 import { Input, Textarea, Honeypot, SubmitBtn, ConsentCheckbox, CaptureFailed } from "@/components/forms/controls";
 import PageHero from "@/components/inner/PageHero";
-import { HO_LINES, BRANCHES, ESCALATION } from "@/lib/inner-content";
+import { HO_LINES, BRANCHES } from "@/lib/inner-content";
+// Single source of truth shared with /kmp-compliance-officer — SEBI expects the
+// escalation PATH published consistently; import, never duplicate.
+import { ESCALATION_MATRIX as ESCALATION } from "@/lib/legal-data";
 import { RESPONSE_PROMISE } from "@/lib/content";
 
 const MAP_SRC = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.5519725858903!2d77.10958049999999!3d28.6132146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03533461ecab%3A0x5629ae542e368714!2sVishwas%20Fincap%20Services%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1782323849146!5m2!1sen!2sin";

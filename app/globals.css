@@ -242,6 +242,9 @@ html.a11y .a11y-fineprint { color: rgba(255,255,255,.86) !important; font-size: 
   .vf-esc { font-size: 12px; }
   .vf-compare-desktop { display: none !important; }
   .vf-compare-mobile { display: flex !important; }
+  /* Authorized Persons: 10-column table becomes cards on small screens */
+  .vf-ap-table { display: none !important; }
+  .vf-ap-cards { display: grid !important; }
 }
 @media (max-width: 540px) {
   .vf-3col, .vf-4col, .vf-foot-grid { grid-template-columns: 1fr !important; }

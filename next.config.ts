@@ -42,6 +42,13 @@ const legacyRedirects = [
   { source: "/sipcalculator.aspx", destination: "/#top" },
   { source: "/incometaxcalculator.aspx", destination: "/tax" },
   { source: "/gallery.aspx", destination: "/about" },
+  // The six statutory pages rebuilt as Next routes (migration Task 2).
+  { source: "/KMP_and_compliance_officer_details.aspx", destination: "/kmp-compliance-officer" },
+  { source: "/ApDetails.aspx", destination: "/authorized-persons" },
+  { source: "/Cyber_security_incident.aspx", destination: "/cyber-security-incident" },
+  { source: "/investor-charter.aspx", destination: "/investor-charter" },
+  { source: "/Legal_Regulatory.aspx", destination: "/legal-regulatory" },
+  { source: "/videoAwareness.aspx", destination: "/investor-awareness" },
   // Retired the in-app /account OTP stub — send old links to the real client sign-in.
   { source: "/account", destination: "https://myaccount.vishwasfincap.com/sign-in" },
 ].map((r) => ({ ...r, permanent: true }));
