@@ -23,7 +23,10 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  // HSTS is set HOST-SCOPED in proxy.ts (production hosts only, deliberately
+  // WITHOUT includeSubDomains/preload — legacy client portals on kyc.* still
+  // serve plain HTTP and preload is near-irreversible). Do not re-add here:
+  // next.config headers are host-blind.
 ];
 
 // 301s from the legacy ASP.NET URLs to the new routes, so old bookmarks and
