@@ -188,7 +188,9 @@ export const REG_INSURANCE = {
 };
 
 // ── Footer: contact, social, apps & compliance links (from the old site / link-comparison audit) ──
-const OLD = "https://www.vishwasfincap.com";
+// Statutory PDFs and legacy pages are now SELF-HOSTED (migration Task 3):
+// files live in public/ at their original /Policy/* and /Downloads/* paths,
+// and the six legacy .aspx pages are Next routes. Never link the old domain.
 
 export const CONTACT = {
   phone: "+91 99113 45670",
@@ -214,10 +216,6 @@ export const APP_LINKS = {
 };
 
 export const BACK_OFFICE = "https://bo.vishwasfincap.com:8443/CAP/";
-
-// The previous (legacy) website, kept online for users who prefer it.
-// NOTE: the `old` subdomain must be pointed in DNS before this resolves.
-export const OLD_SITE_URL = process.env.NEXT_PUBLIC_OLD_SITE_URL || "https://old.vishwasfincap.com";
 
 // Existing-client sign-in. "Login" opens the current portals below; the older
 // back-office is kept reachable but de-emphasized for legacy accounts. Every
@@ -246,26 +244,26 @@ export const FOOT_RESOURCES: { label: string; href: string }[] = [
 
 // SEBI / depository policies & disclosures (PDFs & pages live on the old domain).
 export const FOOT_REGULATORY: { label: string; href: string }[] = [
-  { label: "Investor Charter", href: `${OLD}/investor-charter.aspx` },
-  { label: "Risk Disclosures", href: `${OLD}/Downloads/RISKDISCLOSURES.pdf` },
-  { label: "PMLA Policy", href: `${OLD}/Policy/PMLA_Updated.pdf` },
-  { label: "RMS Policy", href: `${OLD}/Policy/RMS_POLICY.pdf` },
-  { label: "Inactive Accounts Policy", href: `${OLD}/Policy/Inactive_Client_Policy.pdf` },
-  { label: "Conflict of Interest Policy", href: `${OLD}/Policy/Conflict_of_Interest.pdf` },
-  { label: "Internal Control Policy", href: `${OLD}/Policy/Internal_Control.pdf` },
-  { label: "Policy on Limit Setting", href: `${OLD}/Policy/Policy_on_Limit_Setting.pdf` },
-  { label: "Beneficial Ownership", href: `${OLD}/Policy/Guidelines_on_Identification_of_Beneficial_Ownership.pdf` },
-  { label: "Voluntary Freezing of Account", href: `${OLD}/Policy/Policy_on_facility_of_voluntary_freezing.pdf` },
-  { label: "Legal & Regulatory", href: `${OLD}/Legal_Regulatory.aspx` },
+  { label: "Investor Charter", href: "/investor-charter" },
+  { label: "Risk Disclosures", href: "/Downloads/RISKDISCLOSURES.pdf" },
+  { label: "PMLA Policy", href: "/Policy/PMLA_Updated.pdf" },
+  { label: "RMS Policy", href: "/Policy/RMS_POLICY.pdf" },
+  { label: "Inactive Accounts Policy", href: "/Policy/Inactive_Client_Policy.pdf" },
+  { label: "Conflict of Interest Policy", href: "/Policy/Conflict_of_Interest.pdf" },
+  { label: "Internal Control Policy", href: "/Policy/Internal_Control.pdf" },
+  { label: "Policy on Limit Setting", href: "/Policy/Policy_on_Limit_Setting.pdf" },
+  { label: "Beneficial Ownership", href: "/Policy/Guidelines_on_Identification_of_Beneficial_Ownership.pdf" },
+  { label: "Voluntary Freezing of Account", href: "/Policy/Policy_on_facility_of_voluntary_freezing.pdf" },
+  { label: "Legal & Regulatory", href: "/legal-regulatory" },
 ];
 
 export const FOOT_AWARENESS: { label: string; href: string }[] = [
-  { label: "Investor Awareness (Do's & Don'ts)", href: `${OLD}/Downloads/policies/Do%20and%20Donts.pdf` },
-  { label: "Jago Grahak Jago", href: `${OLD}/Downloads/JagoGrahakJago.pdf` },
-  { label: "SEBI Awareness", href: `${OLD}/Downloads/INSP45565.pdf` },
-  { label: "Video Awareness", href: `${OLD}/videoAwareness.aspx` },
-  { label: "Update KYC via KRA", href: `${OLD}/Policy/How_do_I_update_my_KYC_details_through_a_KRA.pdf` },
-  { label: "Investor Alert (Impersonation)", href: `${OLD}/Policy/ImpersonationCautionNotice-INVESTOR%20ALERT.pdf` },
+  { label: "Investor Awareness (Do's & Don'ts)", href: "/Downloads/policies/Do and Donts.pdf" },
+  { label: "Jago Grahak Jago", href: "/Downloads/JagoGrahakJago.pdf" },
+  { label: "SEBI Awareness", href: "/Downloads/INSP45565.pdf" },
+  { label: "Video Awareness", href: "/investor-awareness" },
+  { label: "Update KYC via KRA", href: "/Policy/How_do_I_update_my_KYC_details_through_a_KRA.pdf" },
+  { label: "Investor Alert (Impersonation)", href: "/Policy/ImpersonationCautionNotice-INVESTOR ALERT.pdf" },
 ];
 
 export const FOOT_EXTERNAL: { label: string; href: string }[] = [
@@ -290,8 +288,8 @@ export const FOOT_EXTERNAL: { label: string; href: string }[] = [
 
 // Compact disclosure links rendered in the footer's bottom strip (kept subtle — not full columns).
 export const FOOT_COMPLIANCE: { label: string; href: string }[] = [
-  { label: "KMP & Compliance Officer", href: `${OLD}/KMP_and_compliance_officer_details.aspx` },
-  { label: "Authorized Persons", href: `${OLD}/ApDetails.aspx` },
-  { label: "Cyber Security Incident", href: `${OLD}/Cyber_security_incident.aspx` },
+  { label: "KMP & Compliance Officer", href: "/kmp-compliance-officer" },
+  { label: "Authorized Persons", href: "/authorized-persons" },
+  { label: "Cyber Security Incident", href: "/cyber-security-incident" },
   { label: "F&O Risk Disclosure", href: "https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html" },
 ];

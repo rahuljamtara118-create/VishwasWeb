@@ -1,11 +1,10 @@
-// Downloadable forms/files. URLs point at the live /Downloads/ folder on
-// www.vishwasfincap.com (verified serving files); the legacy /download PAGE
-// 404s, so we recreate that page here.
+// Downloadable forms/files — SELF-HOSTED in public/Downloads at the exact
+// legacy paths (harvested before cutover, migration Task 1/3).
 
 export type DownloadFile = { label: string; desc: string; url: string; ext: string };
 export type DownloadCategory = { title: string; files: DownloadFile[] };
 
-const D = "https://www.vishwasfincap.com/Downloads";
+const D = "/Downloads";
 
 export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
   {
@@ -37,11 +36,7 @@ export const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
       { label: "F&O Margin", desc: "Futures & options margin reports.", url: `${D}/margin-file/REPORT.xls`, ext: "XLS" },
     ],
   },
-  {
-    title: "Trading Software",
-    files: [
-      { label: "GreekSoft", desc: "Trading software for market analysis and execution.", url: `${D}/software/GreekSoft.rar`, ext: "RAR" },
-      { label: "BOW", desc: "Advanced trading platform for real-time monitoring.", url: `${D}/software/BOW1.zip`, ext: "ZIP" },
-    ],
-  },
+  // "Trading Software" section removed (migration Task 3/7): BOW1.zip has been
+  // 404 on the old site for ages; GreekSoft.rar is a 407 MB installer that can't
+  // ship in public/ — preserved offline, pending a hosting decision (S3/Drive).
 ];

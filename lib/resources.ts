@@ -31,7 +31,6 @@ const env = (k: string, fallback: string) =>
 // Portal hosts — override any of these via env without touching code.
 const HOST = {
   account: env("NEXT_PUBLIC_PORTAL_ACCOUNT", "https://myaccount.vishwasfincap.com"),
-  site: env("NEXT_PUBLIC_SITE_ORIGIN", "https://www.vishwasfincap.com"),
   trade: env("NEXT_PUBLIC_PORTAL_TRADE", "https://trade.vishwasonline.com"),
   ipo: env("NEXT_PUBLIC_PORTAL_IPO", "https://ipo.vishwasfincap.com:82"),
   mf: env("NEXT_PUBLIC_PORTAL_MF", "https://vishwasfincap.wealthmagic.in"),
