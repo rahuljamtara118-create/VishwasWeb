@@ -21,7 +21,12 @@ import {
   STATS, ADVISOR_STATS, APP_POINTS, HOLDINGS, TESTIMONIALS, FAQS, GOOGLE_URL, ONBOARDING_URL, CTA_TAGLINES,
 } from "@/lib/content";
 
-export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
+/** Live Google rating passed from the server (lib/rating.ts). The shape is
+ *  inlined (not imported) because lib/rating.ts is server-only. */
+type RatingProp = { value: number; count: number; live: boolean };
+const RATING_FALLBACK: RatingProp = { value: 4.6, count: 80, live: false }; // last VERIFIED value — never round up
+
+export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { posts?: BlogPost[]; rating?: RatingProp }) {
   const p = usePalette();
   const { open } = useModal();
   const livePosts = useLivePosts(posts, 6);
@@ -286,6 +291,11 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
               <div style={{ fontSize: 14, color: "rgba(255,255,255,.62)", fontWeight: 500, marginTop: 4 }}>{s.l}</div>
             </div>
           ))}
+          {/* Live Google rating — never hardcoded (lib/rating.ts; seed = last verified value). */}
+          <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", textDecoration: "none" }}>
+            <div className="sg" style={{ fontSize: 46, fontWeight: 700, color: "#fff", letterSpacing: "-1.5px" }}><CountUp value={`${rating.value}★`} /></div>
+            <div style={{ fontSize: 14, color: "rgba(255,255,255,.62)", fontWeight: 500, marginTop: 4 }}>{rating.count} Google reviews</div>
+          </a>
         </div>
       </section>
 
@@ -356,9 +366,8 @@ export default function HomePage({ posts = [] }: { posts?: BlogPost[] }) {
           <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 18px", lineHeight: 1.1 }}>Trusted by families, founders &amp; first-timers</h2>
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 11, background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 100, padding: "9px 18px 9px 15px", textDecoration: "none", boxShadow: `0 6px 18px ${p.cardShadow}` }}>
             <svg width="19" height="19" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.5 6.6-16.1z" /><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.4 46 24 46z" /><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.2-2.9.7-4.2v-5.7H4.5C3 17.1 2.1 20.4 2.1 24s.9 6.9 2.4 9.9l7.3-5.7z" /><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z" /></svg>
-            <span style={{ fontSize: 14.5, fontWeight: 700, color: p.ink }}>4.8</span>
-            <span className="a11y-stars vf-starfill" role="img" aria-label="Rated 5 out of 5" style={{ color: p.accent2, fontSize: 13, letterSpacing: "1.5px" }}>★★★★★</span>
-            <span style={{ fontSize: 13.5, color: p.inkSoft, fontWeight: 500 }}>on Google</span>
+            <span style={{ fontSize: 14.5, fontWeight: 700, color: p.ink }}>{rating.value}<span className="a11y-stars vf-starfill" role="img" aria-label={`Rated ${rating.value} out of 5`} style={{ color: p.accent2 }}>★</span></span>
+            <span style={{ fontSize: 13.5, color: p.inkSoft, fontWeight: 500 }}>· {rating.count} Google reviews</span>
           </a>
         </div>
         {/* Slow auto-scrolling marquee (pauses on hover; static wrapped grid under

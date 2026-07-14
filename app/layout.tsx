@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import Analytics from "@/components/Analytics";
+import { getRating } from "@/lib/rating";
 
 const grotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -48,7 +49,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const ORG_JSONLD = {
+// The aggregateRating comes from lib/rating.ts (live, seeded with the last
+// VERIFIED value) — structured data telling Google a wrong number is the worst
+// place to hardcode one.
+const orgJsonLd = (rating: { value: number; count: number }) => ({
   "@context": "https://schema.org",
   "@type": "FinancialService",
   name: "Vishwas Fincap Services Pvt. Ltd.",
@@ -63,14 +67,15 @@ const ORG_JSONLD = {
     postalCode: "110046",
     addressCountry: "IN",
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", bestRating: "5" },
-};
+  aggregateRating: { "@type": "AggregateRating", ratingValue: String(rating.value), ratingCount: String(rating.count), bestRating: "5" },
+});
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const rating = await getRating();
   return (
     <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd(rating)) }} />
         <Providers>{children}</Providers>
         <Analytics />
       </body>

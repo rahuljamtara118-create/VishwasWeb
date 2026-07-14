@@ -91,11 +91,12 @@ export const COMPARE_ROWS = [
   { k: "Human help when markets move", us: "Yes", discount: "App-only", full: "Call centre" },
 ];
 
+// NOTE: the Google rating is NOT in this list — it renders live from
+// lib/rating.ts (seeded with the last VERIFIED value). Never hardcode it.
 export const STATS = [
   { v: "₹110 Cr+", l: "Assets invested" },
   { v: "5,000+", l: "Investors" },
   { v: "10,000+", l: "Clients served" },
-  { v: "4.8★", l: "Google rating" },
 ];
 
 export const PRICING_CLASSIC = {
