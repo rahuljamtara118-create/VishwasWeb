@@ -84,6 +84,11 @@ export default function FundTransferPage() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 24, fontSize: 13, color: p.inkSoft }}>
           <ShieldCheck size={15} color={p.pos} /> Third-party transfers are not accepted as per regulatory norms.
         </div>
+        <div style={{ marginTop: 8, fontSize: 13, color: p.inkSoft }}>
+          Always cross-check account details against the official{" "}
+          <a href="/Policy/BankDetails.pdf" target="_blank" rel="noopener noreferrer" style={{ color: p.accent, fontWeight: 600, textDecoration: "none" }}>USCNB bank details disclosure (PDF)</a>{" "}
+          before transferring.
+        </div>
       </section>
     </>
   );
