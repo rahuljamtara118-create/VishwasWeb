@@ -14,7 +14,7 @@ export default function BlogPage({ posts }: { posts: BlogPost[] }) {
         subtitle="AI-curated company news and market commentary — the intelligence behind your Portfolio Pulse."
         size={42}
       />
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "70px 32px 90px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "70px clamp(16px, 4vw, 32px) 90px" }}>
         <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
           {livePosts.map((post) => (
             <BlogCard key={post.id} post={post} />

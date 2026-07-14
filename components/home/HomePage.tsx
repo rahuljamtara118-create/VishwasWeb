@@ -52,7 +52,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
   return (
     <>
       {/* ── HERO ── */}
-      <section style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "62px 32px 34px" }}>
+      <section style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "62px clamp(16px, 4vw, 32px) 34px" }}>
         <div style={{ position: "absolute", top: -40, right: -80, width: 480, height: 480, background: `radial-gradient(circle,${p.blob1} 0%,transparent 68%)`, pointerEvents: "none", zIndex: 0 }} />
         <div className="vf-hero" style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
@@ -60,7 +60,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
               <span style={{ background: p.accent2, color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 9px", borderRadius: 100 }}>SINCE 1996</span>
               <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>A local name your family knows — now AI-powered</span>
             </div>
-            <h1 className="sg vf-hero-el vf-d2" style={{ fontSize: 53, lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
+            <h1 className="sg vf-hero-el vf-d2" style={{ fontSize: "clamp(32px, 8vw, 53px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
               The trust of a local broker.<br /><span style={{ color: p.accent }}>The tools of a modern one.</span>
             </h1>
             <p className="vf-hero-el vf-d3" style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
@@ -127,7 +127,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── TRUST STRIP ── */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "30px 32px 50px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "30px clamp(16px, 4vw, 32px) 50px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", justifyContent: "center" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12.5, fontWeight: 700, color: p.ink, letterSpacing: ".3px" }}>
             <VfIcon name="shield" color={p.accent2dark} size={15} />A local name since 1996
@@ -162,12 +162,13 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
             ))}
           </div>
           {/* USP 05 */}
-          <div style={{ marginTop: 22, background: p.ctaBg, borderRadius: 22, padding: "34px 40px", display: "flex", gap: 28, alignItems: "center", position: "relative", overflow: "hidden", flexWrap: "wrap" }}>
+          {/* overflow:hidden is load-bearing (clips the glow) — the mobile fix is min-width, not overflow */}
+          <div style={{ marginTop: 22, background: p.ctaBg, borderRadius: 22, padding: "clamp(22px, 6vw, 34px) clamp(18px, 6vw, 40px)", display: "flex", gap: 28, alignItems: "center", position: "relative", overflow: "hidden", flexWrap: "wrap" }}>
             <div style={{ position: "absolute", top: -50, right: -30, width: 260, height: 260, background: "radial-gradient(circle,rgba(250,184,4,.22),transparent 65%)", pointerEvents: "none" }} />
             <div style={{ width: 66, height: 66, borderRadius: 18, background: "rgba(255,255,255,.14)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative", zIndex: 1 }}>
               <Phone size={30} color="#fff" strokeWidth={1.7} />
             </div>
-            <div style={{ position: "relative", zIndex: 1, flex: 1, minWidth: 280 }}>
+            <div style={{ position: "relative", zIndex: 1, flex: 1, minWidth: "min(280px, 100%)" }}>
               <span style={{ display: "inline-block", background: p.accent2, color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "4px 10px", borderRadius: 100, marginBottom: 11 }}>INVESTOR-FIRST</span>
               <h3 className="sg" style={{ fontSize: 24, fontWeight: 700, color: "#fff", marginBottom: 8, letterSpacing: "-.5px" }}>An outage should never lock you out of your own money</h3>
               <p style={{ fontSize: 15.5, lineHeight: 1.6, color: "rgba(255,255,255,.82)", maxWidth: 780 }}>If a tech glitch ever takes the platform down, you&apos;re not stranded. Call your dedicated agent and we execute your trades over the phone — keeping your capital moving while online-only brokers leave investors helpless.</p>
@@ -177,7 +178,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── AI PULSE ── */}
-      <section id="ai" style={{ maxWidth: 1240, margin: "0 auto", padding: "80px 32px" }}>
+      <section id="ai" style={{ maxWidth: 1240, margin: "0 auto", padding: "80px clamp(16px, 4vw, 32px)" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 60, alignItems: "center" }}>
           <div>
             <Eyebrow label="Portfolio Pulse" />
@@ -246,7 +247,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── PRICING ── */}
-      <section id="pricing" style={{ maxWidth: 1240, margin: "0 auto", padding: "82px 32px 70px" }}>
+      <section id="pricing" style={{ maxWidth: 1240, margin: "0 auto", padding: "82px clamp(16px, 4vw, 32px) 70px" }}>
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 44px" }}>
           <Eyebrow label="Transparent pricing" />
           <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 12px", lineHeight: 1.1 }}>Two simple plans. Pick how you trade.</h2>
@@ -284,7 +285,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
 
       {/* ── STATS ── */}
       <section style={{ background: p.darkBand, padding: "66px 0" }}>
-        <div className="vf-4col vf-stagger" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
+        <div className="vf-4col vf-stagger" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
           {STATS.map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>
               <div className="sg" style={{ fontSize: 46, fontWeight: 700, color: "#fff", letterSpacing: "-1.5px" }}><CountUp value={s.v} /></div>
@@ -300,7 +301,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── ADVISOR ── */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "82px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "82px clamp(16px, 4vw, 32px)" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${p.hair}`, boxShadow: `0 30px 70px ${p.cardShadow}`, aspectRatio: "16 / 10", background: p.resultBg }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -321,7 +322,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
 
       {/* ── APP MOCK ── */}
       <section style={{ background: p.bandBg, padding: "78px 0", borderTop: `1px solid ${p.hair}`, borderBottom: `1px solid ${p.hair}` }}>
-        <div className="vf-2col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 54, alignItems: "center" }}>
+        <div className="vf-2col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 54, alignItems: "center" }}>
           <div>
             <Eyebrow label="One portfolio" />
             <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 16px", lineHeight: 1.1 }}>Every asset class, one personalised SIP</h2>
@@ -360,7 +361,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "82px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "82px clamp(16px, 4vw, 32px)" }}>
         <div style={{ textAlign: "center", maxWidth: 580, margin: "0 auto 44px" }}>
           <Eyebrow label="Investors talk" />
           <h2 className="sg" style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0 18px", lineHeight: 1.1 }}>Trusted by families, founders &amp; first-timers</h2>
@@ -442,7 +443,7 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "84px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "84px clamp(16px, 4vw, 32px)" }}>
         <div style={{ background: p.ctaBg, borderRadius: 28, padding: "60px 48px", position: "relative", overflow: "hidden", textAlign: "center" }}>
           <div style={{ position: "absolute", top: -60, right: -40, width: 300, height: 300, background: "radial-gradient(circle,rgba(250,184,4,.28),transparent 65%)", pointerEvents: "none" }} />
           <div style={{ position: "relative", zIndex: 1 }}>

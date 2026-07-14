@@ -19,17 +19,17 @@ export default function BrokingPage() {
   return (
     <>
       {/* hero */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 32px 20px", textAlign: "center" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 20px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 9, background: p.accentFaint, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "7px 16px", marginBottom: 22 }}>
           <span style={{ background: "#FAB804", color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 8px", borderRadius: 100 }}>BROKING</span>
           <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>Smart investment solutions, one personalised SIP</span>
         </div>
-        <h1 className="sg" style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</h1>
+        <h1 className="sg" style={{ fontSize: "clamp(28px, 7vw, 48px)", fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: p.inkSoft, maxWidth: 560, margin: "0 auto" }}>Stocks, F&amp;O, commodities and demat — secure platforms, advanced research, and an experienced desk that calls you on the big moves.</p>
       </section>
 
       {/* service cards */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "40px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "40px clamp(16px, 4vw, 32px)" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
           {BROKING_SERVICES.map((s) => (
             <div key={s.t} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 20, padding: 30, boxShadow: `0 14px 40px ${p.cardShadow}` }}>
@@ -47,7 +47,7 @@ export default function BrokingPage() {
       </section>
 
       {/* USP callouts */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "36px 32px 20px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "36px clamp(16px, 4vw, 32px) 20px" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           <div style={{ background: "linear-gradient(135deg,#00258E,#001D47)", borderRadius: 22, padding: 34, color: "#fff", position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: -40, right: -30, width: 200, height: 200, background: "radial-gradient(circle,rgba(250,184,4,.22),transparent 65%)" }} />
@@ -65,7 +65,7 @@ export default function BrokingPage() {
 
       {/* why choose us */}
       <section style={{ background: p.bandBg, padding: "70px 0", borderTop: `1px solid ${p.hair}`, borderBottom: `1px solid ${p.hair}`, marginTop: 40 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)" }}>
           <div style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 44px" }}>
             <Eyebrow label="Why choose us" />
             <h2 className="sg" style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>A trusted trading partner for modern investors</h2>

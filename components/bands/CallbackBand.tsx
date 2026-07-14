@@ -16,7 +16,7 @@ export default function CallbackBand() {
   );
 
   return (
-    <div style={{ maxWidth: 1240, margin: "0 auto", padding: "60px 32px 80px" }}>
+    <div style={{ maxWidth: 1240, margin: "0 auto", padding: "60px clamp(16px, 4vw, 32px) 80px" }}>
       <div className="vf-2col" style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 24, padding: 46, display: "grid", gridTemplateColumns: ".9fr 1fr", gap: 48, alignItems: "center" }}>
         <div>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "6px 14px", borderRadius: 100, marginBottom: 14 }}>

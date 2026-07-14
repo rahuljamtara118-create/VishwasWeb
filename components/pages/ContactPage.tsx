@@ -26,7 +26,7 @@ export default function ContactPage() {
       <PageHero title="Contact Us" subtitle="A real person, not a ticket queue. Reach the desk directly." center size={46} />
 
       {/* head office + map */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 32px 30px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 30px" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "stretch" }}>
           <div style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderLeft: `4px solid ${p.accent}`, borderRadius: 18, padding: 32, boxShadow: `0 14px 40px ${p.cardShadow}` }}>
             <h2 className="sg" style={{ fontSize: 22, fontWeight: 700, color: p.accent, marginBottom: 22 }}>Head Office</h2>
@@ -46,7 +46,7 @@ export default function ContactPage() {
       </section>
 
       {/* branches */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "30px 32px 20px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "30px clamp(16px, 4vw, 32px) 20px" }}>
         <h2 className="sg" style={{ fontSize: 26, fontWeight: 700, color: p.ink, marginBottom: 22, letterSpacing: "-.5px" }}>Branch Network</h2>
         <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
           {BRANCHES.map((b) => (
@@ -66,7 +66,7 @@ export default function ContactPage() {
       </section>
 
       {/* inquiry form */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "56px clamp(16px, 4vw, 32px)" }}>
         <div className="vf-2col" style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 24, padding: 46, display: "grid", gridTemplateColumns: ".85fr 1fr", gap: 48, alignItems: "center" }}>
           <div>
             <h2 className="sg" style={{ fontSize: 32, fontWeight: 700, color: p.ink, letterSpacing: "-1px", lineHeight: 1.1, marginBottom: 14 }}>Have an inquiry or feedback?</h2>
@@ -93,7 +93,7 @@ export default function ContactPage() {
       </section>
 
       {/* escalation matrix */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px 70px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 70px" }}>
         <h2 className="sg" style={{ fontSize: 24, fontWeight: 700, color: p.ink, marginBottom: 8, letterSpacing: "-.5px" }}>Escalation Matrix</h2>
         <p style={{ fontSize: 14, color: p.inkSoft, marginBottom: 22 }}>To register a complaint, email <b style={{ color: p.accent }}>grievance@vishwasfincap.com</b>. Status can be inquired on the same email.</p>
         <div style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 16, overflow: "hidden", boxShadow: `0 14px 40px ${p.cardShadow}` }}>

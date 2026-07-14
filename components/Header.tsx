@@ -36,7 +36,7 @@ export default function Header() {
 
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 60, background: p.headerBg, backdropFilter: "blur(14px)", borderBottom: `1px solid ${p.hair}`, transition: "background .4s", viewTransitionName: "vf-header" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "14px 32px", display: "flex", alignItems: "center", gap: 24 }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "14px clamp(16px, 4vw, 32px)", display: "flex", alignItems: "center", gap: 24 }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 11, textDecoration: "none", flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/vishwas-symbol.png" alt="Vishwas Fincap" width={38} height={38} style={{ objectFit: "contain" }} />

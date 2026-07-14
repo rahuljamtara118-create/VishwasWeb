@@ -38,7 +38,7 @@ export default function Footer() {
   const hair = "1px solid rgba(255,255,255,.12)";
   return (
     <footer style={{ background: p.darkBand, padding: "60px 0 30px", color: "rgba(255,255,255,.7)" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)" }}>
         {/* Row 1 — brand + primary link columns */}
         <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr 1fr", gap: 40, paddingBottom: 40, borderBottom: hair }} className="vf-foot-grid">
           <div>

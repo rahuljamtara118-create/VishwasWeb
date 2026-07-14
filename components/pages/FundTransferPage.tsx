@@ -26,14 +26,15 @@ export default function FundTransferPage() {
         size={42}
       />
 
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 32px 30px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "56px clamp(16px, 4vw, 32px) 30px" }}>
         {/* UPI card */}
-        <div style={{ background: "linear-gradient(135deg,#00258E,#001D47)", borderRadius: 22, padding: "32px 36px", display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap", position: "relative", overflow: "hidden", marginBottom: 40 }}>
+        {/* overflow:hidden clips the glow — mobile fix is min-width, not overflow */}
+        <div style={{ background: "linear-gradient(135deg,#00258E,#001D47)", borderRadius: 22, padding: "clamp(20px, 6vw, 32px) clamp(18px, 6vw, 36px)", display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap", position: "relative", overflow: "hidden", marginBottom: 40 }}>
           <div style={{ position: "absolute", top: -50, right: -30, width: 240, height: 240, background: "radial-gradient(circle,rgba(250,184,4,.22),transparent 65%)", pointerEvents: "none" }} />
           <div style={{ width: 60, height: 60, borderRadius: 16, background: "rgba(255,255,255,.14)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative" }}>
             <Smartphone size={28} color="#fff" strokeWidth={1.8} />
           </div>
-          <div style={{ flex: 1, minWidth: 260, position: "relative" }}>
+          <div style={{ flex: 1, minWidth: "min(260px, 100%)", position: "relative" }}>
             <h2 className="sg" style={{ fontSize: 22, fontWeight: 700, color: "#fff", marginBottom: 6 }}>Pay instantly via UPI</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,.82)", lineHeight: 1.55 }}>Use the secure UPI payment portal to add funds to your trading account in seconds.</p>
           </div>

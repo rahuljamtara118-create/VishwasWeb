@@ -13,7 +13,7 @@ export default function AboutPage() {
       <PageHero breadcrumb="Home › Our Story" title={<>Built on trust since 1996.<br />Run by people, sharpened by AI.</>} />
 
       {/* company profile */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "74px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "74px clamp(16px, 4vw, 32px)" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
             <Eyebrow label="About the company" />
@@ -30,7 +30,7 @@ export default function AboutPage() {
 
       {/* stats */}
       <section style={{ background: "#001D47", padding: "54px 0" }}>
-        <div className="vf-4col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
+        <div className="vf-4col" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
           {ABOUT_STATS.map((s) => (
             <div key={s.l} style={{ textAlign: "center" }}>
               <div className="sg" style={{ fontSize: 42, fontWeight: 700, color: "#fff", letterSpacing: "-1.4px" }}>{s.v}</div>
@@ -41,7 +41,7 @@ export default function AboutPage() {
       </section>
 
       {/* journey timeline */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "76px 32px 60px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "76px clamp(16px, 4vw, 32px) 60px" }}>
         <div style={{ textAlign: "center", maxWidth: 580, margin: "0 auto 48px" }}>
           <Eyebrow label="Our journey" />
           <h2 className="sg" style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>1996 → 2026</h2>
@@ -90,7 +90,7 @@ export default function AboutPage() {
       </section>
 
       {/* USP spine */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "76px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "76px clamp(16px, 4vw, 32px)" }}>
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 46px" }}>
           <Eyebrow label="Why Vishwas" />
           <h2 className="sg" style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-1.1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>What sets us apart from a regular broker</h2>
@@ -108,7 +108,7 @@ export default function AboutPage() {
       </section>
 
       {/* mission / vision */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px 80px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 80px" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
           <div style={{ background: "linear-gradient(135deg,#00258E,#001D47)", borderRadius: 22, padding: 40, color: "#fff" }}>
             <div style={{ width: 52, height: 52, borderRadius: 14, background: "rgba(255,255,255,.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}><Target size={26} color="#fff" strokeWidth={1.8} /></div>

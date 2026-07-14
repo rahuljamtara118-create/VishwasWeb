@@ -250,3 +250,9 @@ html.a11y .a11y-fineprint { color: rgba(255,255,255,.86) !important; font-size: 
   .vf-3col, .vf-4col, .vf-foot-grid { grid-template-columns: 1fr !important; }
   .vf-journey { grid-template-columns: repeat(2, 1fr) !important; }
 }
+
+/* Mobile: let page content clear the two fixed floating buttons
+   (WhatsApp bottom-right, a11y toggle bottom-left) — migration Task 8 bug 4. */
+@media (max-width: 640px) {
+  main { padding-bottom: 96px; }
+}

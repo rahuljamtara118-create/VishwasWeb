@@ -15,7 +15,7 @@ export default function DownloadsPage() {
         subtitle="Account forms, demat & DP forms, margin files and trading software — all in one place."
         size={42}
       />
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 32px 90px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 90px" }}>
         {DOWNLOAD_CATEGORIES.map((cat) => (
           <div key={cat.title} style={{ marginBottom: 48 }}>
             <h2 className="sg" style={{ fontSize: 22, fontWeight: 700, color: p.ink, letterSpacing: "-.4px", marginBottom: 20 }}>{cat.title}</h2>

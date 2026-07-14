@@ -38,9 +38,14 @@ export default function CountUp({ value, duration = 1200 }: { value: string; dur
         if (!entries[0].isIntersecting || played.current) return;
         played.current = true;
         io.disconnect();
-        const t0 = performance.now();
+        // t0 comes from the FIRST rAF timestamp, not performance.now():
+        // rAF timestamps are vsync times that can PREDATE now() (visibly on
+        // slow devices), which made pr negative and the hero stats animate
+        // through "₹-2 Cr+" (migration Task 8, bug 5). Clamp pr to [0,1] too.
+        let t0: number | null = null;
         const tick = (t: number) => {
-          const pr = Math.min(1, (t - t0) / duration);
+          if (t0 === null) t0 = t;
+          const pr = Math.min(1, Math.max(0, (t - t0) / duration));
           const eased = 1 - Math.pow(1 - pr, 3); // ease-out cubic
           if (pr < 1) {
             setText(m[1] + fmt(target * eased) + m[3]);

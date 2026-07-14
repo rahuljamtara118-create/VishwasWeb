@@ -85,5 +85,5 @@ export function cardHover(p: ReturnType<typeof usePalette>) {
 
 /** Centered max-1240 content wrapper. */
 export function Container({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px", ...style }}>{children}</div>;
+  return <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)", ...style }}>{children}</div>;
 }

@@ -9,7 +9,7 @@ const ROWS = [
 
 export default function OneStopBand() {
   return (
-    <div style={{ maxWidth: 1240, margin: "0 auto", padding: "70px 32px" }}>
+    <div style={{ maxWidth: 1240, margin: "0 auto", padding: "70px clamp(16px, 4vw, 32px)" }}>
       <div className="vf-2col" style={{ background: "linear-gradient(135deg,#00258E,#001D47)", borderRadius: 24, padding: 48, display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 40, alignItems: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: -50, right: -30, width: 280, height: 280, background: "radial-gradient(circle,rgba(250,184,4,.22),transparent 65%)", pointerEvents: "none" }} />
         <div style={{ position: "relative" }}>

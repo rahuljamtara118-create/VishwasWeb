@@ -22,11 +22,11 @@ export default function InsurancePage() {
   return (
     <>
       {/* split hero */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 32px 30px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 30px" }}>
         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 54, alignItems: "center" }}>
           <div>
             <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", color: p.accent, background: p.accentFaint, padding: "7px 14px", borderRadius: 100, marginBottom: 20 }}>Smart insurance solutions</span>
-            <h1 className="sg" style={{ fontSize: 46, fontWeight: 700, letterSpacing: "-1.4px", color: p.ink, lineHeight: 1.06, marginBottom: 18 }}>Protect what matters most with <span style={{ color: p.accent }}>trusted plans</span></h1>
+            <h1 className="sg" style={{ fontSize: "clamp(28px, 7vw, 46px)", fontWeight: 700, letterSpacing: "-1.4px", color: p.ink, lineHeight: 1.06, marginBottom: 18 }}>Protect what matters most with <span style={{ color: p.accent }}>trusted plans</span></h1>
             <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>Secure your family, health, vehicle and future with cover designed for complete peace of mind — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice — never a pushy sale.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 30 }}>
               {INSURANCE_POINTS.map((pt) => (
@@ -68,7 +68,7 @@ export default function InsurancePage() {
 
       {/* coverage types */}
       <section style={{ background: p.bandBg, padding: "70px 0", borderTop: `1px solid ${p.hair}`, borderBottom: `1px solid ${p.hair}`, marginTop: 30 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 32px" }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px)" }}>
           <div style={{ textAlign: "center", maxWidth: 560, margin: "0 auto 44px" }}>
             <Eyebrow label="Coverage" />
             <h2 className="sg" style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-1px", color: p.ink, margin: "12px 0", lineHeight: 1.1 }}>Cover for every part of life</h2>
@@ -86,7 +86,7 @@ export default function InsurancePage() {
       </section>
 
       {/* IRDAI regulatory disclosure — required wherever insurance is solicited */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "34px 32px" }}>
+      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "34px clamp(16px, 4vw, 32px)" }}>
         <div style={{ background: p.bandBg, border: `1px solid ${p.hair}`, borderRadius: 16, padding: "22px 26px", fontSize: 13, lineHeight: 1.7, color: p.inkSoft }}>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".5px", textTransform: "uppercase", color: p.ink, marginBottom: 8 }}>IRDAI Registration</div>
           <p style={{ margin: 0 }}>
