@@ -73,7 +73,8 @@ export const HO_LINES: { icon: LineKey; k: string; v: string }[] = [
   { icon: "pin", k: "Address", v: "WZ-310, Nangal Raya, Delhi Cantt, New Delhi - 110046" },
   { icon: "mail", k: "Email", v: "info@vishwasfincap.com" },
   { icon: "phone", k: "Phone", v: "011 47115555-75 · IVR 9911345670" },
-  { icon: "smartphone", k: "Mobile", v: "+91-9212187004 / 05 / 06" },
+  // 06 (9212187006) removed at the business's request (15 Jul 2026) — do not re-add.
+  { icon: "smartphone", k: "Mobile", v: "+91-9212187004 / 05" },
 ];
 export const BRANCHES = [
   { city: "Rohini", addr: "419, S.G. Shopping Mall, D.C Chowk, Sector-9, Rohini, New Delhi - 110085", phone: "011-47354741", person: "U.S Aggarwal" },
