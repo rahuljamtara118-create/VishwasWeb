@@ -11,6 +11,8 @@ export const metadata: Metadata = {
 
 // Archive fetch is cached 10 min (lib/blog.ts); re-render on that cadence.
 export const revalidate = 600;
+// The legacy archive API takes ~8-10s cold — give ISR regeneration headroom.
+export const maxDuration = 30;
 
 export default async function Page() {
   // SSR the REAL first page + facets: crawlers and first paint both get the

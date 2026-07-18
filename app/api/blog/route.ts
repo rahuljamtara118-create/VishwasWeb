@@ -3,6 +3,8 @@ import { getBlogIndex } from "@/lib/blog";
 
 // Upstream archive fetch is cached 10 minutes (see lib/blog.ts).
 export const revalidate = 600;
+// Cold archive fetch can take ~10s; don't let the function die under it.
+export const maxDuration = 30;
 
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams;
