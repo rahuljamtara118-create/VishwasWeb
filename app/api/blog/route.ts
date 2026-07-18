@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchLivePosts } from "@/lib/blog";
+import { getBlogIndex } from "@/lib/blog";
 
-// Cache the (slow) upstream fetch for 10 minutes.
+// Upstream archive fetch is cached 10 minutes (see lib/blog.ts).
 export const revalidate = 600;
 
 export async function GET(req: NextRequest) {
-  const limit = Math.min(Math.max(Number(req.nextUrl.searchParams.get("limit")) || 6, 1), 24);
-  const posts = await fetchLivePosts(limit);
-  return NextResponse.json({ posts });
+  const p = req.nextUrl.searchParams;
+  const index = await getBlogIndex({
+    limit: Number(p.get("limit")) || undefined,
+    offset: Number(p.get("offset")) || undefined,
+    q: p.get("q") ?? undefined,
+    tag: p.get("tag") ?? undefined,
+    month: p.get("month") ?? undefined,
+  });
+  // Back-compat: homepage's useLivePosts reads `posts`; the blog page reads the rest.
+  return NextResponse.json(index);
 }
