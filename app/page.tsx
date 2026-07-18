@@ -3,6 +3,10 @@ import HomePage from "@/components/home/HomePage";
 import { getSeedPosts } from "@/lib/blog";
 import { getRating } from "@/lib/rating";
 
+// Re-render daily: the Google rating (lib/rating.ts) is cached 24h — this
+// keeps the page and the rating on the same daily cadence.
+export const revalidate = 86400;
+
 export default async function Page() {
   // Live Google rating (cached 24h server-side; falls back to the last
   // VERIFIED value — never an aspirational number). Kills the hardcoded 4.8★.

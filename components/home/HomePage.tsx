@@ -24,7 +24,7 @@ import {
 /** Live Google rating passed from the server (lib/rating.ts). The shape is
  *  inlined (not imported) because lib/rating.ts is server-only. */
 type RatingProp = { value: number; count: number; live: boolean };
-const RATING_FALLBACK: RatingProp = { value: 4.6, count: 80, live: false }; // last VERIFIED value — never round up
+const RATING_FALLBACK: RatingProp = { value: 4.7, count: 96, live: false }; // last VERIFIED value (18 Jul 2026) — never round up
 
 export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { posts?: BlogPost[]; rating?: RatingProp }) {
   const p = usePalette();

@@ -45,10 +45,11 @@ export interface Rating {
 }
 
 /**
- * Last verified truth — Google Business Profile, 14 July 2026.
+ * Last verified truth — Google Business Profile, 18 July 2026 (knowledge
+ * panel: 4.7★, 96 Google reviews).
  * If you update this, VERIFY IT FIRST. Do not round up. Do not "improve" it.
  */
-export const RATING_SEED: Rating = { value: 4.6, count: 80, live: false };
+export const RATING_SEED: Rating = { value: 4.7, count: 96, live: false };
 
 export const GOOGLE_REVIEWS_URL = "https://share.google/RsAgiINEmdAkU61Kf";
 
