@@ -1,0 +1,580 @@
+diff --git a/.env.example b/.env.example
+index 21fcaf0..3d18a8c 100644
+--- a/.env.example
++++ b/.env.example
+@@ -70,3 +70,11 @@ TIPPI_API_TOKEN=__jwt_token__set_in_.env.local__
+ # TIPPI_AUTH_HEADER=Authorization               # header name
+ 
+ NEXT_PUBLIC_GA_ID=G-Q895H0LCD4   # Google Analytics 4 measurement ID
++
++# ── Live Google rating (server-side) ──────────────────────────────────────
++# lib/rating.ts reads rating + review count from the Places API (New), cached
++# 24h (~30 calls/month, free tier). Without the KEY it renders the last
++# VERIFIED seed. Place ID below is Vishwas Fincap's (derived from the Maps
++# ftid and cross-checked 18 Jul 2026).
++GOOGLE_PLACES_API_KEY=__create_in_google_cloud__restrict_to_Places_API__
++GOOGLE_PLACE_ID=ChIJq-xhNFMDDTkRFIc2LlSuKVY
+diff --git a/app/api/blog/route.ts b/app/api/blog/route.ts
+index a1bc036..f970672 100644
+--- a/app/api/blog/route.ts
++++ b/app/api/blog/route.ts
+@@ -1,11 +1,20 @@
+ import { NextRequest, NextResponse } from "next/server";
+-import { fetchLivePosts } from "@/lib/blog";
++import { getBlogIndex } from "@/lib/blog";
+ 
+-// Cache the (slow) upstream fetch for 10 minutes.
++// Upstream archive fetch is cached 10 minutes (see lib/blog.ts).
+ export const revalidate = 600;
++// Cold archive fetch can take ~10s; don't let the function die under it.
++export const maxDuration = 30;
+ 
+ export async function GET(req: NextRequest) {
+-  const limit = Math.min(Math.max(Number(req.nextUrl.searchParams.get("limit")) || 6, 1), 24);
+-  const posts = await fetchLivePosts(limit);
+-  return NextResponse.json({ posts });
++  const p = req.nextUrl.searchParams;
++  const index = await getBlogIndex({
++    limit: Number(p.get("limit")) || undefined,
++    offset: Number(p.get("offset")) || undefined,
++    q: p.get("q") ?? undefined,
++    tag: p.get("tag") ?? undefined,
++    month: p.get("month") ?? undefined,
++  });
++  // Back-compat: homepage's useLivePosts reads `posts`; the blog page reads the rest.
++  return NextResponse.json(index);
+ }
+diff --git a/app/blog/page.tsx b/app/blog/page.tsx
+index 1630367..71cf28e 100644
+--- a/app/blog/page.tsx
++++ b/app/blog/page.tsx
+@@ -1,19 +1,29 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
+ import BlogPage from "@/components/pages/BlogPage";
+-import { getSeedPosts } from "@/lib/blog";
++import { getBlogIndex } from "@/lib/blog";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/blog" },
+   title: "Market Insights",
+-  description: "AI-curated corporate updates and market commentary from Vishwas Fincap — the intelligence behind your Portfolio Pulse.",
++  description: "The full archive of AI-curated corporate updates from Vishwas Fincap — searchable by company, category and month. The intelligence behind your Portfolio Pulse.",
+ };
+ 
+-export default function Page() {
+-  // Instant seed; live feed swaps in client-side via /api/blog.
++// Archive fetch is cached 10 min (lib/blog.ts); re-render on that cadence.
++export const revalidate = 600;
++// The legacy archive API takes ~8-10s cold — give ISR regeneration headroom.
++export const maxDuration = 30;
++
++export default async function Page() {
++  // SSR the REAL first page + facets: crawlers and first paint both get the
++  // live archive, not seeds. Filters/pagination continue via /api/blog.
++  const index = await getBlogIndex({ limit: 27 }); // 3 featured + 24 grid
+   return (
+     <SiteShell>
+-      <BlogPage posts={getSeedPosts(18)} />
++      <BlogPage
++        posts={index.posts}
++        facets={{ total: index.total, archiveTotal: index.archiveTotal, tags: index.tags, months: index.months }}
++      />
+     </SiteShell>
+   );
+ }
+diff --git a/app/page.tsx b/app/page.tsx
+index 4ced869..105c016 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -3,6 +3,10 @@ import HomePage from "@/components/home/HomePage";
+ import { getSeedPosts } from "@/lib/blog";
+ import { getRating } from "@/lib/rating";
+ 
++// Re-render daily: the Google rating (lib/rating.ts) is cached 24h — this
++// keeps the page and the rating on the same daily cadence.
++export const revalidate = 86400;
++
+ export default async function Page() {
+   // Live Google rating (cached 24h server-side; falls back to the last
+   // VERIFIED value — never an aspirational number). Kills the hardcoded 4.8★.
+diff --git a/components/home/HomePage.tsx b/components/home/HomePage.tsx
+index 619d691..4dad3b1 100644
+--- a/components/home/HomePage.tsx
++++ b/components/home/HomePage.tsx
+@@ -24,7 +24,7 @@ import {
+ /** Live Google rating passed from the server (lib/rating.ts). The shape is
+  *  inlined (not imported) because lib/rating.ts is server-only. */
+ type RatingProp = { value: number; count: number; live: boolean };
+-const RATING_FALLBACK: RatingProp = { value: 4.6, count: 80, live: false }; // last VERIFIED value — never round up
++const RATING_FALLBACK: RatingProp = { value: 4.7, count: 96, live: false }; // last VERIFIED value (18 Jul 2026) — never round up
+ 
+ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { posts?: BlogPost[]; rating?: RatingProp }) {
+   const p = usePalette();
+diff --git a/components/pages/BlogPage.tsx b/components/pages/BlogPage.tsx
+index a07bc7f..49648e3 100644
+--- a/components/pages/BlogPage.tsx
++++ b/components/pages/BlogPage.tsx
+@@ -1,26 +1,234 @@
+ "use client";
++/**
++ * Market Insights — the full, navigable archive (985+ posts and growing).
++ *
++ * Reader hooks, in order of appearance:
++ *   1. Featured strip — the newest story big, the next two beside it.
++ *   2. Search — find any company instantly.
++ *   3. Category pills — the announcement types (Order Wins, AGM, Dividend…).
++ *   4. Month archive — jump to any month since the feed began.
++ *   5. Load more — 24 at a time with a "Showing X of Y" progress line.
++ *
++ * All filtering happens server-side in /api/blog (lib/blog.ts caches the
++ * archive 10 min). The SSR payload carries the real first page + facets.
++ */
++import { useEffect, useRef, useState } from "react";
++import { Search, X, ArrowRight } from "lucide-react";
++import { usePalette } from "@/lib/palette";
+ import PageHero from "@/components/inner/PageHero";
+ import type { BlogPost } from "@/lib/blog-types";
+-import { useLivePosts } from "@/lib/use-live-posts";
+ import BlogCard from "@/components/BlogCard";
+ 
+-export default function BlogPage({ posts }: { posts: BlogPost[] }) {
+-  const livePosts = useLivePosts(posts, 18);
++export type BlogFacets = {
++  total: number;
++  archiveTotal: number;
++  tags: { tag: string; count: number }[];
++  months: { month: string; label: string; count: number }[];
++};
++
++const PAGE = 24;
++
++export default function BlogPage({ posts: initialPosts, facets }: { posts: BlogPost[]; facets: BlogFacets }) {
++  const p = usePalette();
++  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
++  const [total, setTotal] = useState(facets.total);
++  const [q, setQ] = useState("");
++  const [tag, setTag] = useState("");
++  const [month, setMonth] = useState("");
++  const [busy, setBusy] = useState(false);
++  const [loadingMore, setLoadingMore] = useState(false);
++  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const first = useRef(true);
++  const filtered = Boolean(q || tag || month);
++
++  const buildUrl = (offset: number) => {
++    const u = new URLSearchParams({ limit: String(PAGE) });
++    if (offset) u.set("offset", String(offset));
++    if (q.trim()) u.set("q", q.trim());
++    if (tag) u.set("tag", tag);
++    if (month) u.set("month", month);
++    return `/api/blog?${u}`;
++  };
++
++  // Re-query when any filter changes (debounced for typing). The SSR payload
++  // already IS the unfiltered first page, so skip the initial fetch.
++  useEffect(() => {
++    if (first.current) { first.current = false; return; }
++    if (debounce.current) clearTimeout(debounce.current);
++    debounce.current = setTimeout(async () => {
++      setBusy(true);
++      try {
++        const res = await fetch(buildUrl(0));
++        if (res.ok) {
++          const d = await res.json();
++          setPosts(d.posts ?? []);
++          setTotal(d.total ?? 0);
++        }
++      } catch { /* keep whatever is on screen */ }
++      setBusy(false);
++    }, q ? 300 : 0);
++    return () => { if (debounce.current) clearTimeout(debounce.current); };
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [q, tag, month]);
++
++  const loadMore = async () => {
++    setLoadingMore(true);
++    try {
++      const res = await fetch(buildUrl(posts.length));
++      if (res.ok) {
++        const d = await res.json();
++        setPosts((cur) => [...cur, ...(d.posts ?? [])]);
++        setTotal(d.total ?? total);
++      }
++    } catch { /* button stays; user can retry */ }
++    setLoadingMore(false);
++  };
++
++  const clear = () => { setQ(""); setTag(""); setMonth(""); };
++
++  const featured = !filtered ? posts.slice(0, 3) : [];
++  const gridPosts = !filtered ? posts.slice(3) : posts;
++
++  const pill = (active: boolean): React.CSSProperties => ({
++    border: `1.5px solid ${active ? p.accent : p.hairStrong}`,
++    background: active ? p.accentSoft : "transparent",
++    color: active ? p.accent : p.inkSoft,
++    fontSize: 13, fontWeight: 600, fontFamily: "inherit",
++    padding: "7px 14px", borderRadius: 100, cursor: "pointer", whiteSpace: "nowrap",
++  });
++
+   return (
+     <>
+       <PageHero
+         breadcrumb="Home › Market Insights"
+         title="Market insights & corporate updates"
+-        subtitle="AI-curated company news and market commentary — the intelligence behind your Portfolio Pulse."
++        subtitle={`${facets.archiveTotal.toLocaleString("en-IN")} AI-curated company updates — every announcement that moves your holdings, since day one.`}
+         size={42}
+       />
+-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "70px clamp(16px, 4vw, 32px) 90px" }}>
+-        <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
+-          {livePosts.map((post) => (
+-            <BlogCard key={post.id} post={post} />
+-          ))}
++
++      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "54px clamp(16px, 4vw, 32px) 90px" }}>
++
++        {/* ── 1. Featured: newest story leads ── */}
++        {featured.length === 3 && (
++          <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: 22, marginBottom: 44 }}>
++            <FeatureCard post={featured[0]} big />
++            <div style={{ display: "grid", gap: 22 }}>
++              <FeatureCard post={featured[1]} />
++              <FeatureCard post={featured[2]} />
++            </div>
++          </div>
++        )}
++
++        {/* ── 2–4. Controls: search, month archive, categories ── */}
++        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginBottom: 14 }}>
++          <div style={{ position: "relative", flex: "1 1 260px", maxWidth: 420 }}>
++            <Search size={16} color={p.inkSoft} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }} />
++            <input
++              value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a company… e.g. Tata, HFCL"
++              aria-label="Search insights"
++              style={{ width: "100%", padding: "12px 38px 12px 40px", borderRadius: 100, border: `1.5px solid ${p.hairStrong}`, background: p.cardBg, color: p.ink, fontSize: 14, fontFamily: "inherit", outline: "none" }}
++            />
++            {q && (
++              <button onClick={() => setQ("")} aria-label="Clear search"
++                style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", border: "none", background: "transparent", color: p.inkSoft, cursor: "pointer", display: "flex", padding: 4 }}>
++                <X size={15} />
++              </button>
++            )}
++          </div>
++
++          {facets.months.length > 0 && (
++            <select value={month} onChange={(e) => setMonth(e.target.value)} aria-label="Browse by month"
++              style={{ padding: "11px 14px", borderRadius: 100, border: `1.5px solid ${month ? p.accent : p.hairStrong}`, background: p.cardBg, color: month ? p.accent : p.inkSoft, fontSize: 13.5, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}>
++              <option value="">All months</option>
++              {facets.months.map((m) => (
++                <option key={m.month} value={m.month}>{m.label} ({m.count})</option>
++              ))}
++            </select>
++          )}
++        </div>
++
++        {facets.tags.length > 0 && (
++          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 26 }}>
++            <button style={pill(!tag)} onClick={() => setTag("")}>All</button>
++            {facets.tags.map((t) => (
++              <button key={t.tag} style={pill(tag === t.tag)} onClick={() => setTag(tag === t.tag ? "" : t.tag)}>
++                {t.tag} <span style={{ opacity: 0.65, fontWeight: 500 }}>{t.count}</span>
++              </button>
++            ))}
++          </div>
++        )}
++
++        {/* result line */}
++        <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 20, fontSize: 13.5, color: p.inkSoft }}>
++          <span>
++            Showing <b style={{ color: p.ink }}>{posts.length.toLocaleString("en-IN")}</b> of{" "}
++            <b style={{ color: p.ink }}>{total.toLocaleString("en-IN")}</b>{filtered ? " matching" : ""} updates
++          </span>
++          {filtered && (
++            <button onClick={clear} style={{ border: "none", background: "transparent", color: p.accent, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", padding: 0 }}>
++              Clear filters ×
++            </button>
++          )}
++        </div>
++
++        {/* ── grid ── */}
++        <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22, opacity: busy ? 0.55 : 1, transition: "opacity .2s" }}>
++          {gridPosts.map((post) => <BlogCard key={post.id} post={post} />)}
+         </div>
++
++        {/* empty state */}
++        {!busy && posts.length === 0 && (
++          <div style={{ textAlign: "center", padding: "70px 20px", color: p.inkSoft }}>
++            <div className="sg" style={{ fontSize: 22, fontWeight: 700, color: p.ink, marginBottom: 8 }}>No updates match that</div>
++            <p style={{ fontSize: 14.5, marginBottom: 18 }}>Try a different company name, or browse everything again.</p>
++            <button onClick={clear} style={{ border: "none", background: p.accent, color: "#fff", borderRadius: 100, padding: "11px 22px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
++              Show all updates
++            </button>
++          </div>
++        )}
++
++        {/* ── 5. load more ── */}
++        {posts.length < total && (
++          <div style={{ textAlign: "center", marginTop: 40 }}>
++            <button onClick={loadMore} disabled={loadingMore}
++              style={{ border: `1.5px solid ${p.accent}`, background: "transparent", color: p.accent, borderRadius: 100, padding: "13px 30px", fontSize: 14.5, fontWeight: 700, cursor: loadingMore ? "wait" : "pointer", fontFamily: "inherit", opacity: loadingMore ? 0.6 : 1 }}>
++              {loadingMore ? "Loading…" : `Load ${Math.min(PAGE, total - posts.length)} more`}
++            </button>
++            <div style={{ fontSize: 12.5, color: p.inkSoft, marginTop: 10 }}>
++              {(total - posts.length).toLocaleString("en-IN")} more in the archive
++            </div>
++          </div>
++        )}
+       </section>
+     </>
+   );
+ }
++
++/** Featured cards — the newest three get the top of the page. */
++function FeatureCard({ post, big }: { post: BlogPost; big?: boolean }) {
++  const p = usePalette();
++  return (
++    <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
++      style={{ display: "flex", flexDirection: big ? "column" : "row", textDecoration: "none", background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 20, overflow: "hidden", boxShadow: `0 14px 40px ${p.cardShadow}`, minHeight: big ? 380 : 0 }}>
++      <div style={{ background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden", flexShrink: 0, ...(big ? { height: 240 } : { width: "min(130px, 38%)" }) }}>
++        {post.thumbnail && (
++          // eslint-disable-next-line @next/next/no-img-element
++          <img src={post.thumbnail} alt={post.heading} loading="lazy"
++            onError={(e) => { e.currentTarget.style.display = "none"; }}
++            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", position: "absolute", inset: 0 }} />
++        )}
++        <span style={{ position: "absolute", top: 12, left: 12, fontSize: 11, fontWeight: 800, letterSpacing: ".4px", background: "#FAB804", color: "#001D47", padding: "4px 10px", borderRadius: 100 }}>
++          {big ? "LATEST" : post.tag.toUpperCase()}
++        </span>
++      </div>
++      <div style={{ padding: big ? "22px 26px 24px" : "16px 18px", display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
++        <div style={{ fontSize: 12.5, color: p.inkSoft, marginBottom: 6 }}>{post.tag} · {post.date}</div>
++        <h3 className="sg" style={{ fontSize: big ? 26 : 16.5, fontWeight: 700, color: p.ink, lineHeight: 1.25, marginBottom: 6 }}>{post.heading}</h3>
++        {big && <p style={{ fontSize: 14.5, color: p.inkSoft, lineHeight: 1.6 }}>{post.summary}</p>}
++        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: "auto", paddingTop: 8, color: p.accent, fontWeight: 600, fontSize: 13.5 }}>
++          Read more <ArrowRight size={14} strokeWidth={2.2} />
++        </span>
++      </div>
++    </a>
++  );
++}
+diff --git a/lib/blog.ts b/lib/blog.ts
+index cfb8092..45a6f70 100644
+--- a/lib/blog.ts
++++ b/lib/blog.ts
+@@ -5,6 +5,9 @@ import type { BlogPost } from "./blog-types";
+ const BASE = process.env.BLOG_API_URL;   // e.g. https://api.vishwasfincap.com/get_blogs
+ const AUTH = process.env.BLOG_API_AUTH;  // e.g. "Basic ...."
+ 
++// The feed archive starts Feb 2026; a wide window future-proofs the fetch.
++const ARCHIVE_FROM = "2018-01-01";
++
+ const SEED: BlogPost[] = [
+   { id: "s1", tag: "Earnings", date: "Jun 2026", heading: "Q1 results season: what to watch in your holdings", summary: "The companies reporting this fortnight, the numbers that matter, and what each could mean for your portfolio." },
+   { id: "s2", tag: "Dividend", date: "Jun 2026", heading: "Dividend declarations you shouldn't miss", summary: "A round-up of interim and final dividends announced this week across large- and mid-caps." },
+@@ -19,41 +22,162 @@ export function getSeedPosts(limit = 6): BlogPost[] {
+   return SEED.slice(0, limit);
+ }
+ 
+-function last30Days(): string {
+-  const to = new Date();
+-  const from = new Date();
+-  from.setDate(from.getDate() - 30);
+-  const fmt = (d: Date) => d.toISOString().slice(0, 10);
+-  return `from_date=${fmt(from)}&to_date=${fmt(to)}`;
++/* The upstream `summary` is really the ANNOUNCEMENT TYPE ("AGM", "Acquisition",
++ * "Award of Order / Receipt of Order"…). Clean it into a short display tag —
++ * these become the category filters on /blog. */
++function deriveTag(raw: string): string {
++  const s = raw.trim().toLowerCase();
++  if (!s) return "Update";
++  if (s.includes("award of order") || s.includes("receipt of order")) return "Order Wins";
++  if (s.includes("agm")) return "AGM";
++  if (s.includes("egm")) return "EGM";
++  if (s.includes("acquisition")) return "Acquisition";
++  if (s.includes("open offer")) return "Open Offer";
++  if (s.includes("dividend")) return "Dividend";
++  if (s.includes("result")) return "Results";
++  if (s.includes("buyback") || s.includes("buy back")) return "Buyback";
++  if (s.includes("bonus")) return "Bonus";
++  if (s.includes("split")) return "Stock Split";
++  if (s.includes("merger") || s.includes("amalgamation")) return "Merger";
++  if (s.includes("rights issue")) return "Rights Issue";
++  if (s.includes("preferential")) return "Preferential Issue";
++  if (s.includes("board meeting")) return "Board Meeting";
++  const t = raw.trim().replace(/\s+/g, " ");
++  return t.length > 24 ? t.slice(0, 22) + "…" : t;
+ }
+ 
+-/** Live fetch (server-side only). Cached 10 min, 12s timeout, seed fallback. Never throws. */
+-export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
+-  if (!BASE || !AUTH) return SEED.slice(0, limit);
++const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
++
++/** "2026-07-13" → "13 Jul 2026" */
++function displayDate(iso: string): string {
++  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
++  if (!m) return iso;
++  return `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}`;
++}
++
++/** "2026-07" → "Jul 2026" */
++function monthLabel(key: string): string {
++  const m = key.match(/^(\d{4})-(\d{2})/);
++  if (!m) return key;
++  return `${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}`;
++}
++
++type RawBlog = Record<string, unknown>;
++type ArchivePost = BlogPost & { month: string; iso: string };
++
++/** The FULL archive (every post the legacy API has), newest first.
++ *  Cached 10 min via fetch revalidate; [] when unconfigured or down. */
++async function fetchArchive(): Promise<ArchivePost[]> {
++  if (!BASE || !AUTH) return [];
+   try {
+-    const url = BASE.includes("?") ? BASE : `${BASE}?${last30Days()}`;
++    const to = new Date().toISOString().slice(0, 10);
++    const url = BASE.includes("?") ? BASE : `${BASE}?from_date=${ARCHIVE_FROM}&to_date=${to}`;
+     const ctrl = new AbortController();
+-    const timer = setTimeout(() => ctrl.abort(), 12000);
++    const timer = setTimeout(() => ctrl.abort(), 15000);
+     const res = await fetch(url, {
+       headers: { Authorization: AUTH, "Content-Type": "application/json" },
+       signal: ctrl.signal,
+       next: { revalidate: 600 },
+     });
+     clearTimeout(timer);
+-    if (!res.ok) return SEED.slice(0, limit);
+-    const data = (await res.json()) as { blogs?: Record<string, unknown>[] };
++    if (!res.ok) return [];
++    const data = (await res.json()) as { blogs?: RawBlog[] };
+     const blogs = Array.isArray(data?.blogs) ? data.blogs : [];
+-    const mapped: BlogPost[] = blogs.slice(0, limit).map((b, i) => ({
+-      id: String(b.blog_id ?? i),
+-      tag: "Update",
+-      date: typeof b.postdate === "string" ? b.postdate.slice(0, 10) : "",
+-      heading: String(b.heading ?? "Market update"),
+-      summary: String(b.summary ?? ""),
+-      url: b.posturl ? String(b.posturl) : undefined,
+-      thumbnail: b.thumbnail ? String(b.thumbnail) : undefined,
+-    }));
+-    return mapped.length ? mapped : SEED.slice(0, limit);
++    return blogs
++      .map((b, i): ArchivePost => {
++        const iso = typeof b.postdate === "string" ? b.postdate.slice(0, 10) : "";
++        const summary = String(b.summary ?? "");
++        return {
++          id: String(b.blog_id ?? i),
++          tag: deriveTag(summary),
++          date: iso ? displayDate(iso) : "",
++          month: iso.slice(0, 7),
++          iso,
++          heading: String(b.heading ?? "Market update"),
++          summary,
++          url: b.posturl ? String(b.posturl) : undefined,
++          thumbnail: b.thumbnail ? String(b.thumbnail) : undefined,
++        };
++      })
++      .filter((p) => p.heading)
++      .sort((a, b) => b.iso.localeCompare(a.iso));
+   } catch {
+-    return SEED.slice(0, limit);
++    return [];
+   }
+ }
++
++export interface BlogIndex {
++  posts: BlogPost[];
++  /** posts matching the current filter */
++  total: number;
++  /** posts in the whole archive */
++  archiveTotal: number;
++  tags: { tag: string; count: number }[];
++  months: { month: string; label: string; count: number }[];
++}
++
++export interface BlogQuery {
++  limit?: number;
++  offset?: number;
++  /** free-text match on company/heading */
++  q?: string;
++  /** exact display tag, e.g. "Order Wins" */
++  tag?: string;
++  /** "2026-07" */
++  month?: string;
++}
++
++/** One entry point for /blog and /api/blog: full archive → facets → filter → page. */
++export async function getBlogIndex(query: BlogQuery = {}): Promise<BlogIndex> {
++  const limit = Math.min(Math.max(query.limit ?? 24, 1), 48);
++  const offset = Math.max(query.offset ?? 0, 0);
++  const all = await fetchArchive();
++
++  if (!all.length) {
++    // Unconfigured/down: serve the seed so the page never looks broken.
++    return {
++      posts: SEED.slice(offset, offset + limit),
++      total: SEED.length,
++      archiveTotal: SEED.length,
++      tags: [],
++      months: [],
++    };
++  }
++
++  // Facets always describe the WHOLE archive so the controls never vanish
++  // while a filter is active.
++  const tagCounts = new Map<string, number>();
++  const monthCounts = new Map<string, number>();
++  for (const p of all) {
++    tagCounts.set(p.tag, (tagCounts.get(p.tag) ?? 0) + 1);
++    if (p.month) monthCounts.set(p.month, (monthCounts.get(p.month) ?? 0) + 1);
++  }
++  const tags = [...tagCounts.entries()]
++    .sort((a, b) => b[1] - a[1])
++    .slice(0, 8)
++    .map(([tag, count]) => ({ tag, count }));
++  const months = [...monthCounts.entries()]
++    .sort((a, b) => b[0].localeCompare(a[0]))
++    .map(([month, count]) => ({ month, label: monthLabel(month), count }));
++
++  const q = (query.q ?? "").trim().toLowerCase();
++  const filtered = all.filter((p) =>
++    (!q || p.heading.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)) &&
++    (!query.tag || p.tag === query.tag) &&
++    (!query.month || p.month === query.month),
++  );
++
++  return {
++    posts: filtered.slice(offset, offset + limit).map(({ iso: _i, month: _m, ...post }) => post),
++    total: filtered.length,
++    archiveTotal: all.length,
++    tags,
++    months,
++  };
++}
++
++/** Newest N posts (homepage strip). Seed fallback keeps first paint instant. */
++export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
++  const idx = await getBlogIndex({ limit });
++  return idx.posts.length ? idx.posts : SEED.slice(0, limit);
++}
+diff --git a/lib/rating.ts b/lib/rating.ts
+index 5668f9b..bc2c6fd 100644
+--- a/lib/rating.ts
++++ b/lib/rating.ts
+@@ -45,10 +45,11 @@ export interface Rating {
+ }
+ 
+ /**
+- * Last verified truth — Google Business Profile, 14 July 2026.
++ * Last verified truth — Google Business Profile, 18 July 2026 (knowledge
++ * panel: 4.7★, 96 Google reviews).
+  * If you update this, VERIFY IT FIRST. Do not round up. Do not "improve" it.
+  */
+-export const RATING_SEED: Rating = { value: 4.6, count: 80, live: false };
++export const RATING_SEED: Rating = { value: 4.7, count: 96, live: false };
+ 
+ export const GOOGLE_REVIEWS_URL = "https://share.google/RsAgiINEmdAkU61Kf";
+ 
