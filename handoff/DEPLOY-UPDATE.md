@@ -110,6 +110,66 @@ npm run build
 
 ---
 
+## PART 2b — Blog (Market Insights): exact actions
+
+The blog is the biggest visible change, so here it is as a standalone checklist.
+
+### What's wrong today
+`https://www.vishwasfincap.com/blog` shows **6 placeholder posts**. Two separate causes, both need fixing:
+
+| Cause | Fix |
+|---|---|
+| Old code — the page only ever requested the **last 30 days**, capped at 24 posts | the code update (Part 2) |
+| `BLOG_API_URL` / `BLOG_API_AUTH` not set, so it falls back to placeholders | the env vars (Part 1) |
+
+Fixing only one of the two is not enough — you need both.
+
+### Steps
+
+1. **Set the two blog variables** in `.env.production` (alongside the rest from Part 1):
+   ```
+   BLOG_API_URL=https://api.vishwasfincap.com/get_blogs
+   BLOG_API_AUTH=<Basic ... — ask Vibhanshu, this one is a credential>
+   ```
+
+2. **Apply the code update** — 4 of the 7 changed files are the blog:
+   ```
+   lib/blog.ts                    ← fetches the whole archive, filters, builds categories
+   components/pages/BlogPage.tsx  ← the new page UI
+   app/blog/page.tsx              ← server-renders the first page + filter options
+   app/api/blog/route.ts          ← accepts q / tag / month / offset
+   ```
+
+3. **Rebuild and restart:**
+   ```bash
+   npm run build
+   # then restart the Node process / app pool
+   ```
+
+4. **Verify — all three should pass:**
+   ```bash
+   # a) the feed reaches the real archive (expect a 4-digit archiveTotal)
+   curl -s "https://www.vishwasfincap.com/api/blog?limit=1"
+   #    ✅ long hash ids + "archiveTotal": 1300-ish
+   #    ❌ ids "s1","s2" = BLOG_API_URL / BLOG_API_AUTH still missing
+
+   # b) filters work server-side
+   curl -s "https://www.vishwasfincap.com/api/blog?q=Tata&limit=1"
+   #    ✅ "total" is a small number and headings contain Tata
+
+   # c) the page has the new controls
+   curl -s https://www.vishwasfincap.com/blog | grep -c "Search a company"
+   #    ✅ 1    ❌ 0 = old build still being served (check the cache, Part 4)
+   ```
+
+5. **Open the page in a browser** and confirm: a large featured story at the top, a search box, category pills with counts (Order Wins, AGM, Dividend…), a month dropdown, and a "Load 24 more" button at the bottom.
+
+### Publishing new posts — nothing to do
+
+New posts are picked up **automatically**. The site reads the same `get_blogs` API and caches for 10 minutes, so anything published appears on the website within ~10 minutes with no deploy, no rebuild and no manual step. The archive, the category counts and the month list all update themselves.
+
+---
+
 ## PART 3 — Restart & verify
 
 Restart however this app is run on the server (`pm2 restart <name>`, IIS site restart, or the Windows service).
