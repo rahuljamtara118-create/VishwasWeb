@@ -1,0 +1,1070 @@
+diff --git a/app/about/page.tsx b/app/about/page.tsx
+index 944085b..c02f494 100644
+--- a/app/about/page.tsx
++++ b/app/about/page.tsx
+@@ -1,13 +1,19 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import AboutPage from "@/components/pages/AboutPage";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/about" },
+-  title: "Our Story",
++  title: "Our Story — Delhi Stock Broker since 1996",
+   description: "Vishwas Fincap — a boutique broker founded by Chartered Accountants in 1996. Our journey, group entities, core values and what sets us apart.",
+ };
+ 
+ export default function Page() {
+-  return <SiteShell><AboutPage /></SiteShell>;
++  return (
++    <>
++      <JsonLd data={breadcrumbLd("Our Story", "/about")} />
++      <SiteShell><AboutPage /></SiteShell>
++    </>
++  );
+ }
+diff --git a/app/blog/[slug]/page.tsx b/app/blog/[slug]/page.tsx
+new file mode 100644
+index 0000000..b87b258
+--- /dev/null
++++ b/app/blog/[slug]/page.tsx
+@@ -0,0 +1,121 @@
++import type { Metadata } from "next";
++import { notFound, permanentRedirect } from "next/navigation";
++import SiteShell from "@/components/SiteShell";
++import BlogPostPage, { type BlogPostView } from "@/components/pages/BlogPostPage";
++import { findPostBySlug, fetchArticle, getRelatedPosts, clip } from "@/lib/blog";
++
++const SITE = "https://www.vishwasfincap.com";
++
++// Render each article the first time it's visited, then serve it from cache
++// (ISR). An empty array is what turns on-demand caching on (Next 16 docs:
++// generate-static-params → "All paths at runtime").
++export async function generateStaticParams() {
++  return [];
++}
++// Articles never change once published; the archive lookup is cached 10 min.
++export const revalidate = 86400;
++// A cold archive fetch takes ~8-10s.
++export const maxDuration = 30;
++
++type Props = { params: Promise<{ slug: string }> };
++
++const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
++const label = (iso?: string) => {
++  const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
++  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : undefined;
++};
++
++async function load(slug: string) {
++  const post = await findPostBySlug(slug);
++  if (!post) return null;
++  const article = await fetchArticle(post.url);
++  return { post, article };
++}
++
++export async function generateMetadata({ params }: Props): Promise<Metadata> {
++  const { slug } = await params;
++  const data = await load(slug);
++  if (!data) return { title: "Market Insights", robots: { index: false } };
++  const { post, article } = data;
++  const title = article?.title || `${post.heading}: ${post.summary}`;
++  const description = clip(article?.lead || `${post.heading} has filed a ${post.summary} announcement. A plain-English summary from Vishwas Fincap.`);
++  const image = article?.hero || post.thumbnail;
++  const path = `/blog/${post.slug}`;
++  return {
++    // Absolute: article headlines are long; the "· Vishwas Fincap" suffix would push them past ~60 chars.
++    title: { absolute: title },
++    description,
++    alternates: { canonical: path },
++    openGraph: {
++      type: "article",
++      url: path,
++      title,
++      description,
++      siteName: "Vishwas Fincap",
++      publishedTime: post.iso || undefined,
++      section: post.tag,
++      images: image ? [{ url: image, alt: title }] : undefined,
++    },
++    twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
++  };
++}
++
++export default async function Page({ params }: Props) {
++  const { slug } = await params;
++  const data = await load(slug);
++  if (!data) notFound();
++  const { post, article } = data;
++  // One URL per article: a slug with the right id but stale wording redirects.
++  if (slug !== post.slug) permanentRedirect(`/blog/${post.slug}`);
++
++  const related = await getRelatedPosts(post, 3);
++  const canonicalUrl = `${SITE}/blog/${post.slug}`;
++  const title = article?.title || `${post.heading}: ${post.summary}`;
++  const image = article?.hero || post.thumbnail;
++
++  const view: BlogPostView = {
++    company: post.heading,
++    tag: post.tag,
++    publishedIso: post.iso,
++    publishedLabel: label(post.iso) ?? post.date,
++    announcedLabel: label(article?.announcedIso),
++    canonicalUrl,
++    sourceUrl: post.url,
++    thumbnail: post.thumbnail,
++    feedSummary: post.summary,
++  };
++
++  const jsonLd = [
++    {
++      "@context": "https://schema.org",
++      "@type": "NewsArticle",
++      headline: title.slice(0, 110),
++      description: clip(article?.lead || post.summary, 200),
++      image: image ? [image] : undefined,
++      datePublished: post.iso || undefined,
++      dateModified: post.iso || undefined,
++      articleSection: post.tag,
++      about: { "@type": "Organization", name: post.heading },
++      author: { "@type": "Organization", name: "Vishwas Fincap Research Desk", url: `${SITE}/about` },
++      publisher: { "@type": "Organization", name: "Vishwas Fincap Services Pvt. Ltd.", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/assets/vishwas-logo.png` } },
++      mainEntityOfPage: canonicalUrl,
++      isAccessibleForFree: true,
++    },
++    {
++      "@context": "https://schema.org",
++      "@type": "BreadcrumbList",
++      itemListElement: [
++        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
++        { "@type": "ListItem", position: 2, name: "Market Insights", item: `${SITE}/blog` },
++        { "@type": "ListItem", position: 3, name: post.heading, item: canonicalUrl },
++      ],
++    },
++  ];
++
++  return (
++    <SiteShell>
++      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
++      <BlogPostPage view={view} article={article} related={related} />
++    </SiteShell>
++  );
++}
+diff --git a/app/blog/page.tsx b/app/blog/page.tsx
+index 71cf28e..7e2b154 100644
+--- a/app/blog/page.tsx
++++ b/app/blog/page.tsx
+@@ -1,12 +1,13 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import BlogPage from "@/components/pages/BlogPage";
+ import { getBlogIndex } from "@/lib/blog";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/blog" },
+-  title: "Market Insights",
+-  description: "The full archive of AI-curated corporate updates from Vishwas Fincap — searchable by company, category and month. The intelligence behind your Portfolio Pulse.",
++  title: "Stock Market Updates & BSE Announcements",
++  description: "Plain-English summaries of BSE corporate announcements — dividends, AGMs, results, order wins and acquisitions. Search any company by name or month.",
+ };
+ 
+ // Archive fetch is cached 10 min (lib/blog.ts); re-render on that cadence.
+@@ -19,11 +20,14 @@ export default async function Page() {
+   // live archive, not seeds. Filters/pagination continue via /api/blog.
+   const index = await getBlogIndex({ limit: 27 }); // 3 featured + 24 grid
+   return (
+-    <SiteShell>
++    <>
++      <JsonLd data={breadcrumbLd("Market Insights", "/blog")} />
++      <SiteShell>
+       <BlogPage
+         posts={index.posts}
+         facets={{ total: index.total, archiveTotal: index.archiveTotal, tags: index.tags, months: index.months }}
+       />
+     </SiteShell>
++    </>
+   );
+ }
+diff --git a/app/broking/page.tsx b/app/broking/page.tsx
+index ec5fc53..138db93 100644
+--- a/app/broking/page.tsx
++++ b/app/broking/page.tsx
+@@ -1,13 +1,19 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import BrokingPage from "@/components/pages/BrokingPage";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/broking" },
+-  title: "Broking — Share Market Services",
+-  description: "Equity, derivatives, demat and commodity trading with Vishwas Fincap. Secure platforms, AI Portfolio Pulse, phone execution and transparent pricing.",
++  title: "Stock Broking & Demat Account in Delhi",
++  description: "Open a demat & trading account with a SEBI-registered stock broker in Delhi since 1996. Equity, F&O and commodities with a dedicated account manager.",
+ };
+ 
+ export default function Page() {
+-  return <SiteShell><BrokingPage /></SiteShell>;
++  return (
++    <>
++      <JsonLd data={breadcrumbLd("Stock Broking", "/broking")} />
++      <SiteShell><BrokingPage /></SiteShell>
++    </>
++  );
+ }
+diff --git a/app/contact/page.tsx b/app/contact/page.tsx
+index 4120440..9630d9c 100644
+--- a/app/contact/page.tsx
++++ b/app/contact/page.tsx
+@@ -1,13 +1,19 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import ContactPage from "@/components/pages/ContactPage";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/contact" },
+-  title: "Contact Us",
+-  description: "Reach Vishwas Fincap directly — head office, branch network across Delhi NCR, inquiry form and grievance escalation matrix.",
++  title: "Contact Us — Nangal Raya, New Delhi",
++  description: "Visit or call Vishwas Fincap at WZ-310, Nangal Raya, Delhi Cantt, New Delhi. Head office, Delhi NCR branches, enquiry form and grievance escalation.",
+ };
+ 
+ export default function Page() {
+-  return <SiteShell><ContactPage /></SiteShell>;
++  return (
++    <>
++      <JsonLd data={breadcrumbLd("Contact Us", "/contact")} />
++      <SiteShell><ContactPage /></SiteShell>
++    </>
++  );
+ }
+diff --git a/app/insurance/page.tsx b/app/insurance/page.tsx
+index 0f2f321..89b6007 100644
+--- a/app/insurance/page.tsx
++++ b/app/insurance/page.tsx
+@@ -1,13 +1,19 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import InsurancePage from "@/components/pages/InsurancePage";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/insurance" },
+-  title: "Insurance",
+-  description: "Life, health, vehicle and term cover from Vishwas Fincap — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice.",
++  title: "Life & Health Insurance Advisor in Delhi",
++  description: "Life, health, term and motor insurance from an IRDAI-registered advisor in Delhi — needs-first advice and help at claim time.",
+ };
+ 
+ export default function Page() {
+-  return <SiteShell><InsurancePage /></SiteShell>;
++  return (
++    <>
++      <JsonLd data={breadcrumbLd("Insurance", "/insurance")} />
++      <SiteShell><InsurancePage /></SiteShell>
++    </>
++  );
+ }
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 3a74b67..1ca03c8 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -3,7 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
+ import "./globals.css";
+ import { Providers } from "./providers";
+ import Analytics from "@/components/Analytics";
+-import { getRating } from "@/lib/rating";
++import { JsonLd, orgLd } from "@/lib/seo";
+ 
+ const grotesk = Space_Grotesk({
+   subsets: ["latin"],
+@@ -24,11 +24,11 @@ export const metadata: Metadata = {
+   metadataBase: new URL(SITE),
+   alternates: { canonical: "/" },
+   title: {
+-    default: "Vishwas Fincap — The trust of a local broker. The tools of a modern one.",
++    default: "Stock Broker in Delhi since 1996 | Vishwas Fincap",
+     template: "%s · Vishwas Fincap",
+   },
+   description:
+-    "SEBI-registered stock broking & wealth management since 1996. Stocks, mutual funds, insurance and taxes in one place — backed by AI updates and a dedicated account manager.",
++    "SEBI-registered stock broker in New Delhi since 1996. Demat & trading accounts, mutual funds, insurance and CA tax filing, with a dedicated account manager.",
+   keywords: [
+     "Vishwas Fincap", "stock broker India", "demat account", "SIP", "mutual funds",
+     "insurance", "tax filing", "wealth management", "SEBI registered broker",
+@@ -49,33 +49,11 @@ export const metadata: Metadata = {
+   robots: { index: true, follow: true },
+ };
+ 
+-// The aggregateRating comes from lib/rating.ts (live, seeded with the last
+-// VERIFIED value) — structured data telling Google a wrong number is the worst
+-// place to hardcode one.
+-const orgJsonLd = (rating: { value: number; count: number }) => ({
+-  "@context": "https://schema.org",
+-  "@type": "FinancialService",
+-  name: "Vishwas Fincap Services Pvt. Ltd.",
+-  url: SITE,
+-  foundingDate: "1996",
+-  email: "info@vishwasfincap.com",
+-  telephone: "+91-11-47115555",
+-  address: {
+-    "@type": "PostalAddress",
+-    streetAddress: "WZ-310, Nangal Raya, Delhi Cantt",
+-    addressLocality: "New Delhi",
+-    postalCode: "110046",
+-    addressCountry: "IN",
+-  },
+-  aggregateRating: { "@type": "AggregateRating", ratingValue: String(rating.value), ratingCount: String(rating.count), bestRating: "5" },
+-});
+-
+-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+-  const rating = await getRating();
++export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return (
+     <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable}`}>
+       <body>
+-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd(rating)) }} />
++        <JsonLd data={orgLd()} />
+         <Providers>{children}</Providers>
+         <Analytics />
+       </body>
+diff --git a/app/page.tsx b/app/page.tsx
+index 105c016..148885b 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -2,6 +2,8 @@ import SiteShell from "@/components/SiteShell";
+ import HomePage from "@/components/home/HomePage";
+ import { getSeedPosts } from "@/lib/blog";
+ import { getRating } from "@/lib/rating";
++import { JsonLd, faqLd } from "@/lib/seo";
++import { FAQS } from "@/lib/content";
+ 
+ // Re-render daily: the Google rating (lib/rating.ts) is cached 24h — this
+ // keeps the page and the rating on the same daily cadence.
+@@ -13,8 +15,11 @@ export default async function Page() {
+   const rating = await getRating();
+   // Instant seed for first paint; live posts swap in client-side via /api/blog.
+   return (
+-    <SiteShell>
+-      <HomePage posts={getSeedPosts(6)} rating={rating} />
+-    </SiteShell>
++    <>
++      <JsonLd data={faqLd(FAQS)} />
++      <SiteShell>
++        <HomePage posts={getSeedPosts(6)} rating={rating} />
++      </SiteShell>
++    </>
+   );
+ }
+diff --git a/app/sitemap.ts b/app/sitemap.ts
+index 69d47ae..33a2eae 100644
+--- a/app/sitemap.ts
++++ b/app/sitemap.ts
+@@ -1,17 +1,33 @@
+ import type { MetadataRoute } from "next";
++import { getArchivePosts } from "@/lib/blog";
+ 
+ const SITE = "https://www.vishwasfincap.com";
+ 
+-export default function sitemap(): MetadataRoute.Sitemap {
++// Rebuilt hourly so new Market Insights articles are discoverable quickly.
++export const revalidate = 3600;
++
++export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+   const routes = [
+     "", "/about", "/broking", "/insurance", "/tax", "/contact", "/blog", "/downloads", "/fund-transfer", "/privacy", "/terms",
+     // statutory pages (migration Task 2) — indexable and findable
+     "/kmp-compliance-officer", "/authorized-persons", "/cyber-security-incident",
+     "/investor-charter", "/legal-regulatory", "/investor-awareness",
+   ];
+-  return routes.map((path) => ({
++  const pages: MetadataRoute.Sitemap = routes.map((path) => ({
+     url: `${SITE}${path}`,
+-    changeFrequency: path === "" ? "daily" : "monthly",
++    changeFrequency: path === "" || path === "/blog" ? "daily" : "monthly",
+     priority: path === "" ? 1 : 0.8,
+   }));
++
++  // Every Market Insights article, on our own domain. [] if the feed is down —
++  // the core pages are still served, so the sitemap never fails.
++  const posts = await getArchivePosts();
++  const articles: MetadataRoute.Sitemap = posts.map((p) => ({
++    url: `${SITE}/blog/${p.slug}`,
++    lastModified: p.iso || undefined,
++    changeFrequency: "yearly",
++    priority: 0.5,
++  }));
++
++  return [...pages, ...articles];
+ }
+diff --git a/app/tax/page.tsx b/app/tax/page.tsx
+index 8c15dab..e675094 100644
+--- a/app/tax/page.tsx
++++ b/app/tax/page.tsx
+@@ -1,13 +1,19 @@
+ import type { Metadata } from "next";
+ import SiteShell from "@/components/SiteShell";
++import { JsonLd, breadcrumbLd } from "@/lib/seo";
+ import TaxPage from "@/components/pages/TaxPage";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/tax" },
+-  title: "Tax & CA Advisory",
+-  description: "GST & tax filing, business registration, financial advisory and accounting from Vishwas Fincap's Chartered Accountants — joined up with your investments.",
++  title: "CA & Income Tax Filing Services in Delhi",
++  description: "ITR filing, GST returns, business registration and accounting by Chartered Accountants in Delhi — joined up with your investments and insurance.",
+ };
+ 
+ export default function Page() {
+-  return <SiteShell><TaxPage /></SiteShell>;
++  return (
++    <>
++      <JsonLd data={breadcrumbLd("Tax & CA Services", "/tax")} />
++      <SiteShell><TaxPage /></SiteShell>
++    </>
++  );
+ }
+diff --git a/components/BlogCard.tsx b/components/BlogCard.tsx
+index 374ec90..c02ecfe 100644
+--- a/components/BlogCard.tsx
++++ b/components/BlogCard.tsx
+@@ -1,13 +1,23 @@
+ "use client";
++import Link from "next/link";
+ import { ArrowRight } from "lucide-react";
+ import { usePalette } from "@/lib/palette";
+ import { cardHover } from "@/components/ui";
+-import type { BlogPost } from "@/lib/blog-types";
++import { postHref, type BlogPost } from "@/lib/blog-types";
++
++/** Internal article → same-tab Link; raw source / seed → plain anchor. */
++export function PostLink({ post, style, children }: { post: BlogPost; style?: React.CSSProperties; children: React.ReactNode }) {
++  const href = postHref(post);
++  if (href?.startsWith("/")) return <Link href={href} style={style}>{children}</Link>;
++  return (
++    <a href={href ?? "#"} {...(href ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={style}>{children}</a>
++  );
++}
+ 
+ export default function BlogCard({ post }: { post: BlogPost }) {
+   const p = usePalette();
+   return (
+-    <article {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
++    <article {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column", position: "relative" }}>
+       {/* thumbnail — gradient shows while loading or if the image is missing/broken */}
+       <div style={{ height: 170, background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden" }}>
+         {post.thumbnail && (
+@@ -22,12 +32,14 @@ export default function BlogCard({ post }: { post: BlogPost }) {
+           <span style={{ fontSize: 11.5, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "3px 9px", borderRadius: 7 }}>{post.tag}</span>
+           {post.date && <span style={{ fontSize: 12.5, color: p.inkSoft }}>{post.date}</span>}
+         </div>
+-        <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>{post.heading}</h3>
++        <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>
++          {/* the heading carries the link (crawlable anchor text = company name) */}
++          <PostLink post={post} style={{ color: "inherit", textDecoration: "none" }}>{post.heading}</PostLink>
++        </h3>
+         <p style={{ fontSize: 14, color: p.inkSoft, lineHeight: 1.6, flex: 1 }}>{post.summary}</p>
+-        <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+-          style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
++        <PostLink post={post} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
+           Read more <ArrowRight size={15} strokeWidth={2.2} />
+-        </a>
++        </PostLink>
+       </div>
+     </article>
+   );
+diff --git a/components/home/HomePage.tsx b/components/home/HomePage.tsx
+index 4dad3b1..5c6ef2e 100644
+--- a/components/home/HomePage.tsx
++++ b/components/home/HomePage.tsx
+@@ -58,11 +58,11 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
+           <div>
+             <div className="vf-hero-el vf-d1" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: p.chipBg, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "6px 15px 6px 7px", marginBottom: 22 }}>
+               <span style={{ background: p.accent2, color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 9px", borderRadius: 100 }}>SINCE 1996</span>
+-              <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>A local name your family knows — now AI-powered</span>
++              <h1 style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft, margin: 0, fontFamily: "inherit", letterSpacing: "normal" }}>Stock broker &amp; wealth advisor in Delhi — now AI-powered</h1>
+             </div>
+-            <h1 className="sg vf-hero-el vf-d2" style={{ fontSize: "clamp(32px, 8vw, 53px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
++            <p className="sg vf-hero-el vf-d2" style={{ fontSize: "clamp(32px, 8vw, 53px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
+               The trust of a local broker.<br /><span style={{ color: p.accent }}>The tools of a modern one.</span>
+-            </h1>
++            </p>
+             <p className="vf-hero-el vf-d3" style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
+               Stocks, mutual funds, equity, debt &amp; commodities — managed in one place by people who pick up the phone. Backed by AI that keeps you informed, and account managers with decades on the desk.
+             </p>
+diff --git a/components/pages/BlogPage.tsx b/components/pages/BlogPage.tsx
+index 49648e3..184fa82 100644
+--- a/components/pages/BlogPage.tsx
++++ b/components/pages/BlogPage.tsx
+@@ -17,7 +17,7 @@ import { Search, X, ArrowRight } from "lucide-react";
+ import { usePalette } from "@/lib/palette";
+ import PageHero from "@/components/inner/PageHero";
+ import type { BlogPost } from "@/lib/blog-types";
+-import BlogCard from "@/components/BlogCard";
++import BlogCard, { PostLink } from "@/components/BlogCard";
+ 
+ export type BlogFacets = {
+   total: number;
+@@ -208,7 +208,7 @@ export default function BlogPage({ posts: initialPosts, facets }: { posts: BlogP
+ function FeatureCard({ post, big }: { post: BlogPost; big?: boolean }) {
+   const p = usePalette();
+   return (
+-    <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
++    <PostLink post={post}
+       style={{ display: "flex", flexDirection: big ? "column" : "row", textDecoration: "none", background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 20, overflow: "hidden", boxShadow: `0 14px 40px ${p.cardShadow}`, minHeight: big ? 380 : 0 }}>
+       <div style={{ background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden", flexShrink: 0, ...(big ? { height: 240 } : { width: "min(130px, 38%)" }) }}>
+         {post.thumbnail && (
+@@ -229,6 +229,6 @@ function FeatureCard({ post, big }: { post: BlogPost; big?: boolean }) {
+           Read more <ArrowRight size={14} strokeWidth={2.2} />
+         </span>
+       </div>
+-    </a>
++    </PostLink>
+   );
+ }
+diff --git a/components/pages/BlogPostPage.tsx b/components/pages/BlogPostPage.tsx
+new file mode 100644
+index 0000000..11efc67
+--- /dev/null
++++ b/components/pages/BlogPostPage.tsx
+@@ -0,0 +1,157 @@
++"use client";
++/**
++ * One Market Insights article, on vishwasfincap.com (not the raw S3 page):
++ * site chrome, a real byline + dates, share buttons that share THIS url,
++ * a compliance disclaimer, an account CTA and related posts.
++ * The body arrives pre-parsed as plain text segments (lib/blog.ts fetchArticle),
++ * so it renders as React text — no raw HTML from the source is ever injected.
++ */
++import { useState } from "react";
++import Link from "next/link";
++import { ArrowRight, Link2, Check } from "lucide-react";
++import { usePalette } from "@/lib/palette";
++import type { BlogPost } from "@/lib/blog-types";
++import type { Article, Segment } from "@/lib/blog";
++import BlogCard from "@/components/BlogCard";
++import { ONBOARDING_URL, REG } from "@/lib/content";
++
++export type BlogPostView = {
++  company: string;
++  tag: string;
++  publishedLabel: string;
++  publishedIso: string;
++  announcedLabel?: string;
++  canonicalUrl: string;
++  sourceUrl?: string;
++  thumbnail?: string;
++  feedSummary: string;
++};
++
++export default function BlogPostPage({ view, article, related }: { view: BlogPostView; article: Article | null; related: BlogPost[] }) {
++  const p = usePalette();
++  const title = article?.title || `${view.company}: ${view.feedSummary}`;
++  const hero = article?.hero || view.thumbnail;
++  const minutes = article ? Math.max(1, Math.round(article.words / 220)) : 1;
++
++  return (
++    <article style={{ maxWidth: 820, margin: "0 auto", padding: "40px clamp(16px, 4vw, 32px) 80px" }}>
++      {/* breadcrumb — mirrors the BreadcrumbList JSON-LD */}
++      <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: p.inkSoft, marginBottom: 22, display: "flex", flexWrap: "wrap", gap: 6 }}>
++        <Link href="/" style={{ color: p.inkSoft, textDecoration: "none" }}>Home</Link><span aria-hidden>›</span>
++        <Link href="/blog" style={{ color: p.inkSoft, textDecoration: "none" }}>Market Insights</Link><span aria-hidden>›</span>
++        <span style={{ color: p.ink }}>{view.company}</span>
++      </nav>
++
++      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
++        <span style={{ fontSize: 12, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "4px 10px", borderRadius: 7 }}>{view.tag}</span>
++        <span style={{ fontSize: 13, color: p.inkSoft }}>{view.company}</span>
++      </div>
++
++      <h1 className="sg" style={{ fontSize: "clamp(28px, 6vw, 42px)", fontWeight: 700, letterSpacing: "-1.2px", lineHeight: 1.12, color: p.ink, marginBottom: 16 }}>{title}</h1>
++
++      {/* byline — named publisher + visible dates (what search & AI answers look for) */}
++      <div style={{ fontSize: 13.5, color: p.inkSoft, lineHeight: 1.6, marginBottom: 20 }}>
++        By <b style={{ color: p.ink, fontWeight: 600 }}>Vishwas Fincap Research Desk</b> · Published <time dateTime={view.publishedIso}>{view.publishedLabel}</time>
++        {view.announcedLabel && <> · Filing dated {view.announcedLabel}</>} · {minutes} min read
++      </div>
++
++      <ShareRow url={view.canonicalUrl} title={title} />
++
++      {hero && (
++        <div style={{ margin: "26px 0 30px", borderRadius: 18, overflow: "hidden", background: "linear-gradient(135deg,#00258E,#2E6BFF)", aspectRatio: "16 / 9" }}>
++          {/* eslint-disable-next-line @next/next/no-img-element */}
++          <img src={hero} alt={`${view.company} — ${title}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
++            onError={(e) => { e.currentTarget.style.display = "none"; }} />
++        </div>
++      )}
++
++      {/* body */}
++      <div style={{ fontSize: 17, lineHeight: 1.75, color: p.ink }}>
++        {article ? (
++          article.sections.map((s, i) => (
++            <section key={i} style={{ marginBottom: 26 }}>
++              {s.heading && <h2 className="sg" style={{ fontSize: 23, fontWeight: 700, color: p.ink, letterSpacing: "-.4px", margin: "8px 0 12px" }}>{s.heading}</h2>}
++              {s.blocks.some((b) => b.kind === "li") ? (
++                <ul style={{ paddingLeft: 22, display: "grid", gap: 8 }}>
++                  {s.blocks.map((b, j) => b.kind === "li" ? <li key={j}><Segs segs={b.segs} /></li> : <p key={j}><Segs segs={b.segs} /></p>)}
++                </ul>
++              ) : (
++                s.blocks.map((b, j) => <p key={j} style={{ marginBottom: 14 }}><Segs segs={b.segs} /></p>)
++              )}
++            </section>
++          ))
++        ) : (
++          <p style={{ marginBottom: 14 }}>
++            {view.company} has published a corporate announcement: <b>{view.feedSummary}</b>.
++            {view.sourceUrl && <> <a href={view.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: p.accent }}>Read the full summary</a>.</>}
++          </p>
++        )}
++      </div>
++
++      {/* disclaimer — informational content from a SEBI-registered intermediary */}
++      <aside style={{ marginTop: 10, padding: "16px 18px", borderRadius: 14, background: p.bandBg, border: `1px solid ${p.hair}`, fontSize: 12.5, lineHeight: 1.65, color: p.inkSoft }}>
++        <b style={{ color: p.ink }}>About this update.</b> This is an AI-assisted summary of a corporate announcement filed by {view.company} on the stock exchange. It is for information only and is not investment advice or a recommendation to buy, sell or hold any security. Please read the company&apos;s original filing before acting. Investments in securities are subject to market risks. Vishwas Fincap Services Pvt. Ltd. — SEBI Reg. No. {REG.sebi}.
++      </aside>
++
++      {/* CTA */}
++      <div style={{ marginTop: 30, padding: "28px clamp(20px, 4vw, 32px)", borderRadius: 20, background: p.ctaBg, color: "#fff" }}>
++        <div className="sg" style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.25, marginBottom: 8 }}>Hold {view.company}? Get updates like this automatically.</div>
++        <p style={{ fontSize: 15, color: "rgba(255,255,255,.78)", lineHeight: 1.6, marginBottom: 18 }}>
++          Vishwas account holders get a plain-English brief whenever a company they own files a dividend, result, AGM notice or order win — plus a dedicated account manager to call.
++        </p>
++        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
++          <a href={ONBOARDING_URL} target="_blank" rel="noopener noreferrer" style={{ background: "#FAB804", color: "#001D47", fontWeight: 700, fontSize: 14.5, padding: "12px 22px", borderRadius: 100, textDecoration: "none" }}>Open a free account</a>
++          <Link href="/blog" style={{ border: "1.5px solid rgba(255,255,255,.4)", color: "#fff", fontWeight: 600, fontSize: 14.5, padding: "11px 20px", borderRadius: 100, textDecoration: "none" }}>More market insights</Link>
++        </div>
++      </div>
++
++      {/* related */}
++      {related.length > 0 && (
++        <section style={{ marginTop: 50 }}>
++          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 18 }}>
++            <h2 className="sg" style={{ fontSize: 22, fontWeight: 700, color: p.ink }}>More {view.tag} updates</h2>
++            <Link href="/blog" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
++              All insights <ArrowRight size={15} />
++            </Link>
++          </div>
++          <div className="vf-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
++            {related.map((r) => <BlogCard key={r.id} post={r} />)}
++          </div>
++        </section>
++      )}
++    </article>
++  );
++}
++
++function Segs({ segs }: { segs: Segment[] }) {
++  return <>{segs.map((s, i) => (s.b ? <b key={i}>{s.t}</b> : <span key={i}>{s.t}</span>))}</>;
++}
++
++/** Share buttons that share the on-site URL (so X/LinkedIn show our preview card). */
++function ShareRow({ url, title }: { url: string; title: string }) {
++  const p = usePalette();
++  const [copied, setCopied] = useState(false);
++  const enc = encodeURIComponent;
++  const links = [
++    { label: "Post on X", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}` },
++    { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} ${url}`)}` },
++    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
++  ];
++  const btn: React.CSSProperties = {
++    display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, fontFamily: "inherit",
++    padding: "8px 14px", borderRadius: 100, border: `1.5px solid ${p.hairStrong}`, background: "transparent",
++    color: p.ink, textDecoration: "none", cursor: "pointer",
++  };
++  return (
++    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} aria-label="Share this update">
++      {links.map((l) => (
++        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" style={btn}>{l.label}</a>
++      ))}
++      <button type="button" style={btn} onClick={async () => {
++        try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ }
++      }}>
++        {copied ? <Check size={14} /> : <Link2 size={14} />} {copied ? "Copied" : "Copy link"}
++      </button>
++    </div>
++  );
++}
+diff --git a/components/pages/BrokingPage.tsx b/components/pages/BrokingPage.tsx
+index 42ad252..528b0bb 100644
+--- a/components/pages/BrokingPage.tsx
++++ b/components/pages/BrokingPage.tsx
+@@ -22,9 +22,9 @@ export default function BrokingPage() {
+       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 20px", textAlign: "center" }}>
+         <div style={{ display: "inline-flex", alignItems: "center", gap: 9, background: p.accentFaint, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "7px 16px", marginBottom: 22 }}>
+           <span style={{ background: "#FAB804", color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 8px", borderRadius: 100 }}>BROKING</span>
+-          <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>Smart investment solutions, one personalised SIP</span>
++          <h1 style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft, margin: 0, fontFamily: "inherit", letterSpacing: "normal" }}>Stock broking, demat &amp; F&amp;O trading in Delhi</h1>
+         </div>
+-        <h1 className="sg" style={{ fontSize: "clamp(28px, 7vw, 48px)", fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</h1>
++        <p className="sg" style={{ fontSize: "clamp(28px, 7vw, 48px)", fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</p>
+         <p style={{ fontSize: 17, lineHeight: 1.6, color: p.inkSoft, maxWidth: 560, margin: "0 auto" }}>Stocks, F&amp;O, commodities and demat — secure platforms, advanced research, and an experienced desk that calls you on the big moves.</p>
+       </section>
+ 
+diff --git a/components/pages/InsurancePage.tsx b/components/pages/InsurancePage.tsx
+index 2a46292..a8a90be 100644
+--- a/components/pages/InsurancePage.tsx
++++ b/components/pages/InsurancePage.tsx
+@@ -25,8 +25,8 @@ export default function InsurancePage() {
+       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 30px" }}>
+         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 54, alignItems: "center" }}>
+           <div>
+-            <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", color: p.accent, background: p.accentFaint, padding: "7px 14px", borderRadius: 100, marginBottom: 20 }}>Smart insurance solutions</span>
+-            <h1 className="sg" style={{ fontSize: "clamp(28px, 7vw, 46px)", fontWeight: 700, letterSpacing: "-1.4px", color: p.ink, lineHeight: 1.06, marginBottom: 18 }}>Protect what matters most with <span style={{ color: p.accent }}>trusted plans</span></h1>
++            <h1 style={{ display: "inline-block", fontSize: 12, fontWeight: 700, letterSpacing: ".5px", color: p.accent, background: p.accentFaint, padding: "7px 14px", borderRadius: 100, marginBottom: 20, fontFamily: "inherit" }}>Life, health &amp; motor insurance advisor in Delhi</h1>
++            <p className="sg" style={{ fontSize: "clamp(28px, 7vw, 46px)", fontWeight: 700, letterSpacing: "-1.4px", color: p.ink, lineHeight: 1.06, marginBottom: 18 }}>Protect what matters most with <span style={{ color: p.accent }}>trusted plans</span></p>
+             <p style={{ fontSize: 16.5, lineHeight: 1.65, color: p.inkSoft, marginBottom: 26 }}>Secure your family, health, vehicle and future with cover designed for complete peace of mind — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice — never a pushy sale.</p>
+             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 30 }}>
+               {INSURANCE_POINTS.map((pt) => (
+diff --git a/components/pages/TaxPage.tsx b/components/pages/TaxPage.tsx
+index 2dab1a3..b6f4a4c 100644
+--- a/components/pages/TaxPage.tsx
++++ b/components/pages/TaxPage.tsx
+@@ -20,7 +20,7 @@ export default function TaxPage() {
+ 
+   return (
+     <>
+-      <PageHero breadcrumb="Home › Services › Tax & Financial Advisory" title="Expert CA services for individuals & businesses" size={44} />
++      <PageHero breadcrumb="Home › Services › Tax & Financial Advisory" title="Expert CA & income tax filing services in Delhi" size={44} />
+ 
+       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px)" }}>
+         <div className="vf-2col" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 54, alignItems: "start" }}>
+diff --git a/lib/blog-types.ts b/lib/blog-types.ts
+index f2b37b3..ddd32c5 100644
+--- a/lib/blog-types.ts
++++ b/lib/blog-types.ts
+@@ -5,6 +5,15 @@ export type BlogPost = {
+   date: string;
+   heading: string;
+   summary: string;
++  /** Original HTML page on S3 (source of the article body). */
+   url?: string;
+   thumbnail?: string;
++  /** On-site permalink slug → /blog/<slug>. Absent on seed posts. */
++  slug?: string;
+ };
++
++/** Where a card should link: the on-site article when we have one, else the raw source. */
++export function postHref(post: BlogPost): string | undefined {
++  if (post.slug) return `/blog/${post.slug}`;
++  return post.url;
++}
+diff --git a/lib/blog.ts b/lib/blog.ts
+index 45a6f70..44b52d0 100644
+--- a/lib/blog.ts
++++ b/lib/blog.ts
+@@ -63,7 +63,30 @@ function monthLabel(key: string): string {
+ }
+ 
+ type RawBlog = Record<string, unknown>;
+-type ArchivePost = BlogPost & { month: string; iso: string };
++export type ArchivePost = BlogPost & { month: string; iso: string; slug: string };
++
++/** "Scoobee Day Garments (India) Ltd" → "scoobee-day-garments-india-ltd" */
++function slugify(s: string): string {
++  return s
++    .toLowerCase()
++    .replace(/&/g, " and ")
++    .replace(/[^a-z0-9]+/g, "-")
++    .replace(/^-+|-+$/g, "")
++    .slice(0, 70)
++    .replace(/-+$/g, "");
++}
++
++/** Length of the blog_id prefix carried at the end of a slug. 10 hex chars
++ *  = 1 in ~10^12 collision odds across the archive, and short enough to read. */
++const ID_PREFIX = 10;
++
++/** Readable, stable permalink: company + announcement type + id prefix.
++ *  e.g. "india-finsec-ltd-agm-1baf149691". The id prefix is what resolves it,
++ *  so a later change to the company name or tag never breaks old links. */
++function makeSlug(heading: string, tag: string, id: string): string {
++  const idPart = id.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, ID_PREFIX);
++  return [slugify(heading), slugify(tag), idPart].filter(Boolean).join("-");
++}
+ 
+ /** The FULL archive (every post the legacy API has), newest first.
+  *  Cached 10 min via fetch revalidate; [] when unconfigured or down. */
+@@ -87,16 +110,20 @@ async function fetchArchive(): Promise<ArchivePost[]> {
+       .map((b, i): ArchivePost => {
+         const iso = typeof b.postdate === "string" ? b.postdate.slice(0, 10) : "";
+         const summary = String(b.summary ?? "");
++        const id = String(b.blog_id ?? i);
++        const heading = String(b.heading ?? "Market update");
++        const tag = deriveTag(summary);
+         return {
+-          id: String(b.blog_id ?? i),
+-          tag: deriveTag(summary),
++          id,
++          tag,
+           date: iso ? displayDate(iso) : "",
+           month: iso.slice(0, 7),
+           iso,
+-          heading: String(b.heading ?? "Market update"),
++          heading,
+           summary,
+           url: b.posturl ? String(b.posturl) : undefined,
+           thumbnail: b.thumbnail ? String(b.thumbnail) : undefined,
++          slug: makeSlug(heading, tag, id),
+         };
+       })
+       .filter((p) => p.heading)
+@@ -181,3 +208,148 @@ export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
+   const idx = await getBlogIndex({ limit });
+   return idx.posts.length ? idx.posts : SEED.slice(0, limit);
+ }
++
++/* ───────────────────────── On-site article pages ─────────────────────────
++ * Each post's body lives as a generated HTML file on S3. We fetch it server-side,
++ * pull out only the article structure (headline, hero, h2 sections, paragraphs,
++ * bold runs) and render it as React text nodes — never as raw HTML — so nothing
++ * from the source file can inject markup or script into vishwasfincap.com. */
++
++/** The only host article bodies may come from (the URL arrives via the API). */
++const ARTICLE_HOST = "vishwash-blog.s3.ap-south-1.amazonaws.com";
++
++/** Every post in the archive (for the sitemap). [] when the feed is down. */
++export async function getArchivePosts(): Promise<ArchivePost[]> {
++  return fetchArchive();
++}
++
++/** Resolve a permalink slug. Matches on the trailing id prefix, so an old link
++ *  still resolves if the company name or tag wording changes later. */
++export async function findPostBySlug(slug: string): Promise<ArchivePost | null> {
++  const idPart = slug.toLowerCase().split("-").pop() ?? "";
++  if (idPart.length < 6) return null;
++  const all = await fetchArchive();
++  return all.find((p) => p.id.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(idPart)) ?? null;
++}
++
++/** Newest posts in the same category, excluding the current one. */
++export async function getRelatedPosts(post: ArchivePost, limit = 3): Promise<BlogPost[]> {
++  const all = await fetchArchive();
++  const same = all.filter((p) => p.id !== post.id && p.tag === post.tag);
++  const pool = same.length >= limit ? same : all.filter((p) => p.id !== post.id);
++  return pool.slice(0, limit).map(({ iso: _i, month: _m, ...p }) => p);
++}
++
++/** A run of text; `b` = rendered bold. */
++export type Segment = { t: string; b?: boolean };
++export type ArticleSection = { heading?: string; blocks: { kind: "p" | "li"; segs: Segment[] }[] };
++export type Article = {
++  title: string;
++  hero?: string;
++  sections: ArticleSection[];
++  /** Plain-text lead (first paragraph) — used for meta description + JSON-LD. */
++  lead: string;
++  /** Date shown on the source page (the announcement), ISO yyyy-mm-dd, if present. */
++  announcedIso?: string;
++  words: number;
++};
++
++const ENTITIES: Record<string, string> = {
++  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘",
++  rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…", rupee: "₹", bull: "•",
++};
++function decode(s: string): string {
++  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
++    if (e[0] === "#") {
++      const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
++      return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : "";
++    }
++    return ENTITIES[e.toLowerCase()] ?? m;
++  });
++}
++const stripTags = (s: string) => decode(s.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ");
++
++/** Inner HTML of a <p>/<li> → text segments, keeping only bold runs. */
++function toSegments(inner: string): Segment[] {
++  const out: Segment[] = [];
++  const re = /<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/gi;
++  let last = 0;
++  let m: RegExpExecArray | null;
++  while ((m = re.exec(inner))) {
++    if (m.index > last) out.push({ t: stripTags(inner.slice(last, m.index)) });
++    out.push({ t: stripTags(m[2]), b: true });
++    last = re.lastIndex;
++  }
++  if (last < inner.length) out.push({ t: stripTags(inner.slice(last)) });
++  const segs = out.filter((s) => s.t.length);
++  if (segs.length) {
++    segs[0].t = segs[0].t.replace(/^\s+/, "");
++    segs[segs.length - 1].t = segs[segs.length - 1].t.replace(/\s+$/, "");
++  }
++  return segs.filter((s) => s.t.length);
++}
++
++/** "03/09/2026 16:45:24" → "2026-09-03" */
++function ddmmyyyyToIso(s: string): string | undefined {
++  const m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/);
++  return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
++}
++
++/** Fetch + parse one article body. Cached a day (posts don't change).
++ *  Returns null on any failure — the page then falls back to the feed summary. */
++export async function fetchArticle(sourceUrl?: string): Promise<Article | null> {
++  if (!sourceUrl) return null;
++  try {
++    const u = new URL(sourceUrl);
++    if (u.protocol !== "https:" || u.hostname !== ARTICLE_HOST) return null;
++    const ctrl = new AbortController();
++    const timer = setTimeout(() => ctrl.abort(), 10000);
++    const res = await fetch(u.toString(), { signal: ctrl.signal, next: { revalidate: 86400 } });
++    clearTimeout(timer);
++    if (!res.ok) return null;
++    const html = await res.text();
++
++    const title = stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "").trim();
++    const heroTag = html.match(/<img[^>]*class=["'][^"']*hero-img[^"']*["'][^>]*>/i)?.[0] ?? "";
++    const heroSrc = heroTag.match(/src=["']([^"']+)["']/i)?.[1];
++    const hero = heroSrc && heroSrc.startsWith(`https://${ARTICLE_HOST}/`) ? heroSrc : undefined;
++    const announcedIso = ddmmyyyyToIso(html.match(/📅\s*([^<]+)/)?.[1] ?? "");
++
++    const start = html.search(/class=["']content["']/i);
++    if (start < 0 || !title) return null;
++    let body = html.slice(start);
++    const end = body.search(/<footer\b|<\/body>/i);
++    if (end > 0) body = body.slice(0, end);
++
++    const sections: ArticleSection[] = [];
++    const re = /<(h2|h3|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi;
++    let m: RegExpExecArray | null;
++    while ((m = re.exec(body))) {
++      const tag = m[1].toLowerCase();
++      if (tag === "h2" || tag === "h3") {
++        const heading = stripTags(m[2]).trim();
++        if (heading) sections.push({ heading, blocks: [] });
++        continue;
++      }
++      const segs = toSegments(m[2]);
++      if (!segs.length) continue;
++      if (!sections.length) sections.push({ blocks: [] });
++      sections[sections.length - 1].blocks.push({ kind: tag as "p" | "li", segs });
++    }
++    const filled = sections.filter((s) => s.blocks.length);
++    if (!filled.length) return null;
++
++    const firstText = filled[0].blocks[0].segs.map((s) => s.t).join("");
++    const words = filled.reduce((n, s) => n + s.blocks.reduce((k, b) => k + b.segs.map((x) => x.t).join("").split(/\s+/).length, 0), 0);
++    return { title, hero, sections: filled, lead: firstText, announcedIso, words };
++  } catch {
++    return null;
++  }
++}
++
++/** Trim to a meta-description length on a word boundary. */
++export function clip(text: string, max = 155): string {
++  const t = text.replace(/\s+/g, " ").trim();
++  if (t.length <= max) return t;
++  return t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
++}
+diff --git a/lib/seo.tsx b/lib/seo.tsx
+new file mode 100644
+index 0000000..4822dba
+--- /dev/null
++++ b/lib/seo.tsx
+@@ -0,0 +1,90 @@
++// Structured-data helpers (schema.org JSON-LD). Server-safe: no hooks.
++import { CONTACT, SOCIAL } from "./content";
++
++export const SITE = "https://www.vishwasfincap.com";
++export const ORG_ID = `${SITE}/#organization`;
++
++/** Renders one JSON-LD block. `<` is escaped so a value can never close the tag. */
++export function JsonLd({ data }: { data: unknown }) {
++  return (
++    <script
++      type="application/ld+json"
++      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
++    />
++  );
++}
++
++/** Home › <name> breadcrumb for a top-level page. */
++export function breadcrumbLd(name: string, path: string) {
++  return {
++    "@context": "https://schema.org",
++    "@type": "BreadcrumbList",
++    itemListElement: [
++      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
++      { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` },
++    ],
++  };
++}
++
++/** FAQPage from {q, a} pairs that are visibly on the page. */
++export function faqLd(faqs: { q: string; a: string }[]) {
++  return {
++    "@context": "https://schema.org",
++    "@type": "FAQPage",
++    mainEntity: faqs.map((f) => ({
++      "@type": "Question",
++      name: f.q,
++      acceptedAnswer: { "@type": "Answer", text: f.a },
++    })),
++  };
++}
++
++/**
++ * The business entity, on every page. Kept consistent with the Contact page and
++ * footer (name, address, phone) — mismatched details across the web are a
++ * local-ranking negative. No aggregateRating: Google ignores review stars a
++ * business publishes about itself, so it only risked showing a stale number.
++ */
++export function orgLd() {
++  return {
++    "@context": "https://schema.org",
++    "@type": "FinancialService",
++    "@id": ORG_ID,
++    name: "Vishwas Fincap Services Pvt. Ltd.",
++    alternateName: "Vishwas Fincap",
++    url: SITE,
++    logo: `${SITE}/assets/vishwas-logo.png`,
++    image: `${SITE}/assets/office-team.jpg`,
++    description:
++      "SEBI-registered stock broker in New Delhi since 1996 — demat and trading accounts, mutual funds, insurance and CA tax filing with a dedicated account manager.",
++    foundingDate: "1996",
++    email: CONTACT.emailInfo,
++    telephone: "+91-11-47115555",
++    address: {
++      "@type": "PostalAddress",
++      streetAddress: "WZ-310, Nangal Raya, Delhi Cantt",
++      addressLocality: "New Delhi",
++      addressRegion: "Delhi",
++      postalCode: "110046",
++      addressCountry: "IN",
++    },
++    // From the Google Maps listing embedded on /contact.
++    geo: { "@type": "GeoCoordinates", latitude: 28.6132146, longitude: 77.1095805 },
++    hasMap: "https://maps.google.com/?cid=6208685237882750740",
++    openingHoursSpecification: [
++      {
++        "@type": "OpeningHoursSpecification",
++        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
++        opens: "09:30",
++        closes: "18:30",
++      },
++    ],
++    areaServed: [
++      { "@type": "City", name: "New Delhi" },
++      { "@type": "AdministrativeArea", name: "Delhi NCR" },
++    ],
++    sameAs: SOCIAL.map((s) => s.href),
++    knowsAbout: ["Stock broking", "Demat account", "Mutual funds", "Life insurance", "Health insurance", "Income tax filing", "GST filing"],
++    slogan: "The trust of a local broker. The tools of a modern one.",
++  };
++}
+diff --git a/tsconfig.json b/tsconfig.json
+index 3a13f90..a80af8a 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -30,5 +30,5 @@
+     ".next/dev/types/**/*.ts",
+     "**/*.mts"
+   ],
+-  "exclude": ["node_modules"]
++  "exclude": ["node_modules", "handoff", "migration", "legacy-archive"]
+ }
