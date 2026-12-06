@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import InsurancePage from "@/components/pages/InsurancePage";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/insurance" },
-  title: "Insurance",
-  description: "Life, health, vehicle and term cover from Vishwas Fincap — matched to your goals by the same advisor who manages your investments. Transparent, needs-first advice.",
+  title: "Life & Health Insurance Advisor in Delhi",
+  description: "Life, health, term and motor insurance from an IRDAI-registered advisor in Delhi — needs-first advice and help at claim time.",
 };
 
 export default function Page() {
-  return <SiteShell><InsurancePage /></SiteShell>;
+  return (
+    <>
+      <JsonLd data={breadcrumbLd("Insurance", "/insurance")} />
+      <SiteShell><InsurancePage /></SiteShell>
+    </>
+  );
 }

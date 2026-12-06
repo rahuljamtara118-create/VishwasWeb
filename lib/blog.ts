@@ -63,7 +63,30 @@ function monthLabel(key: string): string {
 }
 
 type RawBlog = Record<string, unknown>;
-type ArchivePost = BlogPost & { month: string; iso: string };
+export type ArchivePost = BlogPost & { month: string; iso: string; slug: string };
+
+/** "Scoobee Day Garments (India) Ltd" → "scoobee-day-garments-india-ltd" */
+function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 70)
+    .replace(/-+$/g, "");
+}
+
+/** Length of the blog_id prefix carried at the end of a slug. 10 hex chars
+ *  = 1 in ~10^12 collision odds across the archive, and short enough to read. */
+const ID_PREFIX = 10;
+
+/** Readable, stable permalink: company + announcement type + id prefix.
+ *  e.g. "india-finsec-ltd-agm-1baf149691". The id prefix is what resolves it,
+ *  so a later change to the company name or tag never breaks old links. */
+function makeSlug(heading: string, tag: string, id: string): string {
+  const idPart = id.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, ID_PREFIX);
+  return [slugify(heading), slugify(tag), idPart].filter(Boolean).join("-");
+}
 
 /** The FULL archive (every post the legacy API has), newest first.
  *  Cached 10 min via fetch revalidate; [] when unconfigured or down. */
@@ -87,16 +110,20 @@ async function fetchArchive(): Promise<ArchivePost[]> {
       .map((b, i): ArchivePost => {
         const iso = typeof b.postdate === "string" ? b.postdate.slice(0, 10) : "";
         const summary = String(b.summary ?? "");
+        const id = String(b.blog_id ?? i);
+        const heading = String(b.heading ?? "Market update");
+        const tag = deriveTag(summary);
         return {
-          id: String(b.blog_id ?? i),
-          tag: deriveTag(summary),
+          id,
+          tag,
           date: iso ? displayDate(iso) : "",
           month: iso.slice(0, 7),
           iso,
-          heading: String(b.heading ?? "Market update"),
+          heading,
           summary,
           url: b.posturl ? String(b.posturl) : undefined,
           thumbnail: b.thumbnail ? String(b.thumbnail) : undefined,
+          slug: makeSlug(heading, tag, id),
         };
       })
       .filter((p) => p.heading)
@@ -180,4 +207,149 @@ export async function getBlogIndex(query: BlogQuery = {}): Promise<BlogIndex> {
 export async function fetchLivePosts(limit = 6): Promise<BlogPost[]> {
   const idx = await getBlogIndex({ limit });
   return idx.posts.length ? idx.posts : SEED.slice(0, limit);
+}
+
+/* ───────────────────────── On-site article pages ─────────────────────────
+ * Each post's body lives as a generated HTML file on S3. We fetch it server-side,
+ * pull out only the article structure (headline, hero, h2 sections, paragraphs,
+ * bold runs) and render it as React text nodes — never as raw HTML — so nothing
+ * from the source file can inject markup or script into vishwasfincap.com. */
+
+/** The only host article bodies may come from (the URL arrives via the API). */
+const ARTICLE_HOST = "vishwash-blog.s3.ap-south-1.amazonaws.com";
+
+/** Every post in the archive (for the sitemap). [] when the feed is down. */
+export async function getArchivePosts(): Promise<ArchivePost[]> {
+  return fetchArchive();
+}
+
+/** Resolve a permalink slug. Matches on the trailing id prefix, so an old link
+ *  still resolves if the company name or tag wording changes later. */
+export async function findPostBySlug(slug: string): Promise<ArchivePost | null> {
+  const idPart = slug.toLowerCase().split("-").pop() ?? "";
+  if (idPart.length < 6) return null;
+  const all = await fetchArchive();
+  return all.find((p) => p.id.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(idPart)) ?? null;
+}
+
+/** Newest posts in the same category, excluding the current one. */
+export async function getRelatedPosts(post: ArchivePost, limit = 3): Promise<BlogPost[]> {
+  const all = await fetchArchive();
+  const same = all.filter((p) => p.id !== post.id && p.tag === post.tag);
+  const pool = same.length >= limit ? same : all.filter((p) => p.id !== post.id);
+  return pool.slice(0, limit).map(({ iso: _i, month: _m, ...p }) => p);
+}
+
+/** A run of text; `b` = rendered bold. */
+export type Segment = { t: string; b?: boolean };
+export type ArticleSection = { heading?: string; blocks: { kind: "p" | "li"; segs: Segment[] }[] };
+export type Article = {
+  title: string;
+  hero?: string;
+  sections: ArticleSection[];
+  /** Plain-text lead (first paragraph) — used for meta description + JSON-LD. */
+  lead: string;
+  /** Date shown on the source page (the announcement), ISO yyyy-mm-dd, if present. */
+  announcedIso?: string;
+  words: number;
+};
+
+const ENTITIES: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘",
+  rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…", rupee: "₹", bull: "•",
+};
+function decode(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === "#") {
+      const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : "";
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+const stripTags = (s: string) => decode(s.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ");
+
+/** Inner HTML of a <p>/<li> → text segments, keeping only bold runs. */
+function toSegments(inner: string): Segment[] {
+  const out: Segment[] = [];
+  const re = /<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(inner))) {
+    if (m.index > last) out.push({ t: stripTags(inner.slice(last, m.index)) });
+    out.push({ t: stripTags(m[2]), b: true });
+    last = re.lastIndex;
+  }
+  if (last < inner.length) out.push({ t: stripTags(inner.slice(last)) });
+  const segs = out.filter((s) => s.t.length);
+  if (segs.length) {
+    segs[0].t = segs[0].t.replace(/^\s+/, "");
+    segs[segs.length - 1].t = segs[segs.length - 1].t.replace(/\s+$/, "");
+  }
+  return segs.filter((s) => s.t.length);
+}
+
+/** "03/09/2026 16:45:24" → "2026-09-03" */
+function ddmmyyyyToIso(s: string): string | undefined {
+  const m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
+}
+
+/** Fetch + parse one article body. Cached a day (posts don't change).
+ *  Returns null on any failure — the page then falls back to the feed summary. */
+export async function fetchArticle(sourceUrl?: string): Promise<Article | null> {
+  if (!sourceUrl) return null;
+  try {
+    const u = new URL(sourceUrl);
+    if (u.protocol !== "https:" || u.hostname !== ARTICLE_HOST) return null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    const res = await fetch(u.toString(), { signal: ctrl.signal, next: { revalidate: 86400 } });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const html = await res.text();
+
+    const title = stripTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "").trim();
+    const heroTag = html.match(/<img[^>]*class=["'][^"']*hero-img[^"']*["'][^>]*>/i)?.[0] ?? "";
+    const heroSrc = heroTag.match(/src=["']([^"']+)["']/i)?.[1];
+    const hero = heroSrc && heroSrc.startsWith(`https://${ARTICLE_HOST}/`) ? heroSrc : undefined;
+    const announcedIso = ddmmyyyyToIso(html.match(/📅\s*([^<]+)/)?.[1] ?? "");
+
+    const start = html.search(/class=["']content["']/i);
+    if (start < 0 || !title) return null;
+    let body = html.slice(start);
+    const end = body.search(/<footer\b|<\/body>/i);
+    if (end > 0) body = body.slice(0, end);
+
+    const sections: ArticleSection[] = [];
+    const re = /<(h2|h3|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(body))) {
+      const tag = m[1].toLowerCase();
+      if (tag === "h2" || tag === "h3") {
+        const heading = stripTags(m[2]).trim();
+        if (heading) sections.push({ heading, blocks: [] });
+        continue;
+      }
+      const segs = toSegments(m[2]);
+      if (!segs.length) continue;
+      if (!sections.length) sections.push({ blocks: [] });
+      sections[sections.length - 1].blocks.push({ kind: tag as "p" | "li", segs });
+    }
+    const filled = sections.filter((s) => s.blocks.length);
+    if (!filled.length) return null;
+
+    const firstText = filled[0].blocks[0].segs.map((s) => s.t).join("");
+    const words = filled.reduce((n, s) => n + s.blocks.reduce((k, b) => k + b.segs.map((x) => x.t).join("").split(/\s+/).length, 0), 0);
+    return { title, hero, sections: filled, lead: firstText, announcedIso, words };
+  } catch {
+    return null;
+  }
+}
+
+/** Trim to a meta-description length on a word boundary. */
+export function clip(text: string, max = 155): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  return t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
 }

@@ -58,11 +58,11 @@ export default function HomePage({ posts = [], rating = RATING_FALLBACK }: { pos
           <div>
             <div className="vf-hero-el vf-d1" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: p.chipBg, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "6px 15px 6px 7px", marginBottom: 22 }}>
               <span style={{ background: p.accent2, color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 9px", borderRadius: 100 }}>SINCE 1996</span>
-              <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>A local name your family knows — now AI-powered</span>
+              <h1 style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft, margin: 0, fontFamily: "inherit", letterSpacing: "normal" }}>Stock broker &amp; wealth advisor in Delhi — now AI-powered</h1>
             </div>
-            <h1 className="sg vf-hero-el vf-d2" style={{ fontSize: "clamp(32px, 8vw, 53px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
+            <p className="sg vf-hero-el vf-d2" style={{ fontSize: "clamp(32px, 8vw, 53px)", lineHeight: 1.05, fontWeight: 700, letterSpacing: "-1.6px", color: p.ink, marginBottom: 22 }}>
               The trust of a local broker.<br /><span style={{ color: p.accent }}>The tools of a modern one.</span>
-            </h1>
+            </p>
             <p className="vf-hero-el vf-d3" style={{ fontSize: 18, lineHeight: 1.6, color: p.inkSoft, maxWidth: 490, marginBottom: 30, fontWeight: 450 }}>
               Stocks, mutual funds, equity, debt &amp; commodities — managed in one place by people who pick up the phone. Backed by AI that keeps you informed, and account managers with decades on the desk.
             </p>

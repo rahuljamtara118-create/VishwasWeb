@@ -1,13 +1,23 @@
 "use client";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import { cardHover } from "@/components/ui";
-import type { BlogPost } from "@/lib/blog-types";
+import { postHref, type BlogPost } from "@/lib/blog-types";
+
+/** Internal article → same-tab Link; raw source / seed → plain anchor. */
+export function PostLink({ post, style, children }: { post: BlogPost; style?: React.CSSProperties; children: React.ReactNode }) {
+  const href = postHref(post);
+  if (href?.startsWith("/")) return <Link href={href} style={style}>{children}</Link>;
+  return (
+    <a href={href ?? "#"} {...(href ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={style}>{children}</a>
+  );
+}
 
 export default function BlogCard({ post }: { post: BlogPost }) {
   const p = usePalette();
   return (
-    <article {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column" }}>
+    <article {...cardHover(p)} style={{ background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 18, overflow: "hidden", transition: "transform .2s,box-shadow .2s", display: "flex", flexDirection: "column", position: "relative" }}>
       {/* thumbnail — gradient shows while loading or if the image is missing/broken */}
       <div style={{ height: 170, background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden" }}>
         {post.thumbnail && (
@@ -22,12 +32,14 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           <span style={{ fontSize: 11.5, fontWeight: 700, color: p.accent, background: p.accentSoft, padding: "3px 9px", borderRadius: 7 }}>{post.tag}</span>
           {post.date && <span style={{ fontSize: 12.5, color: p.inkSoft }}>{post.date}</span>}
         </div>
-        <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>{post.heading}</h3>
+        <h3 className="sg" style={{ fontSize: 18, fontWeight: 700, color: p.ink, marginBottom: 8, lineHeight: 1.3 }}>
+          {/* the heading carries the link (crawlable anchor text = company name) */}
+          <PostLink post={post} style={{ color: "inherit", textDecoration: "none" }}>{post.heading}</PostLink>
+        </h3>
         <p style={{ fontSize: 14, color: p.inkSoft, lineHeight: 1.6, flex: 1 }}>{post.summary}</p>
-        <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
+        <PostLink post={post} style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, color: p.accent, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
           Read more <ArrowRight size={15} strokeWidth={2.2} />
-        </a>
+        </PostLink>
       </div>
     </article>
   );

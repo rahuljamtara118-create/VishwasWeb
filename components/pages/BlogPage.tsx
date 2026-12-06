@@ -17,7 +17,7 @@ import { Search, X, ArrowRight } from "lucide-react";
 import { usePalette } from "@/lib/palette";
 import PageHero from "@/components/inner/PageHero";
 import type { BlogPost } from "@/lib/blog-types";
-import BlogCard from "@/components/BlogCard";
+import BlogCard, { PostLink } from "@/components/BlogCard";
 
 export type BlogFacets = {
   total: number;
@@ -208,7 +208,7 @@ export default function BlogPage({ posts: initialPosts, facets }: { posts: BlogP
 function FeatureCard({ post, big }: { post: BlogPost; big?: boolean }) {
   const p = usePalette();
   return (
-    <a href={post.url ?? "#"} {...(post.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    <PostLink post={post}
       style={{ display: "flex", flexDirection: big ? "column" : "row", textDecoration: "none", background: p.cardBg, border: `1px solid ${p.hair}`, borderRadius: 20, overflow: "hidden", boxShadow: `0 14px 40px ${p.cardShadow}`, minHeight: big ? 380 : 0 }}>
       <div style={{ background: "linear-gradient(135deg,#00258E,#2E6BFF)", position: "relative", overflow: "hidden", flexShrink: 0, ...(big ? { height: 240 } : { width: "min(130px, 38%)" }) }}>
         {post.thumbnail && (
@@ -229,6 +229,6 @@ function FeatureCard({ post, big }: { post: BlogPost; big?: boolean }) {
           Read more <ArrowRight size={14} strokeWidth={2.2} />
         </span>
       </div>
-    </a>
+    </PostLink>
   );
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import BlogPage from "@/components/pages/BlogPage";
 import { getBlogIndex } from "@/lib/blog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
-  title: "Market Insights",
-  description: "The full archive of AI-curated corporate updates from Vishwas Fincap — searchable by company, category and month. The intelligence behind your Portfolio Pulse.",
+  title: "Stock Market Updates & BSE Announcements",
+  description: "Plain-English summaries of BSE corporate announcements — dividends, AGMs, results, order wins and acquisitions. Search any company by name or month.",
 };
 
 // Archive fetch is cached 10 min (lib/blog.ts); re-render on that cadence.
@@ -19,11 +20,14 @@ export default async function Page() {
   // live archive, not seeds. Filters/pagination continue via /api/blog.
   const index = await getBlogIndex({ limit: 27 }); // 3 featured + 24 grid
   return (
-    <SiteShell>
+    <>
+      <JsonLd data={breadcrumbLd("Market Insights", "/blog")} />
+      <SiteShell>
       <BlogPage
         posts={index.posts}
         facets={{ total: index.total, archiveTotal: index.archiveTotal, tags: index.tags, months: index.months }}
       />
     </SiteShell>
+    </>
   );
 }

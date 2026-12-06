@@ -22,9 +22,9 @@ export default function BrokingPage() {
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "64px clamp(16px, 4vw, 32px) 20px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 9, background: p.accentFaint, border: `1px solid ${p.chipBd}`, borderRadius: 100, padding: "7px 16px", marginBottom: 22 }}>
           <span style={{ background: "#FAB804", color: "#001D47", fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px", padding: "3px 8px", borderRadius: 100 }}>BROKING</span>
-          <span style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft }}>Smart investment solutions, one personalised SIP</span>
+          <h1 style={{ fontSize: 13, fontWeight: 600, color: p.inkSoft, margin: 0, fontFamily: "inherit", letterSpacing: "normal" }}>Stock broking, demat &amp; F&amp;O trading in Delhi</h1>
         </div>
-        <h1 className="sg" style={{ fontSize: "clamp(28px, 7vw, 48px)", fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</h1>
+        <p className="sg" style={{ fontSize: "clamp(28px, 7vw, 48px)", fontWeight: 700, letterSpacing: "-1.5px", color: p.ink, lineHeight: 1.05, maxWidth: 780, margin: "0 auto 18px" }}>Explore our <span style={{ color: p.accent }}>share market</span> services</p>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: p.inkSoft, maxWidth: 560, margin: "0 auto" }}>Stocks, F&amp;O, commodities and demat — secure platforms, advanced research, and an experienced desk that calls you on the big moves.</p>
       </section>
 
